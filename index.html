@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8C2F23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Xem Tử Vi và Tướng Mặt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4EFE6;color:#1E1A2B;font-family:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 56px}
+h1,h2{font-family:"Noto Serif",Georgia,"Times New Roman",serif;margin:0;line-height:1.2}
+h1{font-size:30px}h2{font-size:20px;margin-bottom:12px}h3{font-size:16px;margin:14px 0 6px}
+p{margin:0 0 8px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C2F23}
+.muted{color:#625B70}.small{font-size:12px}
+.card{background:#FFFDF8;border:1px solid #E2D9C8;border-radius:16px;padding:18px 16px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;padding:5px;background:#E9E1D2;border-radius:14px;margin:14px 0}
+.tabs button{flex:1 1 0;min-height:46px;border:0;border-radius:10px;font-weight:700;background:transparent;color:#4A4357;cursor:pointer;font-size:15px}
+.tabs button[aria-pressed="true"]{background:#FFFDF8;color:#8C2F23}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label.t,span.t{display:block;font-weight:600;margin-bottom:6px}
+input,select,button{font-family:inherit;font-size:16px}
+input[type=text],input[type=number],select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid #D6CCB8;background:#fff;color:#1E1A2B}
+.seg{display:flex;gap:8px}.seg button{flex:1 1 0;min-height:48px;border-radius:10px;font-weight:600;border:1.5px solid #D6CCB8;background:#fff;color:#1E1A2B;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#8C2F23;border-color:#8C2F23;color:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;font-size:14px}
+.chk input{width:22px;height:22px;accent-color:#8C2F23}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{flex:1 1 180px;min-height:50px;border-radius:12px;font-weight:700;cursor:pointer;border:0;background:#8C2F23;color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid #8C2F23;color:#8C2F23}
+.btn.plain{background:#fff;border:1.5px solid #D6CCB8;color:#1E1A2B;font-weight:600;min-height:46px;flex-basis:120px}
+.err{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#FBE9E6;color:#7A1E12;border:1px solid #D9907F}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 14px}
+.fact{background:#F1EADC;border-radius:10px;padding:8px 10px;min-width:0}.fact .k{font-size:11px;font-weight:700;letter-spacing:.05em;color:#625B70}.fact .v{font-weight:700;font-size:14px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.cell{background:#FFFDF8;border:1.5px solid #DDD5C6;border-radius:8px;padding:5px;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:1px;min-height:120px;font-size:11px;line-height:1.3;word-break:break-word}
+.cell .top{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:#625B70}
+.cell .pn{font-weight:700;font-size:12px}
+.cell .ms{font-weight:700;color:#8C2F23}.cell .tag{font-size:10px;color:#9A5B00;font-weight:600}
+.cell .gd{color:#2E6A4C;font-size:10px}.cell .bd{color:#A3372A;font-size:10px}.cell .tt{margin-top:auto;font-size:10px;font-weight:700}
+.badge{font-size:9px;font-weight:800;padding:0 6px;border-radius:999px;border:1px solid #1F5C8A;color:#1F5C8A}
+.center{grid-row:2/4;grid-column:2/4;background:#F1EADC;border-radius:8px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:12px;line-height:1.4;text-align:center;min-width:0}
+.center .nm{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:15px;color:#8C2F23}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+th,td{text-align:left;padding:7px;border-bottom:1px solid #E2D9C8}th{border-bottom:2px solid #D6CCB8}
+.sec{border-top:1px solid #E2D9C8;padding-top:12px;margin-top:14px}.sec h3{margin-top:0;color:#8C2F23}.sec p{max-width:72ch}
+.upload{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:1.5px dashed #8C2F23;color:#8C2F23;font-weight:700;cursor:pointer;padding:8px;position:relative}
+.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.step{margin:12px 0 8px;padding:10px 12px;background:#F1EADC;border-radius:10px;font-weight:600}
+.photo{position:relative;max-width:440px;margin:0 auto;cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;pointer-events:none}
+.dot{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#8C2F23;color:#fff;border:2px solid #fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hidden{display:none!important}
+#print{display:none}
+@media print{
+@page{size:A4;margin:12mm 11mm}
+html,body{background:#fff!important}
+body{font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body>.wrap,#print-help{display:none!important}
+#print{display:block}
+#print .btn,#print button,#print summary{display:none!important}
+#print details:not([open])>*:not(summary){display:none}
+#print h2{font-size:15pt}#print h3{font-size:12pt}
+#print .card{border:0;padding:0;margin:0 0 8mm}
+#print .board{gap:3px}#print .cell{min-height:0;font-size:8pt;padding:3px}#print .cell .pn{font-size:8.5pt}#print .cell .top,#print .cell .gd,#print .cell .bd,#print .cell .tt,#print .cell .tag{font-size:7pt}
+#print .center{font-size:8.5pt}
+#print .lt,#print .board,#print .fact,#print .gbox li,#print tr,#print .remb p,#print .sec p,#print h3{break-inside:avoid;page-break-inside:avoid}
+#print h3,#print .gbox>div:first-child{break-after:avoid;page-break-after:avoid}
+#print .card{background:none}
+#print .pbreak{break-before:page;page-break-before:always}
+#print .ph{border-bottom:2px solid #8C2F23;padding-bottom:4mm;margin-bottom:5mm}
+#print .ph h1{font-size:18pt;color:#8C2F23}
+#print .tbl{overflow:visible}#print table{min-width:0}
+}
+footer{font-size:12px;color:#625B70;text-align:center;padding-top:6px}
+@media(max-width:480px){h1{font-size:26px}.card{padding:16px 12px}.cell{padding:4px;font-size:10.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">TỬ VI ĐẨU SỐ · NHÂN TƯỚNG HỌC</div>
+<h1 style="margin:6px 0 8px">Xem Tử Vi &amp; Tướng Mặt</h1>
+<p class="muted" style="max-width:62ch">Nhập ngày sinh dương hoặc âm lịch để lập lá số đủ 14 chính tinh, phụ tinh chính, tứ hóa, Tuần – Triệt, đại hạn và lưu niên. Phần tướng mặt đo tỉ lệ khuôn mặt trên ảnh. Ảnh chỉ nằm trên máy, không gửi đi đâu. Chạy được không cần mạng.</p>
+</header>
+<nav class="tabs" aria-label="Các phần của app">
+<button type="button" data-tab="tuvi" aria-pressed="true">Lá số</button>
+<button type="button" data-tab="tuong" aria-pressed="false">Tướng mặt</button>
+<button type="button" data-tab="tong" aria-pressed="false">Tổng hợp</button>
+</nav>
+
+<div id="p-tuvi">
+<section class="card">
+<h2>Thông tin sinh</h2>
+<div class="grid">
+<div><label class="t" for="f-name">Họ tên (không bắt buộc)</label><input id="f-name" type="text" autocomplete="name" placeholder="Ví dụ: Trần Văn A"></div>
+<div><span class="t">Giới tính</span><div class="seg" id="seg-gender"><button type="button" data-v="nam" aria-pressed="true">Nam</button><button type="button" data-v="nu" aria-pressed="false">Nữ</button></div></div>
+<div><span class="t">Loại lịch</span><div class="seg" id="seg-cal"><button type="button" data-v="duong" aria-pressed="true">Dương lịch</button><button type="button" data-v="am" aria-pressed="false">Âm lịch</button></div></div>
+<div id="solar"><span class="t">Ngày sinh dương lịch</span><div class="g3">
+<input id="f-sd" type="number" inputmode="numeric" placeholder="Ngày" aria-label="Ngày dương" min="1" max="31">
+<input id="f-sm" type="number" inputmode="numeric" placeholder="Tháng" aria-label="Tháng dương" min="1" max="12">
+<input id="f-sy" type="number" inputmode="numeric" placeholder="Năm" aria-label="Năm dương" min="1900" max="2100"></div>
+<p class="small muted" style="margin:6px 0 0">Ví dụ: 2 · 2 · 1984</p></div>
+<div id="lunar" class="hidden"><span class="t">Ngày sinh âm lịch</span><div class="g3">
+<input id="f-ld" type="number" inputmode="numeric" placeholder="Ngày" aria-label="Ngày âm" min="1" max="30">
+<input id="f-lm" type="number" inputmode="numeric" placeholder="Tháng" aria-label="Tháng âm" min="1" max="12">
+<input id="f-ly" type="number" inputmode="numeric" placeholder="Năm" aria-label="Năm âm" min="1900" max="2100"></div>
+<label class="chk"><input type="checkbox" id="f-leap">Tháng nhuận</label></div>
+<div><label class="t" for="f-hour">Giờ sinh (canh giờ)</label><select id="f-hour"><option value="">— Chọn giờ sinh —</option></select>
+<label class="chk"><input type="checkbox" id="f-late" checked>Sinh 23h–24h thì tính sang ngày hôm sau</label></div>
+</div>
+<p class="err hidden" id="tv-err" role="alert"></p>
+<div class="row"><button type="button" class="btn" id="btn-tv">Lập lá số tử vi</button><button type="button" class="btn ghost" id="btn-reset">Làm lại toàn bộ</button></div>
+</section>
+<section class="card hidden" id="kq"></section>
+</div>
+
+<div id="p-tuong" class="hidden">
+<section class="card">
+<h2 style="margin-bottom:8px">Xem tướng mặt từ ảnh</h2>
+<p class="muted">Chụp thẳng mặt, máy ngang tầm mắt, đủ sáng, tóc vén lộ chân tóc, không đeo kính. App tự nhận diện các bộ vị, vẽ ảnh phân tích và luận tướng. Ảnh được xử lý ngay trên máy của bạn, không gửi đi đâu.</p>
+<label class="upload">Chọn ảnh hoặc chụp ảnh<input type="file" id="f-photo" accept="image/*"></label>
+<p class="step hidden" id="face-status" aria-live="polite"></p>
+<div id="face-res"></div>
+<details id="manual" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:#8C2F23;min-height:44px;display:flex;align-items:center">Chấm điểm thủ công (khi không nhận diện được)</summary>
+<div id="photo-area" class="hidden">
+<p class="step" id="step" aria-live="polite"></p>
+<div class="photo" id="photo" role="button" tabindex="0" aria-label="Chạm lên ảnh để đánh dấu điểm"><img id="photo-img" alt="Ảnh khuôn mặt bạn tải lên, chỉ hiển thị trên máy"><div id="dots"></div></div>
+<div class="row"><button type="button" class="btn plain" id="btn-undo">Hoàn tác điểm</button><button type="button" class="btn plain" id="btn-clear">Chấm lại từ đầu</button><button type="button" class="btn plain" id="btn-rmphoto">Xóa ảnh</button></div>
+</div>
+<div id="measure" class="hidden" style="margin-top:14px;border-top:1px solid #E2D9C8;padding-top:12px"></div>
+<h3 style="margin-top:14px">Tự chọn đặc điểm (không cần ảnh)</h3>
+<div class="grid" id="faceqs"></div>
+<p class="err hidden" id="face-err" role="alert"></p>
+<div class="row"><button type="button" class="btn" id="btn-face">Xem luận theo đặc điểm đã chọn</button></div>
+<div id="face-res-manual"></div>
+</details>
+</section>
+</div>
+
+<div id="p-tong" class="hidden">
+<section class="card" style="border:1.5px solid #8C2F23"><h2>Luận tổng hợp: tử vi và tướng mặt</h2><div id="synth"></div><div class="row"><button type="button" class="btn" id="btn-print-all">Xuất PDF / In toàn bộ</button></div></section>
+</div>
+
+<footer>Tử vi và nhân tướng học là hệ quy chiếu truyền thống để tham khảo, tự ngẫm — không thay cho quyết định thực tế.</footer>
+</div>
+<div id="print"></div>
+<div id="print-help" class="hidden" role="dialog" aria-modal="false" aria-labelledby="ph-t" style="position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:#FFFDF8;border:1.5px solid #8C2F23;border-radius:14px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:50">
+<p id="ph-t" style="font-weight:700;margin:0 0 6px">Chưa mở được hộp thoại in</p>
+<p id="print-help-why" style="font-size:14px"></p>
+<p style="font-size:14px;margin:0 0 4px"><strong>Cách xử lý:</strong></p>
+<ul style="font-size:14px;margin:0 0 10px;padding-left:18px">
+<li><strong>Máy tính:</strong> tải file về, bấm đúp để mở bằng Chrome hoặc Edge, rồi bấm lại "Xuất PDF / In" (hoặc Ctrl + P).</li>
+<li><strong>iPhone:</strong> mở file bằng Safari, bấm nút Chia sẻ → In → chụm hai ngón phóng to bản xem trước để ra PDF.</li>
+<li><strong>Android:</strong> mở bằng Chrome, menu ⋮ → Chia sẻ → In → chọn "Lưu dưới dạng PDF".</li>
+</ul>
+<button type="button" class="btn ghost" style="width:100%;min-height:44px" onclick="document.getElementById('print-help').classList.add('hidden')">Đã hiểu</button>
+</div>
+<script>
+"use strict";
+var L = (function () {
+    var TZ = 7;
+    function mod(n, m) { return ((n % m) + m) % m; }
+    function jdFromDate(dd, mm, yy) {
+      var a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+      var jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+      if (jd < 2299161) jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+      return jd;
+    }
+    function jdToDate(jd) {
+      var a, b, c;
+      if (jd > 2299160) { a = jd + 32044; b = Math.floor((4 * a + 3) / 146097); c = a - Math.floor((b * 146097) / 4); } else { b = 0; c = jd + 32082; }
+      var d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor((1461 * d) / 4), m = Math.floor((5 * e + 2) / 153);
+      return { d: e - Math.floor((153 * m + 2) / 5) + 1, m: m + 3 - 12 * Math.floor(m / 10), y: b * 100 + d - 4800 + Math.floor(m / 10) };
+    }
+    function newMoon(k) {
+      var T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+      var Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+      Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      var M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+      var Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+      var F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+      var C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M) - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr)
+        - 0.0004 * Math.sin(dr * 3 * Mpr) + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr))
+        + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr))
+        + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      var deltat = (T < -11) ? (0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3) : (-0.000278 + 0.000265 * T + 0.000262 * T2);
+      return Math.floor(Jd1 + C1 - deltat + 0.5 + TZ / 24);
+    }
+    function sunLong(jdn) {
+      var T = (jdn - 2451545.5 - TZ / 24) / 36525, T2 = T * T, dr = Math.PI / 180;
+      var M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+      var L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+      var DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+      var L = (L0 + DL) * dr;
+      L = L - Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+      return Math.floor(L / Math.PI * 6);
+    }
+    function month11(yy) {
+      var off = jdFromDate(31, 12, yy) - 2415021, k = Math.floor(off / 29.530588853), nm = newMoon(k);
+      if (sunLong(nm) >= 9) nm = newMoon(k - 1);
+      return nm;
+    }
+    function leapOff(a11) {
+      var k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5), last = 0, i = 1, arc = sunLong(newMoon(k + i));
+      do { last = arc; i++; arc = sunLong(newMoon(k + i)); } while (arc !== last && i < 14);
+      return i - 1;
+    }
+    function s2l(dd, mm, yy) {
+      var dn = jdFromDate(dd, mm, yy), k = Math.floor((dn - 2415021.076998695) / 29.530588853), ms = newMoon(k + 1);
+      if (ms > dn) ms = newMoon(k);
+      var a11 = month11(yy), b11 = a11, ly;
+      if (a11 >= ms) { ly = yy; a11 = month11(yy - 1); } else { ly = yy + 1; b11 = month11(yy + 1); }
+      var ld = dn - ms + 1, diff = Math.floor((ms - a11) / 29), leap = 0, lm = diff + 11;
+      if (b11 - a11 > 365) { var lmd = leapOff(a11); if (diff >= lmd) { lm = diff + 10; if (diff === lmd) leap = 1; } }
+      if (lm > 12) lm -= 12;
+      if (lm >= 11 && diff < 4) ly -= 1;
+      return { d: ld, m: lm, y: ly, leap: leap };
+    }
+    function l2s(ld, lm, ly, leap) {
+      var a11, b11;
+      if (lm < 11) { a11 = month11(ly - 1); b11 = month11(ly); } else { a11 = month11(ly); b11 = month11(ly + 1); }
+      var k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853), off = lm - 11;
+      if (off < 0) off += 12;
+      if (b11 - a11 > 365) {
+        var lo = leapOff(a11), lmn = lo - 2;
+        if (lmn < 0) lmn += 12;
+        if (leap && lm !== lmn) return null;
+        if (leap || off >= lo) off += 1;
+      } else if (leap) return null;
+      return jdToDate(newMoon(k + off) + ld - 1);
+    }
+
+    var CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+    var CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+    var PAL = ['Mệnh','Phụ Mẫu','Phúc Đức','Điền Trạch','Quan Lộc','Nô Bộc','Thiên Di','Tật Ách','Tài Bạch','Tử Tức','Phu Thê','Huynh Đệ'];
+    var PMEAN = { 'Mệnh':'bản thân, tính cách, khí chất và hướng đi chung', 'Phụ Mẫu':'cha mẹ, bề trên, cấp trên', 'Phúc Đức':'phúc phần dòng họ, đời sống tinh thần, hậu vận',
+      'Điền Trạch':'nhà cửa, đất đai, tài sản tích lũy', 'Quan Lộc':'sự nghiệp, công danh, vị thế xã hội', 'Nô Bộc':'bạn bè, đồng nghiệp, cấp dưới',
+      'Thiên Di':'môi trường bên ngoài, đi xa, cơ hội khi ra ngoài xã hội', 'Tật Ách':'sức khỏe và rủi ro cần phòng', 'Tài Bạch':'tiền bạc, cách kiếm và giữ tiền',
+      'Tử Tức':'con cái, thế hệ sau', 'Phu Thê':'hôn nhân, người bạn đời', 'Huynh Đệ':'anh chị em, sự hòa hợp trong nhà' };
+    var NA = [['Hải Trung Kim','Kim'],['Lư Trung Hỏa','Hỏa'],['Đại Lâm Mộc','Mộc'],['Lộ Bàng Thổ','Thổ'],['Kiếm Phong Kim','Kim'],['Sơn Đầu Hỏa','Hỏa'],
+      ['Giản Hạ Thủy','Thủy'],['Thành Đầu Thổ','Thổ'],['Bạch Lạp Kim','Kim'],['Dương Liễu Mộc','Mộc'],['Tuyền Trung Thủy','Thủy'],['Ốc Thượng Thổ','Thổ'],
+      ['Tích Lịch Hỏa','Hỏa'],['Tùng Bách Mộc','Mộc'],['Trường Lưu Thủy','Thủy'],['Sa Trung Kim','Kim'],['Sơn Hạ Hỏa','Hỏa'],['Bình Địa Mộc','Mộc'],
+      ['Bích Thượng Thổ','Thổ'],['Kim Bạch Kim','Kim'],['Phú Đăng Hỏa','Hỏa'],['Thiên Hà Thủy','Thủy'],['Đại Trạch Thổ','Thổ'],['Thoa Xuyến Kim','Kim'],
+      ['Tang Đố Mộc','Mộc'],['Đại Khê Thủy','Thủy'],['Sa Trung Thổ','Thổ'],['Thiên Thượng Hỏa','Hỏa'],['Thạch Lựu Mộc','Mộc'],['Đại Hải Thủy','Thủy']];
+    function napAm(can, chi) { for (var i = 0; i < 60; i++) if (i % 10 === can && i % 12 === chi) return NA[Math.floor(i / 2)]; return null; }
+    var CUC = { 'Thủy':2, 'Mộc':3, 'Kim':4, 'Thổ':5, 'Hỏa':6 };
+    var CUCN = { 2:'Thủy Nhị Cục', 3:'Mộc Tam Cục', 4:'Kim Tứ Cục', 5:'Thổ Ngũ Cục', 6:'Hỏa Lục Cục' };
+    var SINH = { 'Mộc':'Hỏa', 'Hỏa':'Thổ', 'Thổ':'Kim', 'Kim':'Thủy', 'Thủy':'Mộc' };
+    var KHAC = { 'Mộc':'Thổ', 'Thổ':'Thủy', 'Thủy':'Hỏa', 'Hỏa':'Kim', 'Kim':'Mộc' };
+    var TUHOA = { 'Giáp':['Liêm Trinh','Phá Quân','Vũ Khúc','Thái Dương'], 'Ất':['Thiên Cơ','Thiên Lương','Tử Vi','Thái Âm'], 'Bính':['Thiên Đồng','Thiên Cơ','Văn Xương','Liêm Trinh'],
+      'Đinh':['Thái Âm','Thiên Đồng','Thiên Cơ','Cự Môn'], 'Mậu':['Tham Lang','Thái Âm','Hữu Bật','Thiên Cơ'], 'Kỷ':['Vũ Khúc','Tham Lang','Thiên Lương','Văn Khúc'],
+      'Canh':['Thái Dương','Vũ Khúc','Thái Âm','Thiên Đồng'], 'Tân':['Cự Môn','Thái Dương','Văn Khúc','Văn Xương'], 'Nhâm':['Thiên Lương','Tử Vi','Thiên Phủ','Vũ Khúc'],
+      'Quý':['Phá Quân','Cự Môn','Thái Âm','Tham Lang'] };
+    var HOAL = ['Hóa Lộc','Hóa Quyền','Hóa Khoa','Hóa Kỵ'];
+    var HOAS = ['Lộc','Quyền','Khoa','Kỵ'];
+    var HOANOTE = [' Hóa Lộc tại đây: thuận lợi, sinh tài lộc và cơ hội.', ' Hóa Quyền tại đây: tăng uy lực và quyền quyết định.', ' Hóa Khoa tại đây: có danh tiếng, học vấn, hay gặp giải nguy.', ' Hóa Kỵ tại đây: mảng này cần chú tâm và chuẩn bị kỹ hơn — làm chắc thì vẫn ổn.'];
+    var STAR = {
+      'Tử Vi':['đế tinh: tôn quý, lãnh đạo, trọng danh dự','Chủ về uy quyền và lòng tự trọng: khí chất đĩnh đạc, có tố chất tổ chức, dẫn dắt. Dễ tự ái, cứng nhắc khi bị chạm danh dự.'],
+      'Thiên Cơ':['mưu tinh: thông minh, linh hoạt, hay suy tính','Đầu óc nhanh, giỏi tính toán, thích nghi tốt. Hay lo xa, dễ dao động trước lựa chọn lớn.'],
+      'Thái Dương':['quang minh: hào sảng, nhiệt tình, trọng nghĩa','Sáng sủa, cởi mở, thích giúp người, hợp việc cần giao tiếp và uy tín. Tránh ôm đồm quá sức.'],
+      'Vũ Khúc':['tài tinh: quyết đoán, giỏi tiền bạc','Thực tế, dứt khoát, giỏi quản lý tiền, tự lập sớm; ít chia sẻ cảm xúc, dễ cô độc dù thành công.'],
+      'Thiên Đồng':['phúc tinh: hiền hòa, hưởng phúc','Dễ chịu, có duyên, hay gặp quý nhân. Dễ hài lòng sớm, thiếu quyết liệt khi cạnh tranh.'],
+      'Liêm Trinh':['thứ đào hoa: sắc sảo, đa cảm, trọng nguyên tắc','Tinh tế, có gu, giỏi đọc lòng người; tình cảm phức tạp, cần giữ ranh giới để tránh thị phi.'],
+      'Thiên Phủ':['kho khố: ổn định, bao dung, giữ của','Điềm đạm, biết tích lũy, được tin giao việc lớn. Hơi bảo thủ, ngại thay đổi.'],
+      'Thái Âm':['nguyệt tinh: dịu dàng, tinh tế, giàu nội tâm','Sâu sắc, giàu trực giác, có duyên với tài sản tích lũy dần (nhà đất). Tâm trạng dễ thất thường.'],
+      'Tham Lang':['đào hoa chủ: ham muốn, đa tài, giỏi giao tế','Ham học, nhiều tài lẻ, nắm bắt cơ hội nhanh. Dễ sa vào hưởng thụ, ôm nhiều việc cùng lúc.'],
+      'Cự Môn':['ám tinh: ăn nói sắc bén, giỏi phân tích','Lập luận giỏi, hợp nghề ngôn ngữ, nghiên cứu, tư vấn, pháp lý. Lời nói cũng là nguồn thị phi, cẩn trọng giấy tờ.'],
+      'Thiên Tướng':['ấn tinh: trung hậu, giữ chữ tín','Chính trực, hợp vai trò quản lý, điều phối, làm cầu nối. Đôi khi cả nể, khó từ chối.'],
+      'Thiên Lương':['ấm tinh: nhân hậu, che chở, thọ','Hiền hòa, được người lớn quý, hay gặp giải nguy, hậu vận an. Tránh lo chuyện bao đồng.'],
+      'Thất Sát':['tướng tinh: mạnh mẽ, độc lập, dám đương đầu','Dám nghĩ dám làm, hợp môi trường cạnh tranh, kỹ thuật, phản ứng nhanh. Đời nhiều biến động, cần rèn kiên nhẫn.'],
+      'Phá Quân':['hao tinh: phá cũ xây mới, tiên phong','Không chịu gò bó, thích khởi đầu cái mới, đời nhiều thay đổi lớn; tài chính lên xuống theo chu kỳ, hợp người biết tái cấu trúc.']
+    };
+    var MINOR = {
+      'Lộc Tồn':'tài lộc ổn định, biết giữ của', 'Kình Dương':'quyết liệt, cạnh tranh — nên mềm mỏng', 'Đà La':'việc hay chậm — nên dư thời gian',
+      'Văn Xương':'học vấn, văn chương, giấy tờ thuận', 'Văn Khúc':'tài ăn nói, nghệ thuật, thi cử', 'Tả Phù':'có người trợ lực', 'Hữu Bật':'có quý nhân giúp đỡ',
+      'Thiên Khôi':'quý nhân bề trên, cơ hội lớn', 'Thiên Việt':'quý nhân, được nâng đỡ', 'Thiên Mã':'di chuyển, thay đổi, năng động',
+      'Hỏa Tinh':'nóng vội — nên bình tĩnh trước việc lớn', 'Linh Tinh':'hay lo nghĩ — nên chia sẻ, đừng ôm một mình', 'Địa Không':'ý tưởng khác thường, tiền dễ hao — giữ kỷ luật chi tiêu', 'Địa Kiếp':'tiền dễ hao bất ngờ — nên có dự phòng'
+    };
+    var THANCU = { 'Mệnh':'Mệnh Thân đồng cung: trước sau như một, tự quyết đời mình.', 'Phúc Đức':'Thân cư Phúc Đức: hậu vận thiên về đời sống tinh thần, phúc phần dòng họ.',
+      'Quan Lộc':'Thân cư Quan Lộc: dồn sức cho sự nghiệp, lấy công việc làm thước đo bản thân.', 'Thiên Di':'Thân cư Thiên Di: hậu vận gắn với môi trường bên ngoài, đi xa, quan hệ xã hội.',
+      'Tài Bạch':'Thân cư Tài Bạch: nặng chuyện tài chính, càng về sau càng chú trọng kiếm và giữ tiền.', 'Phu Thê':'Thân cư Phu Thê: hậu vận gắn chặt với người bạn đời.' };
+    var CELLPOS = { 5:[1,1], 6:[1,2], 7:[1,3], 8:[1,4], 4:[2,1], 9:[2,4], 3:[3,1], 10:[3,4], 2:[4,1], 1:[4,2], 0:[4,3], 11:[4,4] };
+    function tuViPos(day, cuc) {
+      var q = Math.ceil(day / cuc), off = q * cuc - day, base = 2 + (q - 1);
+      return mod(off % 2 === 1 ? base - off : base + off, 12);
+    }
+    function bright(n, chi) {
+      if (n === 'Thái Dương') return [2,3,4,5,6].indexOf(chi) >= 0 ? 'sáng' : ([1,7].indexOf(chi) >= 0 ? 'bình' : 'tối');
+      if (n === 'Thái Âm') return [8,9,10,11,0].indexOf(chi) >= 0 ? 'sáng' : ([1,7].indexOf(chi) >= 0 ? 'bình' : 'tối');
+      return '';
+    }
+    function rel(menh, cuc) {
+      if (menh === cuc) return 'Mệnh và Cục đồng hành: bình hòa, ổn định.';
+      if (SINH[cuc] === menh) return 'Cục sinh Mệnh: được hoàn cảnh nâng đỡ, thuận lợi.';
+      if (SINH[menh] === cuc) return 'Mệnh sinh Cục: hay phải bỏ công sức cho môi trường, dễ hao tâm lực.';
+      if (KHAC[menh] === cuc) return 'Mệnh khắc Cục: tự lực vượt hoàn cảnh, thành công đến qua cố gắng.';
+      return 'Cục khắc Mệnh: hoàn cảnh hay gây áp lực, cần bền bỉ và chọn môi trường hợp.';
+    }
+
+    function build(inp) {
+      var L = inp.lunar, h = inp.h, g = inp.gender;
+      var canY = mod(L.y - 4, 10), chiY = mod(L.y - 4, 12), yang = canY % 2 === 0;
+      var mEff = L.m, notes = [];
+      if (L.leap) {
+        if (L.d > 15) { mEff = L.m === 12 ? 1 : L.m + 1; notes.push('Sinh nửa sau tháng nhuận nên an sao theo tháng ' + mEff + '.'); }
+        else notes.push('Sinh nửa đầu tháng nhuận nên an sao theo tháng ' + L.m + '.');
+      }
+      if (inp.late) notes.push('Sinh giờ Tý muộn (23h–24h) nên đã tính sang ngày hôm sau.');
+      var mPos = mod(1 + mEff, 12), menh = mod(mPos - h, 12), than = mod(mPos + h, 12);
+      var menhCan = mod([2,4,6,8,0][canY % 5] + mod(menh - 2, 12), 10);
+      var cungNa = napAm(menhCan, menh), cuc = CUC[cungNa[1]], banMenh = napAm(canY, chiY);
+      var palAt = {}, chiOf = {}, i;
+      for (i = 0; i < 12; i++) { palAt[mod(menh + i, 12)] = PAL[i]; chiOf[PAL[i]] = mod(menh + i, 12); }
+      var S = {};
+      for (i = 0; i < 12; i++) S[i] = [];
+      var hoaOf = {}, hoa = TUHOA[CAN[canY]];
+      hoa.forEach(function (n, j) { hoaOf[n] = j; });
+      function put(n, pos, kind) { S[mod(pos, 12)].push({ n: n, k: kind, hoa: hoaOf[n] }); }
+      var zv = tuViPos(L.d, cuc), phu = mod(4 - zv, 12);
+      [['Tử Vi',0],['Thiên Cơ',-1],['Thái Dương',-3],['Vũ Khúc',-4],['Thiên Đồng',-5],['Liêm Trinh',-8]].forEach(function (a) { put(a[0], zv + a[1], 'main'); });
+      [['Thiên Phủ',0],['Thái Âm',1],['Tham Lang',2],['Cự Môn',3],['Thiên Tướng',4],['Thiên Lương',5],['Thất Sát',6],['Phá Quân',10]].forEach(function (a) { put(a[0], phu + a[1], 'main'); });
+      var lt = [2,3,5,6,5,6,8,9,11,0][canY];
+      put('Lộc Tồn', lt, 'good'); put('Kình Dương', lt + 1, 'bad'); put('Đà La', lt - 1, 'bad');
+      put('Văn Xương', 10 - h, 'good'); put('Văn Khúc', 4 + h, 'good');
+      put('Tả Phù', 3 + mEff, 'good'); put('Hữu Bật', 11 - mEff, 'good');
+      put('Thiên Khôi', [1,0,11,11,1,0,6,6,3,3][canY], 'good'); put('Thiên Việt', [7,8,9,9,7,8,2,2,5,5][canY], 'good');
+      put('Thiên Mã', { 2:8, 6:8, 10:8, 8:2, 0:2, 4:2, 5:11, 9:11, 1:11, 11:5, 3:5, 7:5 }[chiY], 'good');
+      var grp = [2,6,10].indexOf(chiY) >= 0 ? 0 : ([8,0,4].indexOf(chiY) >= 0 ? 1 : ([5,9,1].indexOf(chiY) >= 0 ? 2 : 3));
+      var fwd = (yang && g === 'nam') || (!yang && g === 'nu');
+      var hs = [1,2,3,9][grp], ls = [3,10,10,10][grp];
+      put('Hỏa Tinh', fwd ? hs + h : hs - h, 'bad'); put('Linh Tinh', fwd ? ls - h : ls + h, 'bad');
+      put('Địa Kiếp', 11 + h, 'bad'); put('Địa Không', 11 - h, 'bad');
+      var st = mod(chiY - canY, 12), tuan = [mod(st + 10, 12), mod(st + 11, 12)];
+      var triet = [[8,9],[6,7],[4,5],[2,3],[0,1]][canY % 5];
+
+      function score(chi) {
+        var gd = [], bd = [];
+        S[chi].forEach(function (s) {
+          if (s.k === 'good' && s.n !== 'Thiên Mã') gd.push(s.n);
+          if (s.k === 'bad') bd.push(s.n);
+          if (s.hoa === 0 || s.hoa === 1 || s.hoa === 2) gd.push(HOAL[s.hoa]);
+          if (s.hoa === 3) bd.push('Hóa Kỵ');
+        });
+        return { g: gd, b: bd };
+      }
+      var dh = [];
+      for (i = 0; i < 12; i++) { var cc = fwd ? mod(menh + i, 12) : mod(menh - i, 12); dh.push({ from: cuc + i * 10, to: cuc + i * 10 + 9, chi: cc, palace: palAt[cc] }); }
+      var age = inp.nowLY - L.y + 1, cur = null;
+      dh.forEach(function (d) { if (age >= d.from && age <= d.to) cur = d; });
+      var dhOf = {};
+      dh.forEach(function (d) { dhOf[d.chi] = d; });
+      var nowCan = CAN[mod(inp.nowLY - 4, 10)], nowChiI = mod(inp.nowLY - 4, 12);
+      function mainsOf(chi) { return S[chi].filter(function (s) { return s.k === 'main'; }); }
+      function namesWithHoa(arr) { return arr.map(function (s) { return s.n + (s.hoa !== undefined ? ' (' + HOAS[s.hoa] + ')' : ''); }); }
+
+      function palCan(chi) { return mod([2,4,6,8,0][canY % 5] + mod(chi - 2, 12), 10); }
+      function dhHoa(d) {
+        if (!d) return null;
+        var cn = CAN[palCan(d.chi)], arr = TUHOA[cn], out = [];
+        arr.forEach(function (n, j) { var c = -1; for (var q = 0; q < 12; q++) if (S[q].some(function (x) { return x.n === n; })) c = q; if (c >= 0) out.push({ j: j, n: n, pal: palAt[c], chi: c }); });
+        return { can: cn, list: out };
+      }
+      var cells = [];
+      for (i = 0; i < 12; i++) {
+        var ms = mainsOf(i);
+        var minorsG = S[i].filter(function (s) { return s.k === 'good'; }), minorsB = S[i].filter(function (s) { return s.k === 'bad'; });
+        var tt = [];
+        if (tuan.indexOf(i) >= 0) tt.push('Tuần');
+        if (triet.indexOf(i) >= 0) tt.push('Triệt');
+        var isCur = cur && cur.chi === i;
+        cells.push({ row: CELLPOS[i][0], col: CELLPOS[i][1], chi: CHI[i], name: palAt[i], age: dhOf[i] ? dhOf[i].from + '–' + dhOf[i].to : '',
+          isThan: i === than, vcd: ms.length === 0,
+          bg: i === menh ? '#F7E4DA' : (isCur ? '#FBF1DC' : '#FFFDF8'), bd: isCur ? '#9A5B00' : (i === menh ? '#8C2F23' : '#DDD5C6'),
+          mains: ms.map(function (s) { var b = bright(s.n, i); return { n: s.n, color: '#8C2F23', tag: [s.hoa !== undefined ? HOAS[s.hoa] : '', b === 'tối' ? 'hãm' : ''].filter(Boolean).join(' · ') }; }),
+          good: namesWithHoa(minorsG).join(' · '), bad: namesWithHoa(minorsB).join(' · '), tt: tt.join(' · ') });
+      }
+
+      var TAI = { 'Tử Vi':'tiền đến từ vị thế và vai trò quản lý; thu nhập ổn nhưng chi tiêu cũng lớn', 'Thiên Cơ':'kiếm tiền bằng trí óc, kế hoạch; nhiều nguồn nhỏ, thu nhập hay dao động',
+        'Thái Dương':'tiền đến từ danh tiếng, giao tiếp; kiếm được nhưng hay chi cho người khác', 'Vũ Khúc':'tài tinh đúng chỗ: giỏi kiếm và giữ tiền, hợp tài chính, kinh doanh',
+        'Thiên Đồng':'tiền đến tự nhiên, đủ dùng; ít giàu đột biến, hợp thu nhập ổn định', 'Liêm Trinh':'kiếm tiền bằng nghề có quy chuẩn, kỹ thuật, pháp lý; cẩn trọng tiền dính giấy tờ',
+        'Thiên Phủ':'kho tiền: giỏi tích lũy, giữ của, hợp tài sản dài hạn', 'Thái Âm':'tích lũy dần, hợp bất động sản và tiết kiệm đều; thu nhập có chu kỳ',
+        'Tham Lang':'nhiều nguồn thu, giỏi buôn bán, giao tế; dễ tiêu cho hưởng thụ', 'Cự Môn':'tiền đến từ lời nói, tư vấn, cạnh tranh; dễ tranh chấp tiền bạc, cần giấy tờ rõ',
+        'Thiên Tướng':'tiền đến từ điều phối, làm cầu nối, phí dịch vụ; chữ tín là vốn', 'Thiên Lương':'tiền đến chậm mà chắc, hay có người giúp; hợp nghề chuyên môn, bảo hiểm',
+        'Thất Sát':'kiếm tiền bằng quyết đoán, dám làm; thu nhập lên xuống mạnh', 'Phá Quân':'tiền vào ra mạnh, hợp khởi nghiệp, tái cấu trúc; cần quỹ dự phòng lớn' };
+      var QUAN = { 'Tử Vi':'hợp vị trí lãnh đạo, quản lý cấp cao', 'Thiên Cơ':'hợp kế hoạch, kỹ thuật, tham mưu, phân tích', 'Thái Dương':'hợp đối ngoại, công chúng, khu vực nhà nước',
+        'Vũ Khúc':'hợp tài chính, ngân hàng, kinh doanh, quản trị tiền', 'Thiên Đồng':'hợp dịch vụ, chăm sóc khách hàng, việc ổn định ít cạnh tranh', 'Liêm Trinh':'hợp pháp lý, kiểm soát, kỹ thuật, nghề có kỷ luật',
+        'Thiên Phủ':'hợp quản lý tài sản, hành chính, tổ chức lớn', 'Thái Âm':'hợp bất động sản, tài chính, nghề tỉ mỉ', 'Tham Lang':'hợp kinh doanh, bán hàng, giao tế, sáng tạo',
+        'Cự Môn':'hợp luật, tư vấn, giảng dạy, truyền thông', 'Thiên Tướng':'hợp điều phối, quản lý dự án, vai trò phó tướng đáng tin', 'Thiên Lương':'hợp giáo dục, y tế, cố vấn, giám sát',
+        'Thất Sát':'hợp kỹ thuật, khởi nghiệp, việc cần quyết đoán', 'Phá Quân':'hợp đổi mới, tái cấu trúc, lĩnh vực mới; hay đổi việc' };
+      function palaceParas(pn) {
+        var chi = chiOf[pn], ms = mainsOf(chi), out = [], borrowed = false, src = chi;
+        out.push({ b: '', t: 'Cung ' + pn + ' tại ' + CHI[chi] + ', chủ về ' + PMEAN[pn] + '.' });
+        if (!ms.length) { src = mod(chi + 6, 12); ms = mainsOf(src); borrowed = true;
+          out.push({ b: 'Vô chính diệu. ', t: 'Mượn chính tinh cung đối ' + palAt[src] + ' (' + ms.map(function (s) { return s.n; }).join(', ') + ') để luận; lực yếu hơn, tính chất linh hoạt và phụ thuộc nhiều vào phụ tinh, đại hạn.' }); }
+        ms.forEach(function (s) {
+          var b = bright(s.n, src), extra = '';
+          if (b === 'sáng') extra = ' Sao đắc địa (sáng) nên mặt tích cực phát huy rõ.';
+          if (b === 'tối') extra = ' Sao hãm địa (tối) nên mặt tích cực giảm, dễ vất vả hơn — bù bằng nỗ lực bền bỉ.';
+          var hoaTxt = s.hoa === undefined ? '' : (borrowed ? ' (' + HOAL[s.hoa] + ' đóng ở cung gốc ' + palAt[src] + ', chỉ chiếu sang nên lực nhẹ hơn.)' : HOANOTE[s.hoa]);
+          var ctx = pn === 'Tài Bạch' ? ' Ở cung Tài Bạch: ' + TAI[s.n] + '.' : (pn === 'Quan Lộc' ? ' Ở cung Quan Lộc: ' + QUAN[s.n] + '.' : '');
+          out.push({ b: s.n + (s.hoa !== undefined && !borrowed ? ' – ' + HOAL[s.hoa] : '') + ' (' + STAR[s.n][0] + '): ', t: STAR[s.n][1] + ctx + hoaTxt + extra });
+        });
+        var mn = S[chi].filter(function (s) { return s.k !== 'main'; });
+        if (mn.length) out.push({ b: 'Phụ tinh: ', t: mn.map(function (s) { return s.n + (s.hoa !== undefined ? ' ' + HOAL[s.hoa] : '') + ' (' + MINOR[s.n] + ')'; }).join('; ') + '.' });
+        var tt = [];
+        if (tuan.indexOf(chi) >= 0) tt.push('Tuần');
+        if (triet.indexOf(chi) >= 0) tt.push('Triệt');
+        if (tt.length) out.push({ b: tt.join(' và ') + ' án ngữ: ', t: 'làm giảm lực các sao trong cung — tốt giảm tốt, xấu giảm xấu. Triệt nặng ở thời trẻ, Tuần ảnh hưởng dài hơn về sau.' });
+        return out;
+      }
+
+      var tp = [menh, mod(menh + 4, 12), mod(menh + 8, 12), mod(menh + 6, 12)], tg = [], tb = [];
+      tp.forEach(function (c) { var s = score(c); tg = tg.concat(s.g); tb = tb.concat(s.b); });
+      var tpText;
+      if (tg.length - tb.length >= 3) tpText = 'Tam phương tứ chính (Mệnh, Quan, Tài, Di) hội nhiều cát tinh: ' + tg.join(', ') + '. Nền tảng thuận, dễ gặp quý nhân và cơ hội; điểm cần giữ là đừng chủ quan.';
+      else if (tb.length - tg.length >= 2) tpText = 'Tam phương tứ chính hội nhiều sát tinh: ' + tb.join(', ') + '. Con đường đi lên dựa nhiều vào tự lực và rèn luyện; hợp môi trường cạnh tranh, kỹ thuật; giữ an toàn tài chính là đủ vững.';
+      else tpText = 'Tam phương tứ chính cát sát xen kẽ' + (tg.length ? ' — cát: ' + tg.join(', ') : '') + (tb.length ? '; sát: ' + tb.join(', ') : '') + '. Thuận nghịch tùy giai đoạn, kết quả phụ thuộc nhiều vào lựa chọn và đại hạn.';
+      var thuanLy = (menh % 2 === 0) === yang;
+      var menhKw = (mainsOf(menh).length ? mainsOf(menh) : mainsOf(mod(menh + 6, 12))).map(function (s) { return s.n + ' (' + STAR[s.n][0] + ')'; });
+      var mN = (mainsOf(menh).length ? mainsOf(menh) : mainsOf(mod(menh + 6, 12))).map(function (x) { return x.n; });
+      var oppN = mainsOf(mod(menh + 6, 12)).map(function (x) { return x.n; });
+      var tpN = []; tp.forEach(function (c) { mainsOf(c).forEach(function (x) { tpN.push(x.n); }); });
+      function hasIn(c, n) { return S[mod(c, 12)].some(function (x) { return x.n === n; }); }
+      var cach = [];
+      if (mN.some(function (x) { return ['Thất Sát','Phá Quân','Tham Lang'].indexOf(x) >= 0; })) cach.push(['Sát Phá Tham', 'đời nhiều biến động, mạnh ở khởi nghiệp, cạnh tranh, tái cấu trúc; càng chủ động đổi mới càng lên, ngại nhất là đứng yên']);
+      if (tpN.filter(function (x) { return ['Thiên Cơ','Thái Âm','Thiên Đồng','Thiên Lương'].indexOf(x) >= 0; }).length >= 3) cach.push(['Cơ Nguyệt Đồng Lương', 'hợp làm trong tổ chức, chuyên môn, hành chính, tư vấn; thăng tiến đều nhờ năng lực và uy tín hơn là mạo hiểm']);
+      if (mN.some(function (x) { return ['Tử Vi','Thiên Phủ','Vũ Khúc','Thiên Tướng'].indexOf(x) >= 0; }) && tpN.filter(function (x) { return ['Tử Vi','Thiên Phủ','Vũ Khúc','Thiên Tướng'].indexOf(x) >= 0; }).length >= 3) cach.push(['Tử Phủ Vũ Tướng', 'khí chất quản lý, tổ chức, giữ tài sản; hợp vai trò điều hành, tài chính, làm chủ']);
+      if (mN.indexOf('Thái Dương') >= 0 && mN.indexOf('Thái Âm') >= 0) cach.push(['Nhật Nguyệt đồng cung', 'vừa hướng ngoại vừa sâu sắc; hợp việc vừa giao tiếp vừa cần chiều sâu, nhưng tâm trạng dễ lên xuống theo hoàn cảnh']);
+      if (mN.indexOf('Cự Môn') >= 0 && (mN.indexOf('Thái Dương') >= 0 || oppN.indexOf('Thái Dương') >= 0)) cach.push(['Cự Nhật', 'sống bằng lời nói và uy tín: pháp lý, đối ngoại, giảng dạy, truyền thông']);
+      if (mN.indexOf('Thiên Cơ') >= 0 && mN.indexOf('Cự Môn') >= 0) cach.push(['Cơ Cự đồng lâm', 'đầu óc phân tích sắc, giỏi lập luận; hợp tư vấn, nghiên cứu, kinh doanh cần mưu lược']);
+      if (mN.indexOf('Vũ Khúc') >= 0 && mN.indexOf('Tham Lang') >= 0) cach.push(['Vũ Tham', 'phát muộn: giàu lên nhờ kinh doanh, tích lũy sau tuổi 30']);
+      tp.forEach(function (c) { if (hasIn(c, 'Thiên Mã') && (hasIn(c, 'Lộc Tồn') || S[c].some(function (x) { return x.hoa === 0; }))) cach.push(['Lộc Mã giao trì (' + palAt[c] + ')', 'tiền đến nhờ di chuyển, buôn bán, mở rộng địa bàn']); });
+      if ((hasIn(menh + 1, 'Tả Phù') && hasIn(menh - 1, 'Hữu Bật')) || (hasIn(menh - 1, 'Tả Phù') && hasIn(menh + 1, 'Hữu Bật'))) cach.push(['Tả Hữu giáp Mệnh', 'được nhiều người nâng đỡ, làm việc có trợ thủ']);
+      if ((hasIn(menh + 1, 'Văn Xương') && hasIn(menh - 1, 'Văn Khúc')) || (hasIn(menh - 1, 'Văn Xương') && hasIn(menh + 1, 'Văn Khúc'))) cach.push(['Xương Khúc giáp Mệnh', 'có học vấn, giỏi chữ nghĩa, giấy tờ']);
+      if ((hasIn(menh + 1, 'Địa Không') && hasIn(menh - 1, 'Địa Kiếp')) || (hasIn(menh - 1, 'Địa Không') && hasIn(menh + 1, 'Địa Kiếp'))) cach.push(['Không Kiếp giáp Mệnh', 'hay gặp hao hụt bất ngờ, nên sống có dự phòng']);
+      if (hasIn(menh, 'Lộc Tồn')) cach.push(['Lộc Tồn thủ Mệnh (Kình Đà giáp)', 'biết giữ của, tự lập; nhưng hay bị kẹp giữa áp lực hai phía, dễ cô đơn khi quyết']);
+      if (!mainsOf(menh).length && (tuan.indexOf(menh) >= 0 || triet.indexOf(menh) >= 0)) cach.push(['Mệnh vô chính diệu gặp Tuần/Triệt', 'sách gọi là "vô chính diệu đắc không" — về sau dễ khá lên nhờ tự lực']);
+      var ov = [
+        { b: 'Bản mệnh ' + banMenh[0] + ' (' + banMenh[1] + '), ' + CUCN[cuc] + '. ', t: rel(banMenh[1], cungNa[1]) + ' Âm dương ' + (thuanLy ? 'thuận lý' : 'nghịch lý') + ' (năm ' + (yang ? 'dương' : 'âm') + ', Mệnh đóng cung ' + (menh % 2 === 0 ? 'dương' : 'âm') + ').' },
+        { b: mainsOf(menh).length ? 'Mệnh có: ' : 'Mệnh vô chính diệu, mượn cung đối: ', t: menhKw.join('; ') + '.' },
+        { b: '', t: tpText },
+        { b: cach.length ? 'Cách cục: ' : '', t: cach.length ? cach.map(function (x) { return x[0] + ' — ' + x[1]; }).join('; ') + '.' : 'Không rơi vào cách cục điển hình; tính chất do chính tinh ở Mệnh quyết định là chủ yếu.' },
+        { b: '', t: THANCU[palAt[than]] }
+      ];
+      notes.forEach(function (n) { ov.push({ b: 'Ghi chú: ', t: n }); });
+      var readings = [{ title: 'Tổng quan', paras: ov }];
+      ['Mệnh','Quan Lộc','Tài Bạch','Thiên Di','Phu Thê','Tật Ách','Phúc Đức','Điền Trạch'].forEach(function (pn) { readings.push({ title: 'Cung ' + pn, paras: palaceParas(pn) }); });
+      var vh = [];
+      if (cur) {
+        var sc = score(cur.chi), cm = mainsOf(cur.chi);
+        var tone = sc.g.length - sc.b.length >= 2 ? 'Giai đoạn thuận, nên chủ động mở rộng, nhận trách nhiệm lớn.' : (sc.b.length - sc.g.length >= 2 ? 'Giai đoạn nhiều thử thách: ưu tiên giữ vững, kiểm soát rủi ro, tránh đòn bẩy cao.' : 'Giai đoạn cát hung xen kẽ: làm chắc từng bước.');
+        var dhh = dhHoa(cur);
+        if (dhh) vh.push({ b: 'Tứ hóa đại hạn (can cung ' + dhh.can + ' ' + CHI[cur.chi] + ', chi phối cả 10 năm): ', t: dhh.list.map(function (x) { return HOAL[x.j] + ' ' + x.n + ' → ' + x.pal; }).join('; ') + '. Cung có Hóa Lộc là nơi 10 năm này dễ sinh lợi; cung có Hóa Kỵ là mảng cần giữ suốt giai đoạn.' });
+        vh.push({ b: 'Đại hạn hiện tại (tuổi ' + cur.from + '–' + cur.to + ') ở cung ' + cur.palace + ': ', t: (cm.length ? cm.map(function (s) { return s.n; }).join(', ') : 'vô chính diệu') + (sc.g.length ? '; cát: ' + sc.g.join(', ') : '') + (sc.b.length ? '; sát: ' + sc.b.join(', ') : '') + '. ' + tone });
+      } else if (age < cuc) vh.push({ b: '', t: 'Chưa vào đại hạn đầu (bắt đầu từ ' + cuc + ' tuổi).' });
+      var lnSc = score(nowChiI);
+      vh.push({ b: 'Lưu niên ' + inp.nowLY + ' (' + nowCan + ' ' + CHI[nowChiI] + '): ', t: 'Thái Tuế năm nay đi vào cung ' + palAt[nowChiI] + ' — mảng ' + PMEAN[palAt[nowChiI]] + ' là trọng tâm của năm' + (lnSc.b.length ? ', có ' + lnSc.b.join(', ') + ' nên cần thận trọng' : '') + (lnSc.g.length ? ', được ' + lnSc.g.join(', ') + ' hỗ trợ' : '') + '.' });
+      readings.push({ title: 'Đại hạn hiện tại và lưu niên', paras: vh });
+
+      var findPal = function (n) { for (var c = 0; c < 12; c++) for (var j = 0; j < S[c].length; j++) if (S[c][j].n === n) return palAt[c] + ' (' + CHI[c] + ')'; return ''; };
+      var tuhoa = hoa.map(function (n, j) { var p = findPal(n); return { l: HOAL[j], t: n + (p ? ' — đóng tại cung ' + p : ' — không có trên lá số') }; });
+      var solarTxt = inp.solar.d + '/' + inp.solar.m + '/' + inp.solar.y;
+      var lunTxt = L.d + '/' + L.m + (L.leap ? ' nhuận' : '') + '/' + L.y;
+      var facts = [
+        { k: 'ÂM LỊCH', v: lunTxt }, { k: 'NĂM SINH', v: CAN[canY] + ' ' + CHI[chiY] + ' · ' + (yang ? 'Dương ' : 'Âm ') + (g === 'nam' ? 'Nam' : 'Nữ') },
+        { k: 'BẢN MỆNH', v: banMenh[0] }, { k: 'CỤC', v: CUCN[cuc] },
+        { k: 'CUNG MỆNH', v: CAN[menhCan] + ' ' + CHI[menh] }, { k: 'THÂN CƯ', v: palAt[than] },
+        { k: 'TUỔI ÂM HIỆN TẠI', v: String(age) }, { k: 'ĐẠI HẠN HIỆN TẠI', v: cur ? cur.palace + ' (' + cur.from + '–' + cur.to + ')' : '—' }
+      ];
+      var center = ['Âm lịch ' + lunTxt, 'Năm ' + CAN[canY] + ' ' + CHI[chiY] + ' · giờ ' + CHI[h], 'Bản mệnh ' + banMenh[0], CUCN[cuc] + ' · Mệnh ' + CHI[menh], 'Đại hạn đi ' + (fwd ? 'thuận' : 'nghịch')];
+
+
+      var CUUN = { 'La Hầu':'sao cần giữ gìn: chú ý lời nói và giấy tờ, tránh tranh chấp', 'Kế Đô':'sao cần giữ gìn: chú tâm gia đình, chi tiêu có kế hoạch',
+        'Thái Bạch':'sao cần giữ gìn: hạn chế khoản chi và đầu tư lớn', 'Thổ Tú':'sao trung bình: chọn người cộng tác kỹ',
+        'Thủy Diệu':'sao trung bình: tài lộc khá, cẩn trọng lời nói và khi đi sông nước', 'Vân Hớn':'sao trung bình: giữ bình tĩnh, kiểm kỹ giấy tờ',
+        'Thái Dương':'sao tốt: công danh, may mắn (tốt hơn với nam)', 'Thái Âm':'sao tốt: tài lộc, danh lợi (tốt hơn với nữ)', 'Mộc Đức':'sao tốt: bình an, hỷ sự' };
+      var REM = { 'Mệnh':'Giữ nhịp sinh hoạt đều; việc lớn để qua một đêm rồi mới quyết.', 'Tài Bạch':'Giữ quỹ dự phòng 6–12 tháng; không tính tiền vào trước khi tiền thực về; chia nhỏ khoản chi lớn.',
+        'Điền Trạch':'Kiểm pháp lý thật kỹ trước khi mua bán; vay vừa sức trả nợ; mua bảo hiểm tài sản.', 'Quan Lộc':'Làm chắc hồ sơ, lưu văn bản cho việc quan trọng; góp ý thẳng nhưng mềm, tránh đối đầu.',
+        'Tật Ách':'Khám tổng quát mỗi năm; ngủ đủ, vận động đều; có triệu chứng thì đi khám sớm.', 'Phu Thê':'Dành thời gian riêng cho vợ chồng; bàn bạc trước khi quyết chuyện tiền bạc chung.',
+        'Tử Tức':'Đồng hành cùng con nhiều hơn; lắng nghe trước khi nhắc nhở.', 'Nô Bộc':'Hợp tác có hợp đồng, chia rõ trách nhiệm và tiền; không bảo lãnh, không cho vay số tiền mình không chấp nhận mất.',
+        'Thiên Di':'Đi xa có kế hoạch, mua bảo hiểm, cẩn thận giao thông.', 'Phụ Mẫu':'Quan tâm sức khỏe cha mẹ; với cấp trên, trao đổi rõ ràng bằng văn bản.',
+        'Phúc Đức':'Dành thời gian tĩnh tâm; giữ hòa khí họ hàng; làm việc thiện vừa sức.', 'Huynh Đệ':'Tiền bạc với anh em rõ ràng; chưa thống nhất thì chưa góp vốn chung.' };
+      var CUUREM = { 'La Hầu':'Giữ lời nói, giấy tờ rõ ràng, tránh tranh chấp pháp lý.', 'Kế Đô':'Chăm lo gia đình, chi tiêu có kế hoạch, giữ tinh thần thoải mái.', 'Thái Bạch':'Hạn chế khoản chi, đầu tư lớn; giữ tiền mặt.',
+        'Vân Hớn':'Giữ bình tĩnh khi tranh luận, kiểm kỹ giấy tờ.', 'Thổ Tú':'Chọn người cộng tác kỹ, tránh nghe một chiều.', 'Thủy Diệu':'Cẩn trọng lời nói; an toàn khi đi sông nước.' };
+
+      /* ===== Phong thủy: Bát Trạch, Thái Tuế, Phi tinh năm, ngũ hành màu ===== */
+      var DIRN = { N:'Bắc', NE:'Đông Bắc', E:'Đông', SE:'Đông Nam', S:'Nam', SW:'Tây Nam', W:'Tây', NW:'Tây Bắc' };
+      var KUA = { 1:['Khảm','Thủy','Đông','SE','E','S','N','W','NE','NW','SW'], 2:['Khôn','Thổ','Tây','NE','W','NW','SW','E','SE','S','N'],
+        3:['Chấn','Mộc','Đông','S','N','SE','E','SW','NW','NE','W'], 4:['Tốn','Mộc','Đông','N','S','E','SE','NW','SW','W','NE'],
+        6:['Càn','Kim','Tây','W','NE','SW','NW','SE','E','N','S'], 7:['Đoài','Kim','Tây','NW','SW','NE','W','N','S','SE','E'],
+        8:['Cấn','Thổ','Tây','SW','NW','W','NE','S','N','E','SE'], 9:['Ly','Hỏa','Đông','E','SE','N','S','NE','W','SW','NW'] };
+      var BT = [['Sinh Khí','tài lộc, danh tiếng, phát triển'],['Thiên Y','sức khỏe, quý nhân giúp đỡ'],['Diên Niên','tình cảm, gia đạo, quan hệ bền'],['Phục Vị','bình an, học tập, tĩnh tâm'],
+        ['Họa Hại','thị phi nhỏ, việc không suôn'],['Ngũ Quỷ','tranh chấp, hao tài'],['Lục Sát','rắc rối tình cảm, kiện tụng'],['Tuyệt Mệnh','nặng nhất: sức khỏe, đổ vỡ']];
+      var kuaN = g === 'nam' ? mod(11 - mod(L.y, 9) - 1, 9) + 1 : mod(mod(L.y, 9) + 4 - 1, 9) + 1;
+      if (kuaN === 5) kuaN = g === 'nam' ? 2 : 8;
+      var K = KUA[kuaN];
+      var COLOR = { 'Kim':'trắng, bạc, xám, ghi', 'Mộc':'xanh lá', 'Thủy':'đen, xanh dương đậm', 'Hỏa':'đỏ, hồng, cam, tím', 'Thổ':'vàng, nâu đất, be' };
+      function motherOf(x) { for (var k in SINH) if (SINH[k] === x) return k; return ''; }
+      function killerOf(x) { for (var k in KHAC) if (KHAC[k] === x) return k; return ''; }
+      var hM = banMenh[1], hMother = motherOf(hM), hKill = killerOf(hM), hChild = SINH[hM], hWife = KHAC[hM];
+      function relChi(a, b) {
+        var r = [];
+        if (a === b) r.push('trực');
+        if (mod(a - b, 12) === 6) r.push('xung');
+        var hinh = [[2,5],[5,8],[8,2],[1,10],[10,7],[7,1],[0,3],[3,0]];
+        if (a !== b && hinh.some(function (x) { return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); })) r.push('hình');
+        if (a === b && [4,6,9,11].indexOf(a) >= 0) r.push('tự hình');
+        if (mod(a + b, 12) === 7) r.push('hại');
+        var pha = [[0,9],[1,4],[2,11],[3,6],[5,8],[7,10]];
+        if (pha.some(function (x) { return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); })) r.push('phá');
+        if (a !== b && a % 4 === b % 4) r.push('tam hợp');
+        if (mod(a + b, 12) === 1) r.push('lục hợp');
+        return r;
+      }
+      var hop = [], ky = [];
+      for (var zc = 0; zc < 12; zc++) {
+        if (zc === chiY) continue;
+        var rr = relChi(chiY, zc);
+        var good = rr.filter(function (x) { return x === 'tam hợp' || x === 'lục hợp'; }), bad = rr.filter(function (x) { return ['xung','hình','hại','phá'].indexOf(x) >= 0; });
+        if (zc % 3 === chiY % 3 && bad.indexOf('xung') < 0) bad.push('tứ hành xung');
+        if (good.length && !bad.length) hop.push(CHI[zc] + ' (' + good.join(', ') + ')');
+        if (bad.length) ky.push(CHI[zc] + ' (' + bad.join(', ') + ')');
+      }
+      var CHIDIR = { 0:'N', 1:'NE', 2:'NE', 3:'E', 4:'SE', 5:'SE', 6:'S', 7:'SW', 8:'SW', 9:'W', 10:'NW', 11:'NW' };
+
+      /* ===== Thiên can – Địa chi ===== */
+      var CANH = ['Mộc','Mộc','Hỏa','Hỏa','Thổ','Thổ','Kim','Kim','Thủy','Thủy'];
+      var CHIH = ['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy'];
+      var GIAP = ['Chuột','Trâu','Hổ','Mèo','Rồng','Rắn','Ngựa','Dê','Khỉ','Gà','Chó','Heo'];
+      function elRel(a, b) { if (a === b) return ['đồng hành', 0]; if (SINH[a] === b) return [a + ' sinh ' + b, 1]; if (SINH[b] === a) return [b + ' sinh ' + a, 1]; if (KHAC[a] === b) return [a + ' khắc ' + b, -1]; return [b + ' khắc ' + a, -1]; }
+      function canRel(a, b) {
+        if (a === b) return ['cùng can', 0];
+        if (mod(a - b, 10) === 5) return ['ngũ hợp, hóa ' + ['Thổ','Kim','Thủy','Mộc','Hỏa'][Math.min(a, b) % 5], 2];
+        if ([[0,6],[1,7],[2,8],[3,9]].some(function (x) { return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); })) return ['tương xung', -2];
+        var e = elRel(CANH[a], CANH[b]); return [e[0], e[1]];
+      }
+      function chiScore(a, b) {
+        var r = relChi(a, b), v = 0;
+        r.forEach(function (x) { v += { 'tam hợp':2, 'lục hợp':2, 'xung':-2, 'hình':-1, 'hại':-1, 'phá':-1, 'trực':0, 'tự hình':0 }[x] || 0; });
+        if (a !== b && a % 3 === b % 3 && r.indexOf('xung') < 0) { r.push('tứ hành xung'); v -= 1; }
+        return [r.length ? r.join(', ') : 'bình thường', v];
+      }
+      var ccSelf = elRel(CANH[canY], CHIH[chiY]);
+      var ccSelfTxt = CANH[canY] === CHIH[chiY] ? 'Can chi đồng hành (' + CANH[canY] + '): ý chí và hoàn cảnh thuận chiều, sống nhất quán.'
+        : (SINH[CANH[canY]] === CHIH[chiY] ? 'Can sinh chi (' + CANH[canY] + ' sinh ' + CHIH[chiY] + '): hay lo cho người khác, cho nhiều hơn nhận, nên biết giữ sức.'
+        : (SINH[CHIH[chiY]] === CANH[canY] ? 'Chi sinh can (' + CHIH[chiY] + ' sinh ' + CANH[canY] + '): được hoàn cảnh, gia đình nâng đỡ, thuận lợi tự nhiên.'
+        : (KHAC[CANH[canY]] === CHIH[chiY] ? 'Can khắc chi (' + CANH[canY] + ' khắc ' + CHIH[chiY] + '): ý chí mạnh, tự mở đường, thành quả đến từ nỗ lực bản thân.'
+        : 'Chi khắc can (' + CHIH[chiY] + ' khắc ' + CANH[canY] + '): hoàn cảnh hay tạo áp lực, cần bền bỉ và chọn môi trường hợp.')));
+      var mates = [];
+      for (var yb = L.y - 15; yb <= L.y + 15; yb++) {
+        if (yb === L.y) continue;
+        var bc2 = mod(yb - 4, 10), bz2 = mod(yb - 4, 12), cr = canRel(canY, bc2), zr = chiScore(chiY, bz2), na2 = napAm(bc2, bz2), nr2 = elRel(banMenh[1], na2[1]);
+        var tot = cr[1] + zr[1] + nr2[1];
+        mates.push({ y: yb, cc: CAN[bc2] + ' ' + CHI[bz2], tot: tot, why: 'can: ' + cr[0] + '; chi: ' + zr[0] + '; mệnh: ' + nr2[0] });
+      }
+      var veryGood = mates.filter(function (m) { return m.tot >= 3; }), goodM = mates.filter(function (m) { return m.tot >= 1 && m.tot < 3; }), badM = mates.filter(function (m) { return m.tot <= -2; });
+      function mList(a) { return a.length ? a.map(function (m) { return m.y + ' ' + m.cc + ' (' + m.why + ')'; }).join('; ') : 'không có trong khoảng 15 năm quanh tuổi'; }
+      var canChiNatal = {
+        facts: [{ k: 'THIÊN CAN', v: CAN[canY] + ' · ' + CANH[canY] + ' ' + (yang ? 'dương' : 'âm') }, { k: 'ĐỊA CHI', v: CHI[chiY] + ' (' + GIAP[chiY] + ') · ' + CHIH[chiY] },
+          { k: 'PHƯƠNG VỊ TUỔI', v: DIRN[CHIDIR[chiY]] }, { k: 'NẠP ÂM', v: banMenh[0] }],
+        paras: [
+          { b: 'Can – chi năm sinh: ', t: ccSelfTxt },
+          { b: 'Thiên can hợp – kỵ: ', t: 'can ' + CAN[canY] + ' ngũ hợp với can ' + CAN[mod(canY + 5, 10)] + ' (hóa ' + ['Thổ','Kim','Thủy','Mộc','Hỏa'][canY % 5] + ')' + ([0,1,2,3].indexOf(canY) >= 0 || [6,7,8,9].indexOf(canY) >= 0 ? ', tương xung với can ' + CAN[canY < 4 ? canY + 6 : canY - 6] : '') + '.' },
+          { b: 'Địa chi hợp – kỵ: ', t: 'tuổi ' + CHI[chiY] + ' hợp ' + hop.join(', ') + '; kỵ ' + ky.join(', ') + '.' },
+          { b: 'Năm sinh rất hợp (làm ăn, hôn nhân): ', t: mList(veryGood) + '.' },
+          { b: 'Năm sinh hợp: ', t: mList(goodM) + '.' },
+          { b: 'Năm sinh nên cẩn trọng khi hợp tác lớn: ', t: mList(badM) + '. Không phải tránh hẳn — phân vai, hợp đồng rõ ràng là đủ.' }
+        ]
+      };
+      var bc = { N:0, NE:1, E:2, SE:3, S:4, SW:5, W:6, NW:7 };
+      var dirs = ['SK','TY','DN','PV','HH','NQ','LS','TM'].map(function (x, i) { return { code: K[3 + i], name: BT[i][0], mean: BT[i][1], good: i < 4 }; });
+      var fengNatal = {
+        facts: [{ k: 'CUNG PHI (BÁT TRẠCH)', v: K[0] + ' · ' + K[1] }, { k: 'NHÓM', v: K[2] + ' tứ mệnh' }, { k: 'BẢN MỆNH', v: banMenh[0] }, { k: 'HƯỚNG TỐT NHẤT', v: DIRN[K[3]] + ' (Sinh Khí)' }],
+        dirs: dirs.map(function (d) { return { dir: DIRN[d.code], name: d.name, mean: d.mean, bg: d.good ? '#E8F3EC' : '#FBEAE6', fg: d.good ? '#22573D' : '#8A2A1C' }; }),
+        paras: [
+          { b: 'Hướng nên dùng: ', t: 'bàn làm việc ngồi nhìn về ' + DIRN[K[3]] + ' (Sinh Khí) hoặc ' + DIRN[K[5]] + ' (Diên Niên); đầu giường quay về ' + DIRN[K[4]] + ' (Thiên Y) hoặc ' + DIRN[K[6]] + ' (Phục Vị); cửa chính, hướng nhà ưu tiên 4 hướng tốt của ' + K[2] + ' tứ mệnh.' },
+          { b: 'Hướng nên tránh: ', t: DIRN[K[10]] + ' (Tuyệt Mệnh), ' + DIRN[K[8]] + ' (Ngũ Quỷ) — không đặt bàn làm việc, đầu giường, cửa chính quay về các hướng này nếu chọn được.' },
+          { b: 'Màu hạp: ', t: 'mệnh ' + hM + ' hợp nhất màu ' + COLOR[hMother] + ' (' + hMother + ' sinh ' + hM + '), và màu bản mệnh ' + COLOR[hM] + '. Dùng được màu ' + COLOR[hWife] + ' (' + hM + ' khắc ' + hWife + ', mình chế ngự được). Hạn chế màu ' + COLOR[hKill] + ' (' + hKill + ' khắc ' + hM + ') và dùng ít màu ' + COLOR[hChild] + ' (' + hM + ' sinh ' + hChild + ', hao sức).' },
+          { b: 'Tuổi hợp: ', t: hop.join('; ') + '. Hợp làm ăn, kết giao, hôn nhân.' },
+          { b: 'Tuổi kỵ: ', t: ky.join('; ') + '. Không phải tránh hẳn; hợp tác thì phân vai, hợp đồng rõ ràng.' }
+        ]
+      };
+      var STAR9 = { 1:['Nhất Bạch','quý nhân, sự nghiệp',1], 2:['Nhị Hắc','bệnh tật',-2], 3:['Tam Bích','thị phi, tranh cãi',-1], 4:['Tứ Lục','học hành, văn chương',1],
+        5:['Ngũ Hoàng','tai họa, trắc trở',-3], 6:['Lục Bạch','quyền lực, quý nhân',1], 7:['Thất Xích','hao tài, mất mát (vận 9)',-1], 8:['Bát Bạch','tài lộc',2], 9:['Cửu Tử','hỷ sự, vượng khí vận 9',2] };
+      var FLY = ['C','NW','W','NE','S','N','SW','E','SE'];
+      function fengYear(Y) {
+        var yc = mod(Y - 4, 10), yz = mod(Y - 4, 12), center = mod(1 - (Y - 2025), 9) + 1, at = {};
+        FLY.forEach(function (d, i) { at[d] = mod(center - 1 + i, 9) + 1; });
+        var tsDir = CHIDIR[yz], tpDir = CHIDIR[mod(yz + 6, 12)];
+        var ssDir = [8,0,4].indexOf(yz) >= 0 ? 'S' : ([2,6,10].indexOf(yz) >= 0 ? 'N' : ([5,9,1].indexOf(yz) >= 0 ? 'E' : 'W'));
+        var fiveDir = '', twoDir = '';
+        for (var d in at) { if (at[d] === 5 && d !== 'C') fiveDir = d; if (at[d] === 2 && d !== 'C') twoDir = d; }
+        var bad = {}; [tsDir, tpDir, ssDir, fiveDir, twoDir].forEach(function (x) { if (x) bad[x] = true; });
+        var rel = relChi(yz, chiY), relBad = rel.filter(function (x) { return ['trực','xung','hình','tự hình','hại','phá'].indexOf(x) >= 0; }), relGood = rel.filter(function (x) { return x === 'tam hợp' || x === 'lục hợp'; });
+        var naY = napAm(yc, yz), nr;
+        if (naY[1] === hM) nr = ['đồng hành', 2]; else if (SINH[naY[1]] === hM) nr = ['năm sinh mệnh (được trợ)', 6]; else if (SINH[hM] === naY[1]) nr = ['mệnh sinh năm (hao sức)', -2];
+        else if (KHAC[hM] === naY[1]) nr = ['mệnh khắc năm (vất vả mới được)', -1]; else nr = ['năm khắc mệnh (bị áp lực)', -6];
+        var bestDirs = [], avoidDirs = [];
+        dirs.forEach(function (dd) {
+          var st = at[dd.code], q = STAR9[st];
+          if (dd.good && q[2] > 0 && !bad[dd.code]) bestDirs.push(DIRN[dd.code] + ' (' + dd.name + ' gặp sao ' + st + ' ' + q[0] + ')');
+          if (dd.good && (q[2] < 0 || bad[dd.code])) avoidDirs.push(DIRN[dd.code] + ' (' + dd.name + ' nhưng năm nay gặp ' + (q[2] < 0 ? 'sao ' + st + ' ' + q[0] : 'sát khí năm') + ')');
+        });
+        var ttTxt = relBad.length ? 'Tuổi ' + CHI[chiY] + ' phạm Thái Tuế năm ' + CHI[yz] + ': ' + relBad.join(', ') + '.' : (relGood.length ? 'Tuổi ' + CHI[chiY] + ' ' + relGood.join(', ') + ' với năm ' + CHI[yz] + ': được Thái Tuế phù trợ.' : 'Tuổi ' + CHI[chiY] + ' không phạm Thái Tuế năm ' + CHI[yz] + '.');
+        var ttScore = 0;
+        relBad.forEach(function (x) { ttScore += { 'trực':-8, 'xung':-12, 'hình':-6, 'tự hình':-4, 'hại':-5, 'phá':-4 }[x]; });
+        relGood.forEach(function (x) { ttScore += x === 'lục hợp' ? 8 : 6; });
+        var cy = canRel(yc, canY), zy = chiScore(yz, chiY);
+        if (cy[0].indexOf('ngũ hợp') < 0 && cy[0] !== 'tương xung' && cy[0] !== 'cùng can') {
+          var eY = CANH[yc], eM = CANH[canY];
+          cy = eY === eM ? ['đồng hành', 0] : (SINH[eY] === eM ? ['can năm sinh can tuổi (được trợ)', 1] : (SINH[eM] === eY ? ['can tuổi sinh can năm (hao sức)', 0] : (KHAC[eM] === eY ? ['can tuổi khắc can năm (vất vả mới được)', 0] : ['can năm khắc can tuổi (thiên khắc)', -2])));
+        }
+        var thienKhac = KHAC[CANH[yc]] === CANH[canY] || cy[0] === 'tương xung', diaXung = relBad.indexOf('xung') >= 0;
+        var ccTxt = 'Thiên can năm ' + CAN[yc] + ' (' + CANH[yc] + ') với can tuổi ' + CAN[canY] + ' (' + CANH[canY] + '): ' + cy[0] + '. Địa chi ' + CHI[yz] + ' với ' + CHI[chiY] + ': ' + zy[0] + '. ' +
+          (relBad.indexOf('trực') >= 0 ? 'Năm tuổi (trực Thái Tuế)' + (thienKhac ? ', lại gặp thiên khắc' : '') + ': năm nên giữ ổn định, tránh thay đổi lớn.' : '') + (relBad.indexOf('trực') >= 0 ? '' : (thienKhac && diaXung ? 'Thế "Thiên khắc Địa xung" — năm biến động mạnh nhất, việc lớn nên hoãn hoặc làm rất chắc.' : (diaXung ? 'Chỉ có địa xung, thiên can không khắc nên mức độ nhẹ hơn thế Thiên khắc Địa xung.' : (thienKhac ? 'Chỉ có thiên khắc: áp lực đến từ bên ngoài, giữ mềm mỏng là qua.' : (zy[1] < 0 ? 'Địa chi có điểm kỵ nhẹ (' + zy[0] + '): giữ hòa khí, tránh tranh chấp không đáng.' : (cy[1] > 0 || zy[1] > 0 ? 'Can chi năm có điểm hợp với tuổi: thuận để mở việc.' : 'Can chi năm bình hòa với tuổi.'))))));
+        ttScore += cy[1] * 2 + (thienKhac && diaXung ? -6 : 0);
+        var paras = [
+          { b: 'Thiên can – Địa chi: ', t: ccTxt },
+          { b: 'Thái Tuế: ', t: ttTxt + (relBad.length ? ' Năm nên giữ ổn định, làm chắc từng việc; theo lệ Hồng Kông, người phạm Thái Tuế thường lễ Thái Tuế đầu năm và tránh động thổ hướng ' + DIRN[tsDir] + '.' : '') },
+          { b: 'Mệnh so với năm: ', t: 'bản mệnh ' + banMenh[0] + ' (' + hM + ') gặp năm ' + CAN[yc] + ' ' + CHI[yz] + ' nạp âm ' + naY[0] + ' (' + naY[1] + '): ' + nr[0] + '.' },
+          { b: 'Phi tinh năm: ', t: 'sao ' + center + ' ' + STAR9[center][0] + ' nhập trung cung. Ngũ Hoàng ở ' + DIRN[fiveDir] + ', Nhị Hắc ở ' + DIRN[twoDir] + ', Thái Tuế ở ' + DIRN[tsDir] + ', Tuế Phá ở ' + DIRN[tpDir] + ', Tam Sát ở ' + DIRN[ssDir] + ' — năm nay không động thổ, sửa chữa lớn ở các hướng này; không ngồi quay mặt về Thái Tuế, không ngồi quay lưng về Tam Sát.' },
+          { b: 'Hướng tốt nên dùng năm nay: ', t: bestDirs.length ? bestDirs.join('; ') + '.' : 'các hướng tốt cá nhân năm nay đều gặp sao xấu — dùng hướng Phục Vị ' + DIRN[K[6]] + ', giữ yên.' },
+          { b: 'Hướng tốt nhưng năm nay nên hạn chế: ', t: avoidDirs.length ? avoidDirs.join('; ') + '.' : 'không có.' },
+          { b: 'Màu hạp năm nay: ', t: 'vẫn theo bản mệnh: ' + COLOR[hMother] + ', ' + COLOR[hM] + '; hạn chế ' + COLOR[hKill] + '.' }
+        ];
+
+        var tk = function (v) { return v > 0 ? ['Tốt', '#22573D', '#E8F3EC'] : (v < 0 ? ['Xấu', '#8A2A1C', '#FBEAE6'] : ['Bình hòa', '#7A4A00', '#FBF1DC']); };
+        var cyv = cy[0].indexOf('ngũ hợp') >= 0 || cy[0].indexOf('được trợ') >= 0 ? 1 : (cy[0] === 'tương xung' || cy[0].indexOf('thiên khắc') >= 0 ? -1 : 0);
+        var cyM = cy[0].indexOf('ngũ hợp') >= 0 ? 'can hợp: dễ gặp quý nhân, hợp tác thuận, ký kết dễ thành' : (cy[0] === 'tương xung' ? 'can xung: ý kiến dễ trái chiều, tránh quyết định vội và đối đầu trực diện'
+          : (cy[0].indexOf('được trợ') >= 0 ? 'được năm trợ lực: bỏ công sức ra là có kết quả' : (cy[0].indexOf('hao sức') >= 0 ? 'mình phải cho đi nhiều: kết quả đến chậm, giữ sức'
+          : (cy[0].indexOf('vất vả') >= 0 ? 'mình chế ngự được năm: chủ động nhưng vất vả mới thành' : (cy[0].indexOf('thiên khắc') >= 0 ? 'năm khắc tuổi: chịu áp lực từ bên ngoài, cấp trên, cơ quan quản lý' : 'bình hòa, có cạnh tranh ngang hàng')))));
+        var zv = relGood.length && !relBad.length ? 1 : (relBad.length ? -1 : (zy[1] < 0 ? -1 : 0));
+        var ZM = { 'trực':'năm tuổi: giữ ổn định, tránh thay đổi lớn', 'xung':'xung Thái Tuế: biến động công việc, chỗ ở, dễ va chạm', 'hình':'dễ thị phi, kiện tụng, vướng giấy tờ', 'tự hình':'tự gây áp lực cho mình',
+          'hại':'đề phòng tiểu nhân, hiểu lầm', 'phá':'việc dễ đổ vỡ giữa chừng, cần chốt từng bước', 'tam hợp':'được Thái Tuế phù trợ: thuận khởi sự', 'lục hợp':'được Thái Tuế phù trợ: thuận khởi sự, có người giúp', 'tứ hành xung':'áp lực nhẹ, va chạm nhỏ' };
+        var zMs = zy[0] === 'bình thường' ? ['không phạm Thái Tuế, năm bình ổn'] : uniq(zy[0].split(', ').map(function (x) { return ZM[x]; }));
+        var nv = nr[1] > 0 ? 1 : (nr[1] <= -6 ? -1 : 0);
+        var nM = nr[1] >= 6 ? 'được năm nuôi dưỡng: sức khỏe, tài lộc có nền' : (nr[1] === 2 ? 'đồng hành: bình ổn' : (nr[1] === -2 ? 'mệnh nuôi năm: hao sức, hao tiền, nên tiết chế' : (nr[1] === -1 ? 'mệnh khắc năm: làm được nhưng tốn công' : 'năm khắc mệnh: áp lực, dễ mệt, cần giữ gìn')));
+        var fs = clamp(half(6 + cyv * 1.2 + zv * 1.5 + nv * 1.2 + (zv === 0 && zy[1] < 0 ? -0.5 : 0) + (thienKhac && diaXung ? -1.5 : 0) + (relBad.indexOf('trực') >= 0 ? -0.5 : 0)), 1, 10);
+        var fsG = fs >= 7.5 ? ['Thuận', '#22573D', '#E8F3EC'] : (fs >= 6 ? ['Khá', '#1F4E79', '#E6EEF7'] : (fs >= 4.5 ? ['Trung bình', '#7A4A00', '#FBF1DC'] : ['Cần giữ gìn', '#8A2A1C', '#FBEAE6']));
+        var conc = (thienKhac && diaXung ? 'Thiên khắc Địa xung: năm biến động mạnh, việc lớn nên hoãn hoặc làm thật chắc. ' : '') +
+          (fs >= 7.5 ? 'Can chi và mệnh đều hợp, năm thuận để khởi sự, mở rộng.' : (fs >= 6 ? 'Năm có điểm tựa, chủ động được; giữ kỹ mặt còn yếu.' : (fs >= 4.5 ? 'Năm cát hung xen nhau, đi đều, làm chắc từng việc.' : 'Năm nhiều áp lực về can chi – mệnh: ưu tiên an toàn, giữ ổn định.')));
+        var cmp = { can: CAN[yc], chi: CHI[yz], cc: CAN[yc] + ' ' + CHI[yz], na: naY[0], score: fs, grade: fsG, conc: conc, rows: [
+          { k: 'Thiên can', a: CAN[yc] + ' (' + CANH[yc] + ' ' + (yc % 2 ? 'âm' : 'dương') + ')', b: CAN[canY] + ' (' + CANH[canY] + ' ' + (canY % 2 ? 'âm' : 'dương') + ')', rel: cy[0], t: tk(cyv), m: cyM },
+          { k: 'Địa chi', a: CHI[yz] + ' (' + CHIH[yz] + ')', b: CHI[chiY] + ' (' + CHIH[chiY] + ')', rel: zy[0], t: tk(zv), m: zMs.join('; ') },
+          { k: 'Mệnh nạp âm', a: naY[0] + ' (' + naY[1] + ')', b: banMenh[0] + ' (' + hM + ')', rel: nr[0], t: tk(nv), m: nM },
+          { k: 'Cung phi & hướng', a: 'sao ' + center + ' ' + STAR9[center][0] + ' nhập trung cung', b: 'cung ' + K[0] + ' (' + K[1] + ', ' + K[2] + ' tứ trạch)', rel: 'hướng nên dùng: ' + (bestDirs.length ? bestDirs[0].split(' (')[0] : DIRN[K[6]]), t: tk(bestDirs.length ? 1 : 0), m: 'kiêng động thổ hướng ' + DIRN[fiveDir] + ' (Ngũ Hoàng), ' + DIRN[ssDir] + ' (Tam Sát), ' + DIRN[tsDir] + ' (Thái Tuế)' }
+        ] };
+        return { cmp: cmp, paras: paras, ttScore: ttScore, naScore: nr[1], relBad: relBad, five: DIRN[fiveDir], ts: DIRN[tsDir], tp: DIRN[tpDir], ss: DIRN[ssDir], best: bestDirs.length ? bestDirs[0].split(' (')[0] : DIRN[K[6]], chart: ['SE','S','SW','E','C','W','NE','N','NW'].map(function (d) { return { d: d === 'C' ? 'Giữa' : DIRN[d], st: at[d] + ' ' + STAR9[at[d]][0], bg: STAR9[at[d]][2] > 0 ? '#E8F3EC' : (STAR9[at[d]][2] < -1 ? '#FBEAE6' : '#FBF1DC') }; }) };
+      }
+      function grade(sc) { return sc >= 78 ? ['Thượng cát', '#22573D', '#E3F1E8'] : (sc >= 62 ? ['Trung cát', '#1F4E79', '#E6EEF7'] : (sc >= 45 ? ['Bình hòa', '#7A4A00', '#FBF1DC'] : ['Nên giữ gìn', '#8A2A1C', '#FBE4DF'])); }
+      function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+      function half(x) { return Math.round(x * 2) / 2; }
+      function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+      function mkGroup(title, items, kind) {
+        var C = { good: ['#E8F3EC','#22573D','#B9D8C5'], bad: ['#FBEAE6','#8A2A1C','#E6B7AC'], fav: ['#E6EEF7','#1F4E79','#B4C8E0'], warn: ['#FBF1DC','#7A4A00','#E5CF9E'] }[kind];
+        items = uniq(items);
+        return { title: title, items: items.length ? items : ['Không có điểm nổi bật.'], bg: C[0], fg: C[1], bd: C[2] };
+      }
+      var INCOME = { 'Tử Vi':'vai trò lãnh đạo, quản lý, làm chủ', 'Thiên Cơ':'công việc cần tính toán, lập kế hoạch, kỹ thuật, tư vấn', 'Thái Dương':'nghề giao tiếp, công chúng, giáo dục, dịch vụ',
+        'Vũ Khúc':'tài chính, kinh doanh, quản lý tiền', 'Thiên Đồng':'dịch vụ, chăm sóc khách hàng, công việc ổn định', 'Liêm Trinh':'pháp lý, kiểm soát, nghề có quy chuẩn, thiết kế',
+        'Thiên Phủ':'quản lý tài sản, ngân hàng, tổ chức lớn', 'Thái Âm':'bất động sản, tích lũy dài hạn, nghề tỉ mỉ', 'Tham Lang':'kinh doanh, giao tế, nhiều nguồn thu cùng lúc',
+        'Cự Môn':'tư vấn, pháp lý, giảng dạy, nghề dùng lời nói', 'Thiên Tướng':'điều phối, môi giới, làm cầu nối, thu phí dịch vụ', 'Thiên Lương':'giáo dục, y tế, bảo hiểm, cố vấn',
+        'Thất Sát':'kỹ thuật, môi trường cạnh tranh, khởi nghiệp', 'Phá Quân':'tái cấu trúc, khởi nghiệp, lĩnh vực mới' };
+      function badIn(pn) { return S[chiOf[pn]].filter(function (x) { return x.k === 'bad'; }).map(function (x) { return x.n; }); }
+      function has(pn, names) { return S[chiOf[pn]].some(function (x) { return names.indexOf(x.n) >= 0; }); }
+      function riskTxt(b) {
+        var r = [];
+        if (b.some(function (n) { return n === 'Địa Không' || n === 'Địa Kiếp'; })) r.push('hao hụt đột ngột');
+        if (b.some(function (n) { return n === 'Kình Dương' || n === 'Đà La'; })) r.push('va chạm hoặc chậm trễ');
+        if (b.some(function (n) { return n === 'Hỏa Tinh' || n === 'Linh Tinh'; })) r.push('biến cố bất ngờ');
+        return r.join(', ');
+      }
+      var aGood = [], aBad = [], aFav = [], aWarn = [], aAdv = [], aRem = [];
+      function rem(b, t) { if (t && !aRem.some(function (x) { return x.b === b; })) aRem.push({ b: b, t: t }); }
+      function yr(a) { return L.y + a - 1; }
+      var mm0 = mainsOf(menh), mBor = !mm0.length, mSrc = mBor ? mainsOf(mod(menh + 6, 12)) : mm0;
+      aGood.push('Mệnh ' + (mBor ? 'mượn ' : 'có ') + mSrc.map(function (x) { return x.n; }).join(', ') + ': ' + mSrc.map(function (x) { return STAR[x.n][0].split(': ')[1]; }).join('; ') + '.');
+      if (mBor) { aBad.push('Mệnh vô chính diệu: bản lĩnh hình thành dần theo trải nghiệm, chịu ảnh hưởng nhiều của môi trường.'); rem('Mệnh vô chính diệu → ', 'Chọn môi trường làm việc và người đồng hành tốt; học hỏi từ người giỏi hơn mình.'); }
+      if (tg.length) aGood.push('Tam phương tứ chính có ' + uniq(tg).join(', ') + ': dễ gặp quý nhân và cơ hội.');
+      if (tb.length) { aBad.push('Tam phương tứ chính có ' + uniq(tb).join(', ') + ': đường đi lên có cạnh tranh, cần tự lực nhiều.'); rem('Sát tinh ở tam phương → ', 'Đi chắc từng bước, có kế hoạch dự phòng cho việc lớn; rèn chuyên môn sâu để tự đứng vững.'); }
+      hoa.forEach(function (n, j) {
+        var c = posOf(n); if (c < 0) return;
+        var pal = palAt[c];
+        if (j < 3) aGood.push(HOAL[j] + ' (' + n + ') ở ' + pal + ': mảng ' + PMEAN[pal] + ' là điểm sáng.');
+        else { aBad.push('Hóa Kỵ (' + n + ') ở ' + pal + ': mảng ' + PMEAN[pal] + ' cần chú tâm hơn các mảng khác.'); rem('Hóa Kỵ ở ' + pal + ' → ', REM[pal]); }
+      });
+      ['Thái Dương','Thái Âm'].forEach(function (n) {
+        var c = posOf(n), b = bright(n, c);
+        if (b === 'sáng') aGood.push(n + ' sáng ở ' + palAt[c] + ': mảng ' + PMEAN[palAt[c]] + ' phát huy tốt.');
+        if (b === 'tối') { aBad.push(n + ' hãm ở ' + palAt[c] + ': mảng ' + PMEAN[palAt[c]] + ' cần bền bỉ hơn, thành quả đến muộn nhưng vẫn đến.'); rem(n + ' hãm ở ' + palAt[c] + ' → ', 'Kiên nhẫn, làm đều tay ở mảng này; đặt mục tiêu dài hạn thay vì kỳ vọng nhanh.'); }
+      });
+      var rl = rel(banMenh[1], cungNa[1]);
+      if (/^(Cục sinh|Mệnh và Cục)/.test(rl)) aGood.push(rl); else if (/^(Mệnh sinh|Cục khắc)/.test(rl)) { aBad.push(rl); rem('Mệnh – Cục chưa hợp → ', 'Chọn việc vừa sức, biết từ chối để giữ năng lượng; chọn môi trường hợp thay vì gồng.'); } else aWarn.push(rl);
+      ['Tài Bạch','Quan Lộc','Điền Trạch','Thiên Di'].forEach(function (pn) {
+        var g2 = S[chiOf[pn]].filter(function (x) { return x.k === 'good' && x.n !== 'Thiên Mã'; }).map(function (x) { return x.n; });
+        if (g2.length) aFav.push(g2.join(', ') + ' ở ' + pn + ': có trợ lực ở mảng ' + PMEAN[pn] + '.');
+      });
+      ['Mệnh','Tài Bạch','Quan Lộc','Điền Trạch','Phu Thê','Tật Ách'].forEach(function (pn) {
+        var b = badIn(pn);
+        if (b.length) { aWarn.push(b.join(', ') + ' ở ' + pn + ': mảng ' + PMEAN[pn] + ' cần quản trị rủi ro ' + riskTxt(b) + '. Đây là xu hướng lâu dài, giữ nguyên tắc là kiểm soát được.'); rem(b.join(', ') + ' ở ' + pn + ' → ', REM[pn]); }
+      });
+      ['Mệnh','Tài Bạch','Quan Lộc'].forEach(function (pn) {
+        var c = chiOf[pn], t2 = [];
+        if (tuan.indexOf(c) >= 0) t2.push('Tuần'); if (triet.indexOf(c) >= 0) t2.push('Triệt');
+        if (t2.length) { aWarn.push(t2.join(', ') + ' ở ' + pn + ': kết quả mảng này đến chậm hơn công sức bỏ ra, nhất là thời trẻ.'); rem(t2.join(', ') + ' ở ' + pn + ' → ', 'Đừng nản khi kết quả chậm; tích lũy đều, thành quả thường rõ hơn ở giai đoạn sau.'); }
+      });
+      if (cur) {
+        var scC = score(cur.chi), dC = scC.g.length - scC.b.length;
+        (dC >= 1 ? aFav : aWarn).push('Đại hạn hiện tại ' + cur.from + '–' + cur.to + ' tuổi (năm ' + yr(cur.from) + '–' + yr(cur.to) + ') ở ' + cur.palace + ': 10 năm trọng tâm vào ' + PMEAN[cur.palace] + (dC >= 1 ? ', được cát tinh hỗ trợ.' : (dC <= -1 ? ', sát tinh nhiều hơn cát tinh nên đi chắc.' : ', cát hung cân bằng.')));
+      }
+      var ahead = dh.filter(function (d) { return d.to >= age && (!cur || d.chi !== cur.chi) && d.from <= age + 40; });
+      if (ahead.length) {
+        var sc2 = ahead.map(function (d) { var x = score(d.chi); return { d: d, v: x.g.length - x.b.length }; });
+        var best = sc2.slice().sort(function (a, b) { return b.v - a.v; })[0], worst = sc2.slice().sort(function (a, b) { return a.v - b.v; })[0];
+        if (best.v > 0) aFav.push('Đại hạn thuận nhất phía trước: ' + best.d.from + '–' + best.d.to + ' tuổi (năm ' + yr(best.d.from) + '–' + yr(best.d.to) + ') ở ' + best.d.palace + ' — nên chuẩn bị nguồn lực để bứt lên ở giai đoạn này.');
+        if (worst.v < 0) { aWarn.push('Giai đoạn nên chuẩn bị trước: ' + worst.d.from + '–' + worst.d.to + ' tuổi (năm ' + yr(worst.d.from) + '–' + yr(worst.d.to) + ') ở ' + worst.d.palace + '. Hạn có điểm kết thúc, chuẩn bị sớm thì đi qua nhẹ nhàng.'); rem('Đại hạn ' + worst.d.from + '–' + worst.d.to + ' ở ' + worst.d.palace + ' → ', 'Tích lũy từ giai đoạn trước; ' + REM[worst.d.palace].charAt(0).toLowerCase() + REM[worst.d.palace].slice(1)); }
+      }
+      function srcMains(pn) { var m = mainsOf(chiOf[pn]); return m.length ? m : mainsOf(mod(chiOf[pn] + 6, 12)); }
+      var styles = uniq(srcMains('Tài Bạch').concat(srcMains('Quan Lộc')).map(function (x) { return INCOME[x.n]; }));
+      aAdv.push({ b: 'Nghề nghiệp, thu nhập: ', t: 'Cung Tài Bạch và Quan Lộc cho thấy thu nhập hợp nhất đến từ ' + styles.join('; ') + '.' + (has('Tài Bạch', ['Văn Khúc','Văn Xương']) ? ' Có Xương/Khúc ở Tài Bạch: kiếm tiền tốt bằng chuyên môn, kiến thức, lời nói.' : '') + (has('Nô Bộc', ['Tả Phù','Hữu Bật','Thiên Khôi','Thiên Việt']) || score(chiOf['Nô Bộc']).g.length ? ' Nô Bộc có cát tinh: làm theo nhóm, qua mạng lưới quan hệ sẽ hiệu quả hơn làm một mình.' : '') });
+      var fin = [];
+      var riskFin = has('Tài Bạch', ['Địa Không','Địa Kiếp']) || has('Điền Trạch', ['Địa Không','Địa Kiếp']);
+      if (riskFin) fin.push('Không/Kiếp ở Tài Bạch hoặc Điền Trạch: tránh đòn bẩy cao và đầu cơ ngắn hạn; mỗi khoản đầu tư nên đặt trước mức lỗ chấp nhận được');
+      if (has('Tài Bạch', ['Lộc Tồn']) || has('Điền Trạch', ['Lộc Tồn']) || ['Tài Bạch','Điền Trạch','Phúc Đức'].indexOf(palAt[posOf(hoa[0])]) >= 0) fin.push('có Lộc ở cung tài sản: hợp tích lũy đều đặn, dài hạn hơn là lướt sóng');
+      if (srcMains('Tài Bạch').some(function (x) { return ['Phá Quân','Thất Sát','Tham Lang'].indexOf(x.n) >= 0; })) fin.push('thu nhập lên xuống theo chu kỳ: giữ quỹ dự phòng lớn hơn mức thông thường');
+      fin.push('nguyên tắc chung: quỹ dự phòng 6–12 tháng chi tiêu; tách riêng quỹ học tập và chi phí cho con; chỉ đầu tư bằng tiền không cần dùng trong 3–5 năm; nhà đất phải có pháp lý sạch, tỷ lệ vay vừa sức trả nợ');
+      aAdv.push({ b: 'Tài chính, đầu tư: ', t: fin.join('; ') + '.' });
+      var tat = badIn('Tật Ách'), tatK = palAt[posOf(hoa[3])] === 'Tật Ách';
+      aAdv.push({ b: 'Sức khỏe: ', t: (tat.length || tatK ? 'Tật Ách có ' + uniq(tat.concat(tatK ? ['Hóa Kỵ'] : [])).join(', ') + ': khám tổng quát định kỳ, không để bệnh nhỏ kéo dài, cân bằng công việc và nghỉ ngơi.' : 'Tật Ách tương đối yên: duy trì nếp sinh hoạt, khám định kỳ hằng năm.') });
+      var fam = [];
+      if (badIn('Phu Thê').length || palAt[posOf(hoa[3])] === 'Phu Thê' || has('Phu Thê', ['Thất Sát','Phá Quân','Liêm Trinh'])) fam.push('Phu Thê có sao mạnh hoặc sát tinh: vợ chồng nên phân vai rõ, bàn bạc trước các quyết định tài chính chung');
+      if (badIn('Tử Tức').length) fam.push('Tử Tức có sát tinh: dành thời gian đồng hành cùng con, kiên nhẫn trong giáo dục');
+      aAdv.push({ b: 'Gia đình: ', t: (fam.length ? fam.join('; ') : 'cung gia đạo tương đối thuận; giữ thói quen dành thời gian cho gia đình') + '.' });
+      var nb = score(chiOf['Nô Bộc']);
+      aAdv.push({ b: 'Quan hệ, đối tác: ', t: nb.b.length ? 'Nô Bộc có ' + nb.b.join(', ') + ': hợp tác phải có hợp đồng, phân chia trách nhiệm và tiền bạc rõ ràng; hạn chế bảo lãnh, cho vay.' : 'Nô Bộc khá yên: có thể mở rộng hợp tác, vẫn nên rõ ràng trên giấy tờ.' });
+
+      var nGood = uniq(aGood).length + uniq(aFav).length, nWarn = uniq(aBad).length + uniq(aWarn).length;
+      var summaryA = 'Lá số có ' + nGood + ' điểm tốt và thuận lợi, ' + nWarn + ' điểm cần lưu ý. ' + (cur ? 'Hiện đang ở đại hạn ' + cur.palace + ' (năm ' + yr(cur.from) + '–' + yr(cur.to) + '), trọng tâm là ' + PMEAN[cur.palace] + '. ' : '') + 'Mỗi điểm cần lưu ý đều đi kèm việc cụ thể ở mục Cách hóa giải — làm được các việc đó thì yên tâm.';
+      var closing = 'Lá số cho biết xu hướng, không phải định mệnh — ông bà dạy "Đức năng thắng số". Giữ sức khỏe, giữ hòa khí gia đình, tài chính có dự phòng là cách hóa giải bền nhất. Nếu muốn giải hạn theo phong tục (cúng sao, làm việc thiện), hãy làm vừa phải, đúng tâm; tránh nơi đòi chi nhiều tiền để "giải hạn". Quyết định tiền bạc vẫn dựa trên số liệu thực tế của từng việc.';
+      function natalArea(pns) { var v = 6; pns.forEach(function (pn, i) { var x = score(chiOf[pn]); var w = i === 0 ? 1 : 0.5; v += w * (x.g.length * 0.8 - x.b.length * 0.9); if (palAt[posOf(hoa[3])] === pn) v -= w * 1.5; if (palAt[posOf(hoa[0])] === pn) v += w * 1.5; }); return clamp(half(v), 2, 10); }
+      var areaDefs = [['Công danh', ['Quan Lộc','Mệnh']], ['Tài lộc', ['Tài Bạch','Điền Trạch']], ['Tình cảm – gia đạo', ['Phu Thê','Tử Tức']], ['Sức khỏe', ['Tật Ách','Mệnh']]];
+      var natScore = 60 + clamp((tg.length - tb.length) * 3, -15, 15) + (/^(Cục sinh|Mệnh và Cục)/.test(rl) ? 5 : (/^(Mệnh sinh|Cục khắc)/.test(rl) ? -5 : 0)) + (mBor ? -3 : 0);
+      if (cur) { var scN = score(cur.chi); natScore += clamp((scN.g.length - scN.b.length) * 3, -10, 10); }
+      natScore = Math.round(clamp(natScore, 25, 95));
+      var gN = grade(natScore);
+      var natCard = { score: natScore, grade: gN[0], gfg: gN[1], gbg: gN[2], label: 'Lá thăm tổng (cả lá số)', areas: areaDefs.map(function (a) { var v = natalArea(a[1]); return { name: a[0], v: String(v).replace('.', ','), pct: v * 10 }; }) };
+      var analysis = { card: natCard, feng: fengNatal, canchi: canChiNatal, summary: summaryA, closing: closing, remedies: aRem, groups: [mkGroup('Điểm tốt', aGood, 'good'), mkGroup('Điểm xấu', aBad, 'bad'), mkGroup('Thuận lợi', aFav, 'fav'), mkGroup('Cần lưu ý', aWarn, 'warn')], advice: aAdv };
+
+      /* ===== Bát tự (Tứ trụ) ===== */
+      function sunDeg(jdn) {
+        var T = (jdn - 2451545.5 - TZ / 24 + 0.5) / 36525, T2 = T * T, dr = Math.PI / 180;
+        var M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2, L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+        var DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+        return mod(L0 + DL, 360);
+      }
+      var SE = inp.solarEff || inp.solar, bjd = jdFromDate(SE.d, SE.m, SE.y), bsec = Math.floor(mod(sunDeg(bjd) - 315, 360) / 30);
+      var bYear = SE.y; if (SE.m <= 2 && bsec >= 10) bYear = SE.y - 1;
+      var BZ = { yc: mod(bYear - 4, 10), yz: mod(bYear - 4, 12), mz: mod(bsec + 2, 12) };
+      BZ.mc = mod([2,4,6,8,0][BZ.yc % 5] + bsec, 10); BZ.dc = mod(bjd + 9, 10); BZ.dz = mod(bjd + 1, 12);
+      BZ.hc = mod([0,2,4,6,8][BZ.dc % 5] + h, 10); BZ.hz = h;
+      var DM = BZ.dc, DMEL = CANH[DM];
+      function tenGod(c) {
+        var e = CANH[c], same = (c % 2) === (DM % 2);
+        if (e === DMEL) return same ? 'Tỷ Kiên' : 'Kiếp Tài';
+        if (SINH[DMEL] === e) return same ? 'Thực Thần' : 'Thương Quan';
+        if (KHAC[DMEL] === e) return same ? 'Thiên Tài' : 'Chính Tài';
+        if (KHAC[e] === DMEL) return same ? 'Thất Sát' : 'Chính Quan';
+        return same ? 'Thiên Ấn' : 'Chính Ấn';
+      }
+      function godOfEl(e) { if (e === DMEL) return 'Tỷ Kiếp'; if (SINH[DMEL] === e) return 'Thực Thương'; if (KHAC[DMEL] === e) return 'Tài'; if (KHAC[e] === DMEL) return 'Quan Sát'; return 'Ấn'; }
+      var GODMEAN = { 'Chính Tài':'tiền bạc ổn định, thu nhập chính', 'Thiên Tài':'tiền bất ngờ, cơ hội kinh doanh, đầu tư', 'Chính Quan':'chức vụ, uy tín, khuôn khổ pháp lý', 'Thất Sát':'áp lực lớn, cạnh tranh, rủi ro',
+        'Chính Ấn':'quý nhân, giấy tờ, học hỏi', 'Thiên Ấn':'chuyên môn riêng, ý tưởng khác lạ', 'Thực Thần':'sáng tạo, đầu ra, hưởng thụ', 'Thương Quan':'ý tưởng, đàm phán; dễ va chạm cấp trên, pháp lý',
+        'Tỷ Kiên':'bạn bè, cộng sự, cạnh tranh ngang hàng', 'Kiếp Tài':'hao tài, tranh giành, cộng sự đòi chia phần' };
+      var NATAL = [['năm', BZ.yz, 1.0], ['tháng', BZ.mz, 0.8], ['ngày', BZ.dz, 1.3], ['giờ', BZ.hz, 0.7]];
+      var pillarTxt = 'Năm ' + CAN[BZ.yc] + ' ' + CHI[BZ.yz] + ' · Tháng ' + CAN[BZ.mc] + ' ' + CHI[BZ.mz] + ' · Ngày ' + CAN[BZ.dc] + ' ' + CHI[BZ.dz] + ' · Giờ ' + CAN[BZ.hc] + ' ' + CHI[BZ.hz];
+      var HOANGOC = [['Nhất Cát', 2, 'đại cát cho xây dựng, giao dịch nhà đất'], ['Nhì Nghi', 1, 'tốt, nhà cửa yên ổn'], ['Tam Địa Sát', -2, 'xấu cho làm nhà'], ['Tứ Tấn Tài', 2, 'tốt, tiền tài vào'], ['Ngũ Thọ Tử', -2, 'xấu cho làm nhà'], ['Lục Hoang Ốc', -2.5, 'xấu, làm nhà khó thành']];
+      function relN(b, n) { return relChi(b, n).filter(function (x) { return x !== 'trực'; }); }
+      var RELW = { 'lục hợp':1, 'tam hợp':0.75, 'xung':-1.5, 'hình':-0.9, 'tự hình':-0.5, 'hại':-0.7, 'phá':-0.4 };
+      var CUU = { nam: ['Mộc Đức','La Hầu','Thổ Tú','Thủy Diệu','Thái Bạch','Thái Dương','Vân Hớn','Kế Đô','Thái Âm'], nu: ['Thủy Diệu','Kế Đô','Vân Hớn','Mộc Đức','Thái Âm','Thổ Tú','La Hầu','Thái Dương','Thái Bạch'] };
+      var CUUQ = { 'Thái Dương':1, 'Thái Âm':1, 'Mộc Đức':1, 'Thổ Tú':0, 'Thủy Diệu':0, 'Vân Hớn':0, 'La Hầu':-1, 'Kế Đô':-1, 'Thái Bạch':-1 };
+      var ADV_BAD = { 'Mệnh':'giữ sức khỏe, tránh quyết định lúc nóng', 'Phụ Mẫu':'quan tâm sức khỏe cha mẹ, cẩn trọng giấy tờ với cấp trên', 'Phúc Đức':'giữ tâm lý ổn định, việc họ hàng nên mềm mỏng',
+        'Điền Trạch':'thận trọng mua bán nhà đất, kiểm kỹ pháp lý tài sản', 'Quan Lộc':'cẩn trọng hợp đồng, tránh đối đầu nơi làm việc', 'Nô Bộc':'chọn kỹ đối tác, hạn chế bảo lãnh, cho vay',
+        'Thiên Di':'cẩn thận đi lại, đi xa', 'Tật Ách':'khám sức khỏe định kỳ, đừng làm quá sức', 'Tài Bạch':'giữ dòng tiền an toàn, tránh đòn bẩy cao và đầu tư nóng',
+        'Tử Tức':'dành thời gian cho con cái', 'Phu Thê':'giữ hòa khí vợ chồng, tránh quyết định tài chính chung khi bất đồng', 'Huynh Đệ':'tránh góp vốn, tranh chấp với anh em' };
+      function posOf(n) { for (var c = 0; c < 12; c++) for (var j = 0; j < S[c].length; j++) if (S[c][j].n === n) return c; return -1; }
+      var ttGroup = [[8,0,4],[2,6,10],[5,9,1],[11,3,7]], ttYears = [[2,3,4],[8,9,10],[11,0,1],[5,6,7]], thStart = [10,4,7,1];
+      var gi = 0; ttGroup.forEach(function (gr, k) { if (gr.indexOf(chiY) >= 0) gi = k; });
+      var years = [];
+      [inp.nowLY, inp.nowLY + 1, inp.nowLY + 2, inp.nowLY + 3, inp.nowLY + 4].forEach(function (Y) {
+        var a = Y - L.y + 1;
+        if (a < 1) return;
+        var yc = mod(Y - 4, 10), yz = mod(Y - 4, 12), lnChi = yz;
+        var thChi = mod(g === 'nam' ? thStart[gi] + (a - 1) : thStart[gi] - (a - 1), 12);
+        var dY = null; dh.forEach(function (d) { if (a >= d.from && a <= d.to) dY = d; });
+        var pts = 0, facts = [], ps = [];
+        var sLn = score(lnChi), sTh = score(thChi);
+        pts += (sLn.g.length - sLn.b.length) + (sTh.g.length - sTh.b.length);
+        if (dY) { var sD = score(dY.chi); pts += (sD.g.length - sD.b.length) * 0.5; }
+        var focus = [menh, lnChi, thChi];
+        var lh = TUHOA[CAN[yc]], lhTxt = [], kyPal = '', locPal = '';
+        lh.forEach(function (n, j) {
+          var c = posOf(n); if (c < 0) return;
+          lhTxt.push(HOAL[j] + ' ' + n + ' → ' + palAt[c]);
+          if (j === 0) { locPal = palAt[c]; if (focus.indexOf(c) >= 0) pts += 2; }
+          if (j === 3) { kyPal = palAt[c]; if (focus.indexOf(c) >= 0) pts -= 2; }
+        });
+        var lt2 = [2,3,5,6,5,6,8,9,11,0][yc], kinh = mod(lt2 + 1, 12), da = mod(lt2 - 1, 12);
+        [kinh, da].forEach(function (c) { if (focus.indexOf(c) >= 0) pts -= 1; });
+        var relGoodYear = relChi(yz, chiY).filter(function (x) { return x === 'tam hợp' || x === 'lục hợp'; });
+        var relChiYear = relChi(yz, chiY).filter(function (x) { return ['trực','xung','hình','tự hình','hại','phá'].indexOf(x) >= 0; });
+        var tamTai = ttYears[gi].indexOf(yz) >= 0, namTuoi = yz === chiY, xung = yz === mod(chiY + 6, 12);
+        if (tamTai) pts -= 2; if (namTuoi) pts -= 1; if (xung) pts -= 2;
+        var cuu = CUU[g][a % 9]; pts += CUUQ[cuu] * 1.5;
+        var kimLau = [1,3,6,8].indexOf(a % 9) >= 0;
+        var verdict = pts >= 2 ? 'Năm thuận' : (pts <= -2 ? 'Năm nên giữ vững' : 'Năm cân bằng');
+        var vbg = pts >= 2 ? '#E3F1E8' : (pts <= -2 ? '#FBE4DF' : '#FBF1DC'), vfg = pts >= 2 ? '#22573D' : (pts <= -2 ? '#8A2A1C' : '#7A4A00');
+        facts.push({ k: 'TUỔI ÂM', v: String(a) }, { k: 'ĐẠI HẠN', v: dY ? dY.palace + ' (' + dY.from + '–' + dY.to + ')' : 'chưa vào hạn' },
+          { k: 'LƯU NIÊN', v: palAt[lnChi] }, { k: 'TIỂU HẠN', v: palAt[thChi] }, { k: 'SAO CHIẾU MỆNH', v: cuu });
+        ps.push({ b: 'Trọng tâm năm: ', t: 'Thái Tuế đi vào cung ' + palAt[lnChi] + ' (' + PMEAN[palAt[lnChi]] + '), tiểu hạn tại cung ' + palAt[thChi] + ' (' + PMEAN[palAt[thChi]] + ').' +
+          (mainsOf(thChi).length ? ' Cung tiểu hạn có ' + mainsOf(thChi).map(function (x) { return x.n; }).join(', ') + '.' : ' Cung tiểu hạn vô chính diệu.') +
+          (sTh.g.length ? ' Cát: ' + sTh.g.join(', ') + '.' : '') + (sTh.b.length ? ' Sát: ' + sTh.b.join(', ') + '.' : '') });
+        ps.push({ b: 'Lưu tứ hóa năm ' + CAN[yc] + ': ', t: lhTxt.join('; ') + '.' + (locPal ? ' Mảng ' + PMEAN[locPal] + ' có cơ hội, nên chủ động.' : '') + (kyPal ? ' Mảng ' + PMEAN[kyPal] + ' dễ vướng mắc.' : '') });
+        ps.push({ b: 'Lưu Lộc Tồn – Kình – Đà: ', t: 'Lộc Tồn tại ' + palAt[lt2] + ', Kình Dương tại ' + palAt[kinh] + ', Đà La tại ' + palAt[da] + '.' + ([kinh, da].some(function (c) { return focus.indexOf(c) >= 0; }) ? ' Kình/Đà chiếu vào cung trọng tâm của năm: dễ va chạm, chậm trễ.' : '') });
+        ps.push({ b: 'Sao chiếu mệnh ' + cuu + ': ', t: CUUN[cuu] + '.' });
+        var lx = mod(lt2 + 3, 12), lk = mod(14 - lx, 12), lkh = [1,0,11,11,1,0,6,6,3,3][yc], lv = [7,8,9,9,7,8,2,2,5,5][yc];
+        var lma = { 2:8, 6:8, 10:8, 8:2, 0:2, 4:2, 5:11, 9:11, 1:11, 11:5, 3:5, 7:5 }[yz];
+        var ltm = mod(yz + 2, 12), lbh = mod(yz + 8, 12), lkhoc = mod(6 - yz, 12), lhu = mod(6 + yz, 12);
+        var LUU = [['Lưu Thiên Khôi', lkh, 1, 'quý nhân bề trên'], ['Lưu Thiên Việt', lv, 1, 'quý nhân, cơ hội'], ['Lưu Văn Xương', lx, 1, 'giấy tờ, thi cử, hợp đồng thuận'], ['Lưu Văn Khúc', lk, 1, 'ăn nói, đàm phán thuận'],
+          ['Lưu Thiên Mã', lma, 0, 'di chuyển, thay đổi'], ['Lưu Tang Môn', ltm, -1, 'chuyện buồn, lo toan trong nhà'], ['Lưu Bạch Hổ', lbh, -1, 'va chạm, tranh chấp, cẩn thận đi lại'],
+          ['Lưu Thiên Khốc', lkhoc, -1, 'buồn phiền'], ['Lưu Thiên Hư', lhu, -1, 'hao hụt, việc hụt hẫng']];
+        var lG = [], lB = [];
+        var goodOK = [menh, lnChi, chiOf['Tài Bạch'], chiOf['Quan Lộc'], chiOf['Thiên Di']], badOK = [menh, lnChi, thChi, chiOf['Tài Bạch'], chiOf['Quan Lộc'], chiOf['Phu Thê'], chiOf['Tật Ách']];
+        LUU.forEach(function (x) {
+          if ((x[2] >= 0 ? goodOK : badOK).indexOf(x[1]) < 0) return;
+          var t = x[0] + ' vào ' + palAt[x[1]] + ': ' + x[3] + ' ở mảng ' + PMEAN[palAt[x[1]]];
+          if (x[2] > 0) { lG.push(t); pts += 0.5; } else if (x[2] < 0) { lB.push(t); pts -= 0.5; } else lG.push(t);
+        });
+        ps.push({ b: 'Lưu tinh năm ' + CAN[yc] + ' ' + CHI[yz] + ': ', t: LUU.map(function (x) { return x[0].replace('Lưu ', '') + ' ' + palAt[x[1]]; }).join(', ') + '.' +
+          (lG.length ? ' Đáng chú ý (tốt): ' + lG.join('; ') + '.' : '') + (lB.length ? ' Cần giữ: ' + lB.join('; ') + '.' : '') });
+        if (dY) {
+          var dh2 = dhHoa(dY);
+          var dLoc = dh2.list.filter(function (x) { return x.j === 0; })[0], dKy = dh2.list.filter(function (x) { return x.j === 3; })[0];
+          var dTxt = dh2.list.map(function (x) { return HOAL[x.j] + ' ' + x.n + ' → ' + x.pal; }).join('; ');
+          var dbl = [];
+          lh.forEach(function (n, j) { var c = posOf(n); if (c < 0) return; if (j === 3 && dKy && c === dKy.chi) dbl.push('Kỵ năm trùng Kỵ đại hạn ở ' + palAt[c] + ' — mảng này cần giữ kỹ nhất năm'); if (j === 0 && dLoc && c === dLoc.chi) dbl.push('Lộc năm trùng Lộc đại hạn ở ' + palAt[c] + ' — cơ hội rõ nhất năm'); });
+          ps.push({ b: 'Tứ hóa đại hạn (can ' + dh2.can + '): ', t: dTxt + '.' + (dbl.length ? ' ' + dbl.join('; ') + '.' : '') });
+        }
+        var dg = [];
+        if (namTuoi) dg.push('năm tuổi (Thái Tuế trùng tuổi): nên giữ ổn định, tránh thay đổi lớn');
+        if (xung) dg.push('xung Thái Tuế: dễ biến động, va chạm, cần làm chắc từng việc');
+        if (tamTai) dg.push('phạm Tam Tai (năm ' + (ttYears[gi].indexOf(yz) + 1) + '/3): theo lệ dân gian nên thận trọng việc lớn');
+        if (kimLau) dg.push('phạm Kim Lâu: theo lệ dân gian kiêng cưới hỏi, làm nhà đứng tên chính mình');
+        ps.push({ b: 'Tuổi – năm: ', t: dg.length ? dg.join('; ') + '.' : 'không phạm năm tuổi, xung Thái Tuế, Tam Tai hay Kim Lâu.' });
+        var adv = [];
+        if (locPal) adv.push('tận dụng cơ hội ở mảng ' + locPal);
+        if (kyPal) adv.push(ADV_BAD[kyPal]);
+        if (ADV_BAD[palAt[thChi]] && sTh.b.length > sTh.g.length) adv.push(ADV_BAD[palAt[thChi]]);
+        ps.push({ b: 'Lời khuyên: ', t: (pts >= 2 ? 'Năm có lực đẩy, phù hợp mở rộng, nhận việc lớn; ' : (pts <= -2 ? 'Năm nên phòng thủ, ưu tiên an toàn hơn tăng trưởng; ' : 'Năm cát hung xen kẽ, đi chắc từng bước; ')) + adv.join('; ') + '.' });
+        var yG = [], yB = [], yF = [], yW = [], yA = [], yR = [];
+        function yrem(b, t) { if (!t) return; var ex = yR.filter(function (x) { return x.t === t; })[0]; if (ex) { if (ex.b.indexOf(b.replace(' → ', '')) < 0) ex.b = ex.b.replace(' → ', '') + ', ' + b; return; } if (!yR.some(function (x) { return x.b === b; })) yR.push({ b: b, t: t }); }
+        var tet1 = l2s(1, 1, Y, 0), tet2 = l2s(1, 1, Y + 1, 0);
+        var dfmt = function (d) { return d ? d.d + '/' + d.m + '/' + d.y : ''; };
+        facts.push({ k: 'HIỆU LỰC', v: dfmt(tet1) + ' – trước ' + dfmt(tet2) });
+        var lhPal = lh.map(function (n) { var c = posOf(n); return c < 0 ? '' : palAt[c]; });
+        if (lhPal[0]) { yG.push('Lưu Hóa Lộc vào ' + lhPal[0] + ': tiền và cơ hội đến từ mảng ' + PMEAN[lhPal[0]] + '.'); yF.push(lhPal[0]); }
+        if (lhPal[1]) { yG.push('Lưu Hóa Quyền vào ' + lhPal[1] + ': có tiếng nói, quyền quyết ở mảng ' + PMEAN[lhPal[1]] + '.'); yF.push(lhPal[1]); }
+        if (lhPal[2]) { yG.push('Lưu Hóa Khoa vào ' + lhPal[2] + ': được giải nguy, có danh ở mảng ' + PMEAN[lhPal[2]] + '.'); yF.push(lhPal[2]); }
+        if (lhPal[3]) { yB.push('Lưu Hóa Kỵ vào ' + lhPal[3] + ': mảng ' + PMEAN[lhPal[3]] + ' cần chú tâm hơn trong năm.'); yW.push(lhPal[3]); yrem('Hóa Kỵ năm ở ' + lhPal[3] + ' → ', REM[lhPal[3]]); }
+        yF.push(palAt[lt2]);
+        var thM = mainsOf(thChi).filter(function (x) { return ['Tử Vi','Thiên Phủ','Thiên Đồng','Thiên Lương','Thiên Tướng','Thái Âm','Thái Dương'].indexOf(x.n) >= 0 && bright(x.n, thChi) !== 'tối'; });
+        if (thM.length) yG.push('Tiểu hạn ở ' + palAt[thChi] + ' có ' + thM.map(function (x) { return x.n; }).join(', ') + ': nền tảng mảng này vững.');
+        if (sTh.g.length) yG.push('Cung tiểu hạn có cát tinh ' + sTh.g.join(', ') + '.');
+        if (sLn.g.length) yG.push('Cung lưu niên có cát tinh ' + sLn.g.join(', ') + '.');
+        if (CUUQ[cuu] > 0) yG.push('Sao chiếu mệnh ' + cuu + ' (' + CUUN[cuu] + ').');
+        lG.forEach(function (t) { yG.push(t + '.'); }); lB.forEach(function (t) { yB.push(t + '.'); });
+        if (sTh.b.length) { yB.push('Cung tiểu hạn (' + palAt[thChi] + ') có sát tinh ' + sTh.b.join(', ') + '.'); yW.push(palAt[thChi]); yrem('Tiểu hạn ở ' + palAt[thChi] + ' → ', REM[palAt[thChi]]); }
+        if (sLn.b.length) { yB.push('Cung lưu niên (' + palAt[lnChi] + ') có sát tinh ' + sLn.b.join(', ') + '.'); yW.push(palAt[lnChi]); yrem('Lưu niên ở ' + palAt[lnChi] + ' → ', REM[palAt[lnChi]]); }
+        yB.push('Lưu Kình Dương ở ' + palAt[kinh] + ' (dễ va chạm), lưu Đà La ở ' + palAt[da] + ' (việc dễ chậm).');
+        yrem('Kình Dương năm ở ' + palAt[kinh] + ' → ', REM[palAt[kinh]]); yrem('Đà La năm ở ' + palAt[da] + ' → ', REM[palAt[da]]);
+        yW.push(palAt[kinh], palAt[da]);
+        if (CUUQ[cuu] < 0) yB.push('Sao chiếu mệnh ' + cuu + ' (' + CUUN[cuu] + ').');
+        if (CUUREM[cuu]) yrem('Sao ' + cuu + ' → ', CUUREM[cuu]);
+        if (namTuoi || xung) yrem((namTuoi ? 'Năm tuổi' : 'Xung Thái Tuế') + ' → ', 'Năm nên củng cố hơn thay đổi lớn; việc lớn làm theo từng bước, có điểm dừng để đánh giá.');
+        if (tamTai) yrem('Tam Tai → ', 'Việc lớn chuẩn bị kỹ, chọn thời điểm đã chắc chắn; không vội.');
+        if (kimLau) yrem('Kim Lâu → ', 'Nếu cưới hỏi, làm nhà: theo lệ có thể mượn tuổi người thân; quan trọng hơn là chuẩn bị tài chính vững.');
+        dg.forEach(function (x) { yB.push(x.charAt(0).toUpperCase() + x.slice(1) + '.'); });
+        var nextLh = TUHOA[CAN[mod(Y + 1 - 4, 10)]], nk = posOf(nextLh[3]);
+        var favs = uniq(yF).filter(function (x) { return yW.indexOf(x) < 0; }), warns = uniq(yW);
+        var fItems = favs.map(function (x) { return 'Mảng ' + PMEAN[x] + ' (cung ' + x + ').'; });
+        var wItems = warns.map(function (x) { return 'Mảng ' + PMEAN[x] + ' (cung ' + x + ').'; });
+        if (nk >= 0 && nk !== posOf(lh[3])) wItems.push('Chuẩn bị cho năm ' + (Y + 1) + ': Hóa Kỵ sẽ vào ' + palAt[nk] + ' — đừng để việc ở mảng này kéo sang năm sau.');
+        var inW = function (pn) { return warns.indexOf(pn) >= 0; }, inF = function (pn) { return favs.indexOf(pn) >= 0; };
+        if (inW('Tật Ách') || inW('Mệnh')) yA.push({ b: 'Sức khỏe: ', t: inW('Tật Ách') ? 'cung Tật Ách bị động trong năm — khám tổng quát đầu năm, không để bệnh nhỏ kéo dài.' : 'cung Mệnh có sát tinh năm — giữ nhịp làm việc, tránh quá tải.' });
+        var famW = ['Phu Thê','Tử Tức','Phụ Mẫu','Huynh Đệ'].filter(inW);
+        if (famW.length) yA.push({ b: 'Gia đình: ', t: 'năm động ở ' + famW.join(', ') + ' — ' + famW.map(function (x) { return REM[x].split(';')[0].toLowerCase(); }).join('; ') + '.' });
+        var wk = [];
+        if (inF('Nô Bộc')) wk.push('thu nhập qua mạng lưới, đối tác, khách hàng');
+        if (inF('Thiên Di')) wk.push('cơ hội khi ra bên ngoài, đi xa, mở thị trường mới');
+        if (inF('Quan Lộc')) wk.push('công việc chính có lực đẩy, nên nhận thêm trách nhiệm');
+        if (inF('Tài Bạch')) wk.push('nguồn thu trực tiếp thuận');
+        if (inF('Điền Trạch')) wk.push('thuận cho việc liên quan nhà đất, tài sản');
+        if (inF('Phụ Mẫu')) wk.push('được cấp trên, bề trên nâng đỡ');
+        if (inW('Quan Lộc')) wk.push('nơi làm việc dễ va chạm — làm chắc hồ sơ, tránh đối đầu');
+        if (wk.length) yA.push({ b: 'Công việc, thu nhập: ', t: wk.join('; ') + '.' });
+        var fn = [];
+        if (inW('Tài Bạch')) fn.push('tiền về chậm: đừng tính dòng tiền vào sớm, giữ đệm thanh khoản');
+        if (inW('Điền Trạch')) fn.push('nhà đất: kiểm pháp lý thật kỹ trước khi xuống tiền');
+        if (inW('Nô Bộc')) fn.push('hợp tác phải có hợp đồng, phân chia rõ');
+        ps = ps.filter(function (x) { return x.b !== 'Lời khuyên: '; });
+        var fy = fengYear(Y);
+        var ySc = Math.round(clamp(62 + clamp(pts * 3, -15, 15) + fy.ttScore * 0.6 + fy.naScore, 20, 95));
+        var gY = grade(ySc);
+        var yArea = areaDefs.map(function (a) {
+          var v = natalArea(a[1]) * 0.5 + 3 + (ySc - 60) / 15;
+          a[1].forEach(function (pn, i) {
+            var w = i === 0 ? 1 : 0.5, c = chiOf[pn];
+            lh.forEach(function (n, j) { if (posOf(n) === c) v += w * (j < 3 ? 1.5 : -2); });
+            if (c === kinh || c === da) v -= w;
+            if (c === thChi || c === lnChi) { var x = score(c); v += w * (x.g.length - x.b.length) * 0.5; }
+          });
+          v = clamp(half(v), 2, 10);
+          return { name: a[0], v: String(v).replace('.', ','), pct: v * 10 };
+        });
+        var yCard = { score: ySc, grade: gY[0], gfg: gY[1], gbg: gY[2], label: 'Lá thăm năm ' + Y, areas: yArea };
+        fn.unshift(ySc >= 62 ? 'năm có lực: có thể mở rộng có kiểm soát, tỷ lệ vay vừa sức trả nợ' : (ySc >= 45 ? 'giải ngân từng phần, ưu tiên tài sản pháp lý sạch, dễ thanh khoản' : 'giữ tiền mặt và quỹ dự phòng, tránh đòn bẩy, hoãn khoản đầu tư lớn nếu chưa thật chắc'));
+        yA.push({ b: 'Tài chính, đầu tư: ', t: fn.join('; ') + '.' });
+        var OPP = { 'Mệnh':'bản thân được chú ý, hợp nhận vai trò mới', 'Tài Bạch':'thu nhập trực tiếp tăng', 'Quan Lộc':'công việc có lực đẩy, hợp nhận trách nhiệm lớn', 'Điền Trạch':'thuận mua bán, sửa sang nhà đất',
+          'Nô Bộc':'kiếm tiền qua đối tác, khách hàng, đội nhóm', 'Thiên Di':'cơ hội khi đi xa, mở thị trường mới', 'Phụ Mẫu':'được cấp trên nâng đỡ, thuận giấy tờ', 'Phúc Đức':'tinh thần an, được dòng họ hỗ trợ',
+          'Phu Thê':'vợ chồng hỗ trợ nhau, thuận việc chung', 'Tử Tức':'tin vui con cái, thuận đầu tư cho con', 'Huynh Đệ':'anh em, bạn thân hỗ trợ', 'Tật Ách':'sức khỏe hồi phục, giải được bệnh cũ' };
+        var dKyChi = dY ? (dhHoa(dY).list.filter(function (x) { return x.j === 3; })[0] || {}).chi : -1;
+        var kyC = posOf(lh[3]);
+        var focus = [];
+        if (lhPal[0]) focus.push({ b: 'Cơ hội chính: ', t: OPP[lhPal[0]] + ' (Hóa Lộc năm vào ' + lhPal[0] + ')' + (lG.length ? '; thêm ' + lG[0].split(':')[0].replace('Lưu ', 'lưu ') : '') + '.' });
+        var riskTxt2 = [];
+        if (lhPal[3]) riskTxt2.push('mảng ' + PMEAN[lhPal[3]] + ' (Hóa Kỵ năm vào ' + lhPal[3] + (kyC === dKyChi ? ', trùng Kỵ đại hạn — điểm nặng nhất năm' : '') + ')');
+        if (relChiYear.length) riskTxt2.push('tuổi ' + relChiYear.join(', ') + ' với Thái Tuế');
+        if (riskTxt2.length) focus.push({ b: 'Rủi ro chính: ', t: riskTxt2.join('; ') + '.' });
+        if (lhPal[3]) focus.push({ b: 'Việc nên làm trước tiên: ', t: REM[lhPal[3]] });
+        var ySum = 'Hiệu lực từ ' + dfmt(tet1) + ' đến trước ' + dfmt(tet2) + '. ' + (ySc >= 78 ? 'Năm rất thuận: chủ động nắm cơ hội.' : (ySc >= 62 ? 'Năm thuận: đẩy mảng có Lộc, giữ an toàn mảng có Kỵ.' : (ySc >= 45 ? 'Năm cân bằng: đi đều, làm chắc các việc dưới đây.' : 'Năm nên giữ vững: ưu tiên an toàn hơn tăng trưởng; làm đủ các việc ở mục Cách hóa giải là đi qua.')));
+        var ySumOld = 'Năm ' + Y + ' có ' + uniq(yG).length + ' điểm tốt, ' + uniq(yB).length + ' điểm cần giữ gìn. Các lưu ý dưới đây chỉ áp dụng từ ' + dfmt(tet1) + ' đến trước ' + dfmt(tet2) + ' (một năm âm lịch), hết năm sẽ qua. ' + (pts <= -2 ? 'Năm nên giữ vững: làm đủ các việc ở mục Cách hóa giải là đi qua an toàn.' : (pts >= 2 ? 'Năm có lực đẩy: chủ động nắm cơ hội, vẫn giữ các nguyên tắc an toàn.' : 'Năm cân bằng: đi đều, giữ các việc ở mục Cách hóa giải.'));
+        var DO = { 'Mệnh':'nhận vai trò mới, xuất hiện nhiều hơn, chủ động đề xuất', 'Tài Bạch':'đẩy nguồn thu chính, chốt các khoản phải thu', 'Quan Lộc':'nhận dự án, trách nhiệm lớn; xin thăng chức',
+          'Điền Trạch':'xử lý việc nhà đất đã chuẩn bị kỹ', 'Nô Bộc':'mở rộng hợp tác, gặp khách hàng, đối tác; xây đội nhóm', 'Thiên Di':'đi công tác, mở thị trường, kết nối bên ngoài',
+          'Phụ Mẫu':'xin ý kiến, đề xuất với cấp trên; làm giấy tờ, thủ tục', 'Phúc Đức':'chăm lo tinh thần, họ hàng, việc thờ cúng', 'Phu Thê':'làm việc chung với vợ/chồng, củng cố gia đình',
+          'Tử Tức':'đầu tư cho con, việc học của con', 'Huynh Đệ':'hợp sức với anh em, bạn thân', 'Tật Ách':'chữa dứt bệnh cũ, xây thói quen sức khỏe' };
+        var AVOID = { 'Mệnh':'quyết định nóng, ôm việc quá sức', 'Tài Bạch':'đầu tư nóng, vay cao, tính tiền vào trước khi tiền thực về', 'Quan Lộc':'đối đầu nơi làm việc, ký hồ sơ chưa đọc kỹ',
+          'Điền Trạch':'mua nhà đất pháp lý chưa rõ, vay mua tài sản vượt sức', 'Nô Bộc':'bảo lãnh, cho vay, góp vốn bằng lời hứa', 'Thiên Di':'đi xa vội vàng, lái xe đêm, đường dài khi mệt',
+          'Phụ Mẫu':'cãi lý với cấp trên, chậm trễ giấy tờ', 'Phúc Đức':'căng thẳng kéo dài, bất hòa họ hàng', 'Phu Thê':'quyết chuyện tiền chung khi đang bất đồng', 'Tử Tức':'áp đặt con, bỏ bê việc con',
+          'Huynh Đệ':'góp vốn, vay mượn với anh em không giấy tờ', 'Tật Ách':'làm quá sức, bỏ khám, coi nhẹ triệu chứng' };
+        var THIEN = { 'Mệnh':'giữ lời nói, giúp người không cầu báo đáp', 'Tài Bạch':'quyên góp đều đặn một khoản nhỏ mỗi tháng', 'Quan Lộc':'kèm cặp, chia sẻ kinh nghiệm cho người mới',
+          'Điền Trạch':'góp sức xây sửa nhà tình thương', 'Nô Bộc':'giúp đỡ đồng nghiệp, người làm công lúc khó', 'Thiên Di':'giúp người đi đường, ủng hộ an toàn giao thông',
+          'Phụ Mẫu':'chăm sóc cha mẹ, thăm người già neo đơn', 'Phúc Đức':'cúng giỗ chu đáo, làm việc thiện, giúp người neo đơn', 'Phu Thê':'dành thời gian, quan tâm gia đình bên vợ/chồng',
+          'Tử Tức':'hỗ trợ học bổng, trẻ em khó khăn', 'Huynh Đệ':'giúp anh em, bạn bè lúc khó', 'Tật Ách':'hiến máu, ủng hộ người bệnh' };
+        var CUNGSAO = { 'La Hầu':8, 'Thổ Tú':19, 'Thủy Diệu':21, 'Thái Bạch':15, 'Thái Dương':27, 'Vân Hớn':29, 'Kế Đô':18, 'Thái Âm':26, 'Mộc Đức':25 };
+        var bDo = [], bAv = [], bRem = [];
+        if (lhPal[0]) bDo.push(DO[lhPal[0]] + ' (Lộc năm ở ' + lhPal[0] + ')');
+        if (lhPal[1] && lhPal[1] !== lhPal[0]) bDo.push(DO[lhPal[1]] + ' (Quyền năm ở ' + lhPal[1] + ')');
+        if (lhPal[2] && lhPal[2] !== lhPal[0] && lhPal[2] !== lhPal[1]) bDo.push(DO[lhPal[2]] + ' (Khoa năm ở ' + lhPal[2] + ')');
+        if (ySc >= 62) bDo.push('mở rộng việc làm ăn có kiểm soát, giữ tỷ lệ vay vừa sức trả nợ');
+        else bDo.push('giữ quỹ dự phòng 6–12 tháng, giải ngân từng phần, ưu tiên tài sản pháp lý sạch');
+        if (relGoodYear.length) bDo.push('tận dụng năm được Thái Tuế phù trợ (' + relGoodYear.join(', ') + '): hợp khởi sự việc mới');
+        bDo.push('chỗ ngồi làm việc nhìn về hướng ' + fy.best);
+        if (lhPal[3]) bAv.push(AVOID[lhPal[3]] + ' (Kỵ năm ở ' + lhPal[3] + ')');
+        if (relChiYear.length) bAv.push('thay đổi lớn đột ngột (nghỉ việc, đổi ngành, chuyển nhà khi chưa có kế hoạch) — năm phạm Thái Tuế');
+        var kdPal = [palAt[kinh], palAt[da]].filter(function (x) { return x !== lhPal[3]; });
+        uniq(kdPal).forEach(function (x) { bAv.push(AVOID[x] + ' (' + (x === palAt[kinh] ? 'Kình Dương' : 'Đà La') + ' ở ' + x + ')'); });
+        if (ySc < 45) bAv.push('đòn bẩy cao, bảo lãnh, cho vay, đầu tư lớn khi chưa thật chắc');
+        bAv.push('động thổ, sửa chữa lớn ở hướng ' + uniq([fy.five, fy.ts, fy.ss]).join(', '));
+        if (kimLau) bAv.push('cưới hỏi, làm nhà đứng tên mình (theo lệ Kim Lâu)');
+        if (tamTai) bAv.push('khởi sự việc lớn vội vàng (năm Tam Tai)');
+        if (lhPal[3]) bRem.push({ b: 'Việc thực tế: ', t: REM[lhPal[3]].split(';').slice(0, 2).join(';').replace(/\.$/, '') + '.' });
+        if (lhPal[3]) bRem.push({ b: 'Việc thiện hợp năm: ', t: THIEN[lhPal[3]] + '.' });
+        bRem.push({ b: 'Sao chiếu mệnh ' + cuu + ': ', t: CUUQ[cuu] < 0 ? 'sao cần giải; theo lệ cúng dâng sao giải hạn đầu năm và ngày ' + CUNGSAO[cuu] + ' âm lịch hằng tháng, làm tại nhà hoặc chùa, lễ vừa phải.' : (CUUQ[cuu] > 0 ? 'sao tốt, không cần giải hạn; nếu muốn, cúng nghênh sao ngày ' + CUNGSAO[cuu] + ' âm lịch.' : 'sao trung bình; cúng sao không bắt buộc, giữ tâm an là đủ (ngày cúng theo lệ: ' + CUNGSAO[cuu] + ' âm lịch).') });
+        if (relChiYear.length) bRem.push({ b: 'Phạm Thái Tuế: ', t: 'theo lệ Việt Nam và Hồng Kông, lễ Thái Tuế đầu năm ở chùa hoặc đình; năm nay làm chắc từng việc, có điểm dừng để đánh giá.' });
+        bRem.push({ b: 'Phong thủy nhà: ', t: 'không động thổ, đục phá ở hướng ' + fy.five + ' (Ngũ Hoàng)' + (fy.ss !== fy.five ? ' và ' + fy.ss + ' (Tam Sát)' : '') + '; theo lệ Hồng Kông có thể treo chuông gió kim loại ở hướng Ngũ Hoàng để hóa giải.' });
+        var bLine = (ySc >= 62 ? 'Năm thuận' : (ySc >= 45 ? 'Năm cân bằng' : 'Năm nên giữ vững')) + (lhPal[0] ? ': cơ hội ở mảng ' + PMEAN[lhPal[0]].split(',')[0] : '') + (lhPal[3] ? '; cần giữ mảng ' + PMEAN[lhPal[3]].split(',')[0] + (kyC === dKyChi ? ' (điểm nặng nhất năm)' : '') : '') + (relChiYear.length ? '; tuổi phạm Thái Tuế' : '') + '.';
+        var huong = [fy.paras[4], fy.paras[5], { b: 'Không động thổ, sửa lớn: ', t: 'hướng ' + fy.five + ' (Ngũ Hoàng), ' + fy.ss + ' (Tam Sát), ' + fy.ts + ' (Thái Tuế — không ngồi quay mặt về), ' + fy.tp + ' (Tuế Phá).' }, fy.paras[6]];
+        var brief = { line: bLine, doL: uniq(bDo).slice(0, 6), avL: uniq(bAv).slice(0, 6), rem: bRem, cc: fy.paras.slice(0, 3), huong: huong };
+
+        /* ===== Cẩm nang năm ===== */
+        var yGod = tenGod(yc), yzGod = godOfEl(CHIH[yz]);
+        var hoangIdx = mod(Math.floor(a / 10) - 1 + (a % 10), 6), HO = HOANGOC[hoangIdx];
+        var natHits = [];
+        NATAL.forEach(function (n) { relN(yz, n[1]).forEach(function (r) { natHits.push({ r: r, p: n[0], w: n[2], z: n[1] }); }); });
+        var xungCnt = NATAL.filter(function (n) { return mod(yz - n[1], 12) === 6; }).length;
+        var allZ = NATAL.map(function (n) { return n[1]; }).concat([yz]);
+        var tamHinh = [[1,10,7],[2,5,8]].filter(function (g3) { return g3.every(function (z) { return allZ.indexOf(z) >= 0; }); })[0];
+        var dayHit = natHits.filter(function (x) { return x.p === 'ngày'; }).map(function (x) { return x.r; });
+        var hourHit = natHits.filter(function (x) { return x.p === 'giờ'; }).map(function (x) { return x.r; });
+        var khoXung = KHAC[DMEL] === 'Thổ' && [1,4,7,10].indexOf(yz) >= 0 && NATAL.some(function (n) { return mod(yz - n[1], 12) === 6; });
+        function lab6(v) { return v >= 8.5 ? 'RẤT TỐT' : (v >= 7 ? 'KHÁ TỐT' : (v >= 5.5 ? 'TRUNG BÌNH' : (v >= 4.5 ? 'THẬN TRỌNG' : 'RỦI RO CAO'))); }
+        function nv(x) { return parseFloat(String(x).replace(',', '.')); }
+        var ar = {}; yArea.forEach(function (x) { ar[x.name] = nv(x.v); });
+        var why = { tc: [], bds: [], sn: [], sk: [], ns: [], pl: [] }, sc6 = {};
+        var vt = ar['Tài lộc'];
+        if (/Tài/.test(yGod)) { vt += 1.5; why.tc.push('can năm ' + CAN[yc] + ' là ' + yGod + ' của nhật chủ ' + CAN[DM]); }
+        if (/Thực|Thương/.test(yGod)) { vt += 0.5; why.tc.push(yGod + ' sinh Tài'); }
+        if (yGod === 'Kiếp Tài') { vt -= 1.5; why.tc.push('Kiếp Tài: dễ hao tài, chia phần'); }
+        if (yzGod === 'Tài') { vt += 0.5; why.tc.push('chi năm ' + CHI[yz] + ' (' + CHIH[yz] + ') là Tài'); }
+        if (khoXung) { vt += 1; why.tc.push('xung mở kho Tài (Thổ)'); }
+        if (lhPal[0] === 'Tài Bạch') why.tc.push('Hóa Lộc năm vào Tài Bạch');
+        if (lhPal[3] === 'Tài Bạch') why.tc.push('Hóa Kỵ năm vào Tài Bạch');
+        sc6.tc = vt;
+        var vb = ar['Tài lộc'] * 0.5 + 3 + HO[1];
+        why.bds.push('Hoang Ốc ' + HO[0] + ' (' + HO[2] + ')');
+        if (kimLau) { vb -= 1.5; why.bds.push('phạm Kim Lâu'); } else why.bds.push('không phạm Kim Lâu');
+        if (tamTai) { vb -= 1; why.bds.push('phạm Tam Tai'); }
+        lh.forEach(function (n, j) { if (posOf(n) === chiOf['Điền Trạch']) { vb += j < 3 ? 1 : -1.5; why.bds.push(HOAL[j] + ' năm vào Điền Trạch'); } });
+        sc6.bds = vb;
+        var vs = ar['Công danh'];
+        if (yGod === 'Chính Quan') { vs += 1; why.sn.push('Chính Quan: được trọng dụng'); }
+        if (/Ấn/.test(yGod)) { vs += 0.5; why.sn.push(yGod + ': quý nhân, học hỏi'); }
+        if (yGod === 'Thất Sát') { vs -= 0.5; why.sn.push('Thất Sát: áp lực cạnh tranh'); }
+        if (yGod === 'Thương Quan') { vs += 0.5; why.sn.push('Thương Quan: chuyên môn, đàm phán sắc'); }
+        if (lhPal[0] === 'Quan Lộc' || lhPal[1] === 'Quan Lộc') why.sn.push('Lộc/Quyền năm vào Quan Lộc');
+        if (lhPal[0] === 'Nô Bộc') why.sn.push('Lộc năm vào Nô Bộc: lợi qua đối tác');
+        sc6.sn = vs;
+        var vk = ar['Sức khỏe'];
+        if (CUUQ[cuu] < 0) { vk -= 1; why.sk.push('sao ' + cuu + ' (hung)'); } else if (CUUQ[cuu] > 0) { vk += 0.5; why.sk.push('sao ' + cuu + ' (cát)'); } else why.sk.push('sao ' + cuu + ' (trung)');
+        if (KHAC[CHIH[yz]] === DMEL) { vk -= 0.5; why.sk.push('chi năm khắc nhật chủ'); }
+        if (lhPal[3] === 'Tật Ách') why.sk.push('Hóa Kỵ năm vào Tật Ách');
+        sc6.sk = vk;
+        var vn = ar['Tình cảm – gia đạo'] * 0.6 + 2.4;
+        dayHit.forEach(function (r) { vn += { 'xung':-2, 'hình':-1.5, 'hại':-1, 'phá':-0.5, 'lục hợp':1.5, 'tam hợp':1, 'tự hình':-0.5 }[r] || 0; });
+        if (dayHit.length) why.ns.push('chi năm ' + dayHit.join(', ') + ' với trụ ngày ' + CHI[BZ.dz] + ' (cung phu thê)');
+        hourHit.forEach(function (r) { vn += (RELW[r] || 0) * 0.6; });
+        if (hourHit.length) why.ns.push(hourHit.join(', ') + ' với trụ giờ (cấp dưới, con cái)');
+        if (xungCnt >= 2) { vn -= 1; why.ns.push('nhị ' + CHI[mod(yz + 6, 12)] + ' xung nhất ' + CHI[yz]); }
+        if (lhPal[3] === 'Nô Bộc' || lhPal[3] === 'Phu Thê') { vn -= 1; why.ns.push('Hóa Kỵ năm vào ' + lhPal[3]); }
+        sc6.ns = vn;
+        var vp = 6;
+        var hinhN = natHits.filter(function (x) { return x.r === 'hình'; }).length;
+        if (hinhN) { vp -= Math.min(3, 1.5 * hinhN); why.pl.push('chi năm hình ' + hinhN + ' trụ'); }
+        if (tamHinh) { vp -= 1; why.pl.push('đủ bộ tam hình ' + tamHinh.map(function (z) { return CHI[z]; }).join(' – ')); }
+        if (relChiYear.indexOf('xung') >= 0) { vp -= 1; why.pl.push('xung Thái Tuế'); }
+        if (yGod === 'Thương Quan') { vp -= 1; why.pl.push('Thương Quan dễ va chạm pháp lý'); }
+        if (yGod === 'Chính Ấn') { vp += 1; why.pl.push('Chính Ấn thuận giấy tờ'); }
+        lh.forEach(function (n, j) { var pp = palAt[posOf(n)]; if (pp === 'Phụ Mẫu' || pp === 'Quan Lộc') { vp += j === 3 ? -1.5 : (j === 2 ? 1 : 0); if (j >= 2) why.pl.push(HOAL[j] + ' năm vào ' + pp); } });
+        if (!why.pl.length) why.pl.push('không có thế hình, xung lớn');
+        sc6.pl = vp;
+        var ASP = [['tc','Tài chính & dòng tiền'],['bds','Bất động sản & tài sản'],['sn','Sự nghiệp, chuyên môn & đàm phán'],['sk','Sức khỏe & tinh thần'],['ns','Nhân sự, cộng sự & gia đạo'],['pl','Pháp lý, hợp đồng & thủ tục']];
+        var aspects = ASP.map(function (q) { var v = clamp(half(sc6[q[0]]), 3, 9.5); return { name: q[1], v: String(v).replace('.', ','), pct: v * 10, label: lab6(v), why: (uniq(why[q[0]]).length ? uniq(why[q[0]]).join('; ') : 'can chi năm không tác động lớn, điểm chủ yếu theo lá số tử vi') + '.', col: v >= 7 ? '#22573D' : (v >= 5.5 ? '#7A4A00' : '#8A2A1C') }; });
+        // 12 tháng
+        var mStart = [2,4,6,8,0][yc % 5], months = [];
+        for (var mk = 1; mk <= 12; mk++) {
+          var mzk = mod(mk + 1, 12), mck = mod(mStart + mk - 1, 10), v = 6, notes = [];
+          NATAL.forEach(function (n) { relN(mzk, n[1]).forEach(function (r) { v += (RELW[r] || 0) * n[2]; notes.push(CHI[mzk] + '–' + CHI[n[1]] + ' ' + r + ' (trụ ' + n[0] + ')'); }); });
+          if (mzk === yz) { v -= 0.5; notes.push('trùng chi Thái Tuế (phục ngâm)'); }
+          var g2 = tenGod(mck);
+          v += { 'Chính Tài':1, 'Thiên Tài':1, 'Chính Quan':0.5, 'Chính Ấn':0.5, 'Thiên Ấn':0.25, 'Thực Thần':0.75, 'Thương Quan':0, 'Tỷ Kiên':0, 'Kiếp Tài':-0.75, 'Thất Sát':-0.75 }[g2];
+          notes.push(CAN[mck] + ' là ' + g2);
+          if (mod(mck - DM, 10) === 5) { v += 0.75; notes.push(CAN[mck] + ' – ' + CAN[DM] + ' ngũ hợp'); }
+          if (KHAC[CANH[mck]] === DMEL && mod(mzk - BZ.dz, 12) === 6) { v -= 1.5; notes.push('thiên khắc địa xung trụ ngày'); }
+          var mna = napAm(mck, mzk);
+          if (SINH[mna[1]] === hM) v += 0.5; else if (KHAC[mna[1]] === hM) v -= 0.5;
+          v = clamp(half(v), 2, 9.5);
+          var lbl = v >= 9 ? 'ĐẠI CÁT' : (v >= 8 ? 'RẤT TỐT' : (v >= 7 ? 'KHÁ TỐT' : (v >= 5.5 ? 'TRUNG BÌNH' : (v >= 4 ? 'XẤU' : 'ĐẠI KỴ'))));
+          var act = { 'ĐẠI CÁT':'Thời điểm vàng: chốt giao dịch lớn, ký hợp đồng quan trọng, giải ngân trọng điểm.', 'RẤT TỐT':'Mở rộng: ký hợp tác, chốt điều khoản, triển khai kinh doanh.', 'KHÁ TỐT':'Xúc tiến: gặp đối tác, đàm phán, chuẩn bị hồ sơ; chưa giải ngân lớn.',
+            'TRUNG BÌNH':'Vận hành: giữ nhịp, rà soát kỹ từng điều khoản trước khi duyệt.', 'XẤU':'Phòng thủ: không mở việc mới, rà soát hồ sơ, thu nợ cũ.', 'ĐẠI KỴ':'Phòng thủ tuyệt đối: không ký kết lớn, không vay, không bảo lãnh, không đứng tên giùm.' }[lbl];
+          if (/Tài/.test(g2) && v >= 7) act += ' Thuận thu tiền, chốt lời.';
+          if (relN(mzk, BZ.dz).indexOf('xung') >= 0) act += ' Giữ hòa khí gia đình.';
+          var st = l2s(1, mk, Y, 0);
+          months.push({ m: mk, name: 'Tháng ' + mk + ': ' + CAN[mck] + ' ' + CHI[mzk], na: mna[0], from: st ? st.d + '/' + st.m + '/' + st.y : '', v: String(v).replace('.', ','), score: v, label: lbl, col: v >= 7 ? '#22573D' : (v >= 5.5 ? '#7A4A00' : '#8A2A1C'), bg: v >= 7 ? '#E8F3EC' : (v >= 5.5 ? '#FBF1DC' : '#FBEAE6'), why: notes.slice(0, 4).join('; ') + '.', act: act });
+        }
+        var goodM = months.filter(function (x) { return x.score >= 7; }).sort(function (a2, b2) { return b2.score - a2.score; });
+        var badM = months.filter(function (x) { return x.score < 5.5; }).sort(function (a2, b2) { return a2.score - b2.score; });
+        var strat = { good: goodM.slice(0, 5).map(function (x, i) { return { b: (i < 3 ? 'Ưu tiên ' + (i + 1) : 'Bổ trợ') + ' — ' + x.name + ' (' + x.v + '/10, ' + x.label + ', từ ' + x.from + '): ', t: x.act }; }),
+          bad: badM.map(function (x) { return { b: x.name + ' (' + x.v + '/10, ' + x.label + ', từ ' + x.from + '): ', t: x.act }; }) };
+        // trụ cột rủi ro
+        var badNames = badM.map(function (x) { return 'tháng ' + x.m; });
+        var pillars = [];
+        if (sc6.pl < 6.5) pillars.push({ b: 'Lá chắn pháp lý, quy tắc "3 không": ', t: 'văn bản hóa mọi thỏa thuận, rà soát điều khoản phạt và mốc thanh toán; không đứng tên giùm, không ký bảo lãnh, không cho vay bằng lời hứa.' });
+        if (relChiYear.indexOf('xung') >= 0) pillars.push({ b: 'Xung Thái Tuế — "dĩ động chế động": ', t: 'chủ động dịch chuyển trong tầm kiểm soát (công tác, mở khách hàng mới, sắp xếp lại chỗ làm từ quý 1) thay vì để biến động ập đến; việc lớn chia bước, có điểm dừng.' });
+        else if (relChiYear.length) pillars.push({ b: 'Phạm Thái Tuế (' + relChiYear.join(', ') + '): ', t: 'giữ ổn định, hạn chế thay đổi lớn; lễ Thái Tuế đầu năm theo lệ nếu gia đình có thói quen.' });
+        else if (relGoodYear.length) pillars.push({ b: 'Được Thái Tuế phù trợ (' + relGoodYear.join(', ') + '): ', t: 'năm hợp để khởi sự việc mới, nên chủ động.' });
+        if (sc6.ns < 6) pillars.push({ b: 'Phân quyền và giữ hòa khí gia đình: ', t: 'giao việc kèm quyền hạn rõ cho cấp dưới, cộng sự; bàn trước với vợ/chồng các khoản tiền lớn.' });
+        if (CUUQ[cuu] < 0 || yGod === 'Kiếp Tài') pillars.push({ b: '"Tán tài tích phúc" và quy tắc dừng 48 giờ: ', t: 'đầu năm chủ động dành một khoản cho thiện nguyện, báo hiếu cha mẹ, việc cần thiết cho gia đình; ' + (badNames.length ? 'trong ' + badNames.join(', ') + ' ' : '') + 'mọi lời mời đầu tư gấp hoặc tranh chấp đều tạm dừng 48 giờ trước khi quyết.' + (CUUQ[cuu] < 0 ? ' Theo lệ, cúng giải hạn sao ' + cuu + ' ngày ' + CUNGSAO[cuu] + ' âm lịch.' : '') });
+        var cnt = { 'Mộc':0, 'Hỏa':0, 'Thổ':0, 'Kim':0, 'Thủy':0 };
+        [BZ.yc, BZ.mc, BZ.dc, BZ.hc, yc].forEach(function (c) { cnt[CANH[c]]++; }); [BZ.yz, BZ.mz, BZ.dz, BZ.hz, yz].forEach(function (z) { cnt[CHIH[z]]++; });
+        var domE = Object.keys(cnt).sort(function (a2, b2) { return cnt[b2] - cnt[a2]; })[0];
+        var ORGAN = { 'Mộc':'gan, mật', 'Hỏa':'tim mạch, huyết áp', 'Thổ':'dạ dày, tiêu hóa', 'Kim':'phổi, hô hấp', 'Thủy':'thận, tiết niệu' };
+        pillars.push({ b: 'Điều hòa ngũ hành và sức khỏe: ', t: 'tứ trụ cộng năm ' + CAN[yc] + ' ' + CHI[yz] + ' nặng hành ' + domE + '; nên tăng màu ' + COLOR[SINH[domE]] + ' (' + SINH[domE] + ' tiết bớt ' + domE + ')' + (SINH[domE] !== hM ? ' và màu ' + COLOR[hMother] + ' (sinh mệnh ' + hM + ')' : '') + ', hạn chế màu ' + COLOR[domE] + '. Chú ý ' + ORGAN[KHAC[domE]] + ' (' + domE + ' khắc ' + KHAC[domE] + '); khám tổng quát giữa năm.' });
+        if (kimLau || HO[1] < 0) pillars.push({ b: 'Nhà cửa, đất đai: ', t: 'năm ' + (kimLau ? 'phạm Kim Lâu' : '') + (kimLau && HO[1] < 0 ? ', ' : '') + (HO[1] < 0 ? 'Hoang Ốc ' + HO[0] : '') + ' — theo lệ không hợp làm nhà, cưới hỏi đứng tên mình; nếu cần thì mượn tuổi người thân. Mua bán nhà đất vẫn được nhưng kiểm pháp lý thật kỹ.' });
+        pillars.push({ b: 'Hướng và nhà cửa: ', t: 'dùng hướng ' + fy.best + ' cho chỗ ngồi làm việc; không động thổ, sửa lớn ở hướng ' + uniq([fy.five, fy.ss, fy.ts, fy.tp]).join(', ') + '.' });
+        var headline = (khoXung ? 'Biến động để mở kho tài' : (ySc >= 62 ? 'Năm thuận để mở rộng' : (ySc >= 45 ? 'Năm cơ hội đi kèm biến động' : 'Năm phòng thủ, giữ nền'))) + ' — ' + CAN[yc] + ' là ' + yGod + ' (' + GODMEAN[yGod] + ').';
+        var tl = [];
+        if (xungCnt >= 2) tl.push('thế nhị ' + CHI[mod(yz + 6, 12)] + ' xung nhất ' + CHI[yz] + ' (' + xungCnt + ' trụ bị xung)');
+        else if (xungCnt === 1) tl.push('chi năm xung 1 trụ trong tứ trụ');
+        if (tamHinh) tl.push('đủ bộ tam hình ' + tamHinh.map(function (z) { return CHI[z]; }).join(' – '));
+        if (khoXung) tl.push('xung mở kho Thổ — Thổ là Tài của nhật chủ ' + CAN[DM] + ', cơ hội hiện thực hóa tài sản');
+        if (relGoodYear.length) tl.push('chi tuổi ' + relGoodYear.join(', ') + ' với Thái Tuế');
+        var profile = [
+          { k: 'Gia chủ', v: (inp.name || 'Người xem') + ' · ' + (g === 'nam' ? 'Nam' : 'Nữ') + ' · ' + inp.solar.d + '/' + inp.solar.m + '/' + inp.solar.y + ' · giờ ' + CHI[h] },
+          { k: 'Tứ trụ (Bát tự)', v: pillarTxt + ' · Nhật chủ ' + CAN[DM] + ' ' + DMEL },
+          { k: 'Bản mệnh & lưu niên', v: banMenh[0] + ' · năm ' + CAN[yc] + ' ' + CHI[yz] + ' (' + napAm(yc, yz)[0] + ')' },
+          { k: 'Tuổi & sao hạn', v: a + ' tuổi âm · sao ' + cuu + ' (' + (CUUQ[cuu] < 0 ? 'hung' : (CUUQ[cuu] > 0 ? 'cát' : 'trung')) + ')' },
+          { k: 'Tam Tai · Kim Lâu · Hoang Ốc', v: (tamTai ? 'Phạm' : 'Không phạm') + ' · ' + (kimLau ? 'Phạm' : 'Không phạm') + ' · ' + HO[0] + ' (' + HO[2] + ')' },
+          { k: 'Thái Tuế', v: relChiYear.length ? 'Phạm: ' + relChiYear.join(', ') : (relGoodYear.length ? 'Được phù trợ: ' + relGoodYear.join(', ') : 'Không phạm') },
+          { k: 'Tổng luận', v: headline + (tl.length ? ' ' + tl.join('; ') + '.' : '') }
+        ];
+        var book = { profile: profile, aspects: aspects, months: months, strat: strat, pillars: pillars, huong: huong };
+        years.push({ book: book, brief: brief, title: 'Năm ' + Y + ' · ' + CAN[yc] + ' ' + CHI[yz], verdict: gY[0], vbg: gY[2], vfg: gY[1], focus: focus, score: ySc, facts: facts, paras: ps, summary: ySum, remedies: yR, card: yCard, feng: fy.paras, fcmp: fy.cmp, fly: fy.chart,
+          groups: [mkGroup('Điểm tốt', yG, 'good'), mkGroup('Điểm xấu', yB, 'bad'), mkGroup('Thuận lợi', fItems, 'fav'), mkGroup('Cần lưu ý', wItems, 'warn')], advice: yA });
+      });
+      var areasN = natCard.areas.map(function (a, i) { return { i: i, name: a.name, v: parseFloat(a.v.replace(',', '.')) }; });
+      var bestA = areasN.slice().sort(function (a, b) { return b.v - a.v; })[0], worstA = areasN.slice().sort(function (a, b) { return a.v - b.v; })[0];
+      function areaWhy(i, good) {
+        var pn = areaDefs[i][1][0], ms = srcMains(pn).map(function (x) { return x.n; }), s2 = score(chiOf[pn]);
+        if (!good) {
+          var iss = [];
+          areaDefs[i][1].forEach(function (q) {
+            var c = chiOf[q], sb = score(c).b;
+            if (sb.length) iss.push(sb.join(', ') + ' ở ' + q);
+            if (tuan.indexOf(c) >= 0) iss.push('Tuần ở ' + q); if (triet.indexOf(c) >= 0) iss.push('Triệt ở ' + q);
+            if (!mainsOf(c).length) iss.push(q + ' vô chính diệu');
+          });
+          var base = pn === 'Tài Bạch' && ms.length ? ' Kiểu kiếm tiền: ' + ms.map(function (n) { return TAI[n]; }).join('; ') : '';
+          return (iss.length ? uniq(iss).join('; ') : 'không có sát tinh lớn, chỉ là mảng yếu hơn tương đối') + '.' + base + (base ? '.' : '');
+        }
+        if (pn === 'Tài Bạch' && ms.length) return ms.map(function (n) { return TAI[n]; }).join('; ');
+        if (pn === 'Quan Lộc' && ms.length) return ms.map(function (n) { return QUAN[n]; }).join('; ');
+        return 'cung ' + pn + ' có ' + (ms.length ? ms.join(', ') : 'vô chính diệu') + (good ? (s2.g.length ? ', được ' + s2.g.join(', ') : '') : (s2.b.length ? ', gặp ' + s2.b.join(', ') : ''));
+      }
+      var nextDH = cur ? dh.filter(function (d) { return d.from === cur.to + 1; })[0] : null;
+      var dhh0 = dhHoa(cur), ny = years[1] || years[0];
+      var fN = [];
+      fN.push({ b: 'Chân dung: ', t: (cach.length ? 'cách ' + cach[0][0] + ' — ' + cach[0][1] : 'Mệnh ' + (mBor ? 'mượn ' : 'có ') + mN.join(', ') + ' — ' + mN.map(function (n) { return STAR[n][0].split(': ')[1]; }).join('; ')) + '.' });
+      fN.push({ b: 'Thế mạnh lớn nhất — ' + bestA.name + ' (' + String(bestA.v).replace('.', ',') + '/10): ', t: areaWhy(bestA.i, true) + '.' });
+      fN.push({ b: 'Điểm yếu cần giữ — ' + worstA.name + ' (' + String(worstA.v).replace('.', ',') + '/10): ', t: areaWhy(worstA.i, false) });
+      if (cur) fN.push({ b: 'Giai đoạn hiện tại: ', t: 'đại hạn ' + cur.palace + ' (năm ' + yr(cur.from) + '–' + yr(cur.to) + '), trọng tâm ' + PMEAN[cur.palace] + (dhh0 ? '; Lộc đại hạn ở ' + (dhh0.list.filter(function (x) { return x.j === 0; })[0] || {}).pal + ', Kỵ đại hạn ở ' + (dhh0.list.filter(function (x) { return x.j === 3; })[0] || {}).pal : '') + '.' + (nextDH ? ' Bước ngoặt kế tiếp: năm ' + yr(nextDH.from) + ' chuyển sang đại hạn ' + nextDH.palace + '.' : '') });
+      if (ny) fN.push({ b: ny.title + ' — ' + ny.score + ' điểm, ' + ny.verdict.toLowerCase() + ': ', t: ny.focus.map(function (f) { return f.b.toLowerCase() + f.t; }).join(' ') });
+      analysis.focus = fN;
+      analysis.focus4 = fN.slice(0, 4);
+      analysis.mainStars = ['Mệnh','Quan Lộc','Tài Bạch','Thiên Di','Phu Thê','Tật Ách','Điền Trạch','Phúc Đức'].map(function (pn) {
+        return { title: 'Cung ' + pn, paras: palaceParas(pn).filter(function (x) { return !/^Phụ tinh|án ngữ/.test(x.b); }) };
+      });
+      var fengB = [
+        { b: 'Cung phi ' + K[0] + ' (' + K[2] + ' tứ mệnh): ', t: 'bàn làm việc nhìn về ' + DIRN[K[3]] + ', đầu giường quay về ' + DIRN[K[4]] + '; tránh ' + DIRN[K[10]] + ' và ' + DIRN[K[8]] + '.' },
+        { b: 'Màu hạp: ', t: COLOR[hMother] + ', ' + COLOR[hM] + '; hạn chế ' + COLOR[hKill] + '.' },
+        { b: 'Tuổi hợp: ', t: hop.map(function (x) { return x.split(' (')[0]; }).join(', ') + (veryGood.length ? ' — rất hợp: ' + veryGood.map(function (m) { return m.y; }).join(', ') : '') + '.' },
+        { b: 'Tuổi kỵ: ', t: ky.map(function (x) { return x.split(' (')[0]; }).join(', ') + ' — hợp tác thì phân vai, hợp đồng rõ.' }
+      ];
+      var trend = years.map(function (y) { return y.title.split(' · ')[0].replace('Năm ', '') + ': ' + y.score; }).join(' → ');
+      var bestY = years.slice().sort(function (a, b) { return b.score - a.score; })[0], worstY = years.slice().sort(function (a, b) { return a.score - b.score; })[0];
+      var top3 = [];
+      top3.push({ b: '1. Giữ điểm yếu: ', t: worstA.name.toLowerCase() + ' — ' + (worstA.name === 'Sức khỏe' ? 'khám tổng quát mỗi năm, ngủ đủ, vận động đều' : (worstA.name === 'Tài lộc' ? 'quỹ dự phòng 6–12 tháng, không đòn bẩy cao' : (worstA.name === 'Công danh' ? 'làm chắc hồ sơ, xây uy tín chuyên môn' : 'dành thời gian cho gia đình, bàn bạc trước việc lớn'))) + '.' });
+      top3.push({ b: '2. Năm cần giữ nhất (' + worstY.title.split(' · ')[0].replace('Năm ', '') + '): ', t: 'tránh ' + worstY.brief.avL[0] + '.' });
+      top3.push({ b: '3. Năm nên tận dụng (' + bestY.title.split(' · ')[0].replace('Năm ', '') + '): ', t: bestY.brief.doL[0] + '.' });
+      analysis.brief = { feng: fengB, trend: 'Điểm từng năm: ' + trend + '. ' + (bestY === worstY ? '' : 'Năm tốt nhất ' + bestY.title.split(' · ')[0].replace('Năm ', '') + ', năm cần giữ nhất ' + worstY.title.split(' · ')[0].replace('Năm ', '') + '.'), top3: top3,
+        closing: 'Tử vi cho biết xu hướng, không phải định mệnh — "Đức năng thắng số". Cúng sao, lễ Thái Tuế, làm việc thiện là để tâm an; làm vừa phải, đúng tâm, tránh nơi đòi chi nhiều tiền. Hóa giải bền nhất vẫn là giữ sức khỏe, hòa khí gia đình và tài chính có dự phòng.' };
+      return {
+        title: inp.name || 'Lá số tử vi',
+        summary: (inp.name ? inp.name + ' · ' : '') + (g === 'nam' ? 'Nam' : 'Nữ') + ' · Dương lịch ' + solarTxt + ' · Âm lịch ' + lunTxt + ' · giờ ' + CHI[h],
+        facts: facts, cells: cells, center: center, tuhoa: tuhoa, years: years, analysis: analysis,
+        dh: dh.map(function (d) { var s = score(d.chi); return { age: d.from + '–' + d.to, palace: d.palace, stars: mainsOf(d.chi).map(function (x) { return x.n; }).join(', ') || 'Vô chính diệu', score: (s.g.length ? '+' + s.g.length : '0') + ' / ' + (s.b.length ? '−' + s.b.length : '0'), bg: cur && cur.chi === d.chi ? '#FBF1DC' : 'transparent' }; }),
+        readings: readings,
+        syn: {
+          menh: menhKw.join('; '), tai: mainsOf(chiOf['Tài Bạch']).map(function (s) { return s.n; }).join(', ') || 'vô chính diệu',
+          phuc: mainsOf(chiOf['Phúc Đức']).map(function (s) { return s.n; }).join(', ') || 'vô chính diệu',
+          cur: cur ? 'đại hạn ' + cur.from + '–' + cur.to + ' ở cung ' + cur.palace : 'chưa vào đại hạn', age: age
+        }
+      };
+    }
+
+    function analyze(P, asp) {
+      function pt(i) { return { x: P[i].x, y: P[i].y * asp }; }
+      function d(a, b) { var A = pt(a), B = pt(b); return Math.sqrt((A.x - B.x) * (A.x - B.x) + (A.y - B.y) * (A.y - B.y)); }
+      var t1 = d(0, 1), t2 = d(1, 2), t3 = d(2, 3), T = t1 + t2 + t3;
+      var H = d(0, 3), W = d(4, 5), J = d(6, 7), E = d(8, 9), N = d(10, 11), M = d(12, 13);
+      if (!W || !N || !T) return null;
+      var r = H / W, j = J / W, p1 = t1 / T, p2 = t2 / T, p3 = t3 / T;
+      var tilt = Math.abs(Math.atan2(pt(5).y - pt(4).y, pt(5).x - pt(4).x) * 180 / Math.PI);
+      if (tilt > 90) tilt = 180 - tilt;
+      var off = Math.abs((pt(4).x + pt(5).x) / 2 - pt(2).x) / W;
+      var shape = r >= 1.5 ? 'dai' : (j >= 0.86 ? 'vuong' : (r < 1.25 ? 'tron' : 'trai-xoan'));
+      var mr = M / N, mouth = mr >= 1.65 ? 'rong' : (mr <= 1.3 ? 'nho' : '');
+      var SN = { 'dai':'Dài', 'vuong':'Vuông / chữ điền', 'tron':'Tròn', 'trai-xoan':'Trái xoan' };
+      function pc(x) { return Math.round(x * 100) + '%'; }
+      function f2(x) { return x.toFixed(2).replace('.', ','); }
+      var paras = [];
+      if (tilt > 6 || off > 0.05) paras.push({ b: 'Lưu ý ảnh: ', t: 'Mặt có vẻ nghiêng hoặc lệch góc chụp (' + Math.round(tilt) + '°), số đo có thể sai lệch. Nên chụp lại thẳng mặt, máy ngang tầm mắt.' });
+      var mx = Math.max(p1, p2, p3), mi = Math.min(p1, p2, p3);
+      var DN = ['Thượng đình (trán)', 'Trung đình (mày – mũi)', 'Hạ đình (mũi – cằm)'];
+      var DS = ['thời trẻ khoảng 15–30 tuổi thuận, học hành tốt, được cha mẹ và bề trên nâng đỡ; thiên về tư duy', 'trung vận khoảng 31–50 tuổi là giai đoạn mạnh nhất; tự lực, ý chí, sự nghiệp đi lên nhờ năng lực bản thân', 'hậu vận sau 50 tuổi vững, giỏi tích lũy, nhà cửa con cháu ổn, sức bền tốt'];
+      var ps = [p1, p2, p3], dom = ps.indexOf(mx), weak = ps.indexOf(mi);
+      if (mx - mi < 0.06) paras.push({ b: 'Tam đình cân bằng: ', t: 'nhân tướng học coi là tướng tốt — các giai đoạn đời phát triển đều, ít thăng trầm cực đoan.' });
+      else paras.push({ b: DN[dom] + ' trội nhất: ', t: DS[dom] + '. ' + DN[weak] + ' ngắn hơn nên giai đoạn tương ứng cần chuẩn bị và nỗ lực nhiều hơn.' });
+      paras.push({ b: 'Dáng mặt đo được: ' + SN[shape] + '. ', t: 'Tỉ lệ dài/rộng ' + f2(r) + ', hàm/gò má ' + f2(j) + ' (trái xoan chuẩn khoảng 1,3–1,45 và hàm nhỏ hơn gò má rõ rệt).' });
+      var e = E / W;
+      paras.push({ b: 'Ấn đường – khoảng cách hai mắt: ', t: e >= 0.27 ? 'rộng, tính cởi mở, độ lượng, ít để bụng; cần tránh chủ quan.' : (e <= 0.21 ? 'hẹp, tập trung, tỉ mỉ, kỹ tính; dễ lo nghĩ, nên học cách buông bỏ.' : 'cân đối, tính cách hài hòa giữa cởi mở và cẩn trọng.') });
+      var n = N / W;
+      paras.push({ b: 'Cánh mũi (kho tiền): ', t: n >= 0.29 ? 'rộng, nở — tướng giữ tiền, chịu khó tích lũy.' : (n <= 0.23 ? 'hẹp — chi tiêu gọn nhưng giữ tiền kém hơn; nên đặt kỷ luật tài chính.' : 'cân đối với khuôn mặt, tài lộc ổn định.') });
+      paras.push({ b: 'Miệng so với mũi: ', t: mouth === 'rong' ? 'miệng rộng — hào sảng, giỏi giao tiếp, hợp kinh doanh, đối ngoại.' : (mouth === 'nho' ? 'miệng nhỏ — cẩn trọng lời nói, giữ chữ tín, ngại thể hiện.' : 'tỉ lệ chuẩn (khoảng 1,5 lần mũi), ăn nói chừng mực.') });
+      return {
+        metrics: [{ k: 'Thượng / Trung / Hạ đình', v: pc(p1) + ' · ' + pc(p2) + ' · ' + pc(p3) }, { k: 'Dài / rộng mặt', v: f2(r) }, { k: 'Hàm / gò má', v: f2(j) },
+          { k: 'Hai mắt / rộng mặt', v: f2(e) }, { k: 'Cánh mũi / rộng mặt', v: f2(n) }, { k: 'Miệng / mũi', v: f2(mr) }],
+        paras: paras, shape: shape, mouth: mouth, dom: dom, domName: DN[dom], balanced: mx - mi < 0.06
+      };
+    }
+
+
+  return { jdFromDate: jdFromDate, jdToDate: jdToDate, s2l: s2l, l2s: l2s, build: build, analyze: analyze };
+})();
+var FACE = [
+      { id: 'shape', label: 'Dáng mặt', options: [
+        ['trai-xoan','Trái xoan','Được coi là cân đối và hài hòa nhất: dễ tạo thiện cảm, ôn hòa, giao tiếp khéo, đời ít sóng gió lớn, hậu vận ổn định.'],
+        ['tron','Tròn','Phúc hậu, cởi mở, dễ gần, trọng tình cảm, có duyên hưởng thụ. Đôi khi thiếu quyết đoán ở việc lớn.'],
+        ['vuong','Vuông / chữ điền','Ý chí và kiên định: làm việc có nguyên tắc, chịu áp lực tốt, hợp quản lý, kỹ thuật. Dễ bị cho là cứng nhắc.'],
+        ['dai','Dài','Tư duy, chín chắn, làm việc có kế hoạch, trọng chữ tín. Lần đầu gặp dễ thấy nghiêm, nên chủ động cởi mở.'],
+        ['tam-giac','Trán hẹp, hàm rộng','Thực tế và bền sức: thời trẻ vất vả hơn người, càng về sau càng vững và có vị thế, giỏi tích lũy.']] },
+      { id: 'forehead', label: 'Trán', options: [
+        ['cao-rong','Cao và rộng','Thông minh, học hành thuận, tư duy mạch lạc, được bề trên nâng đỡ. Hợp việc trí óc, quản lý, nghiên cứu.'],
+        ['vua','Vừa phải, cân đối','Tư duy thực tế, biết tiến lui, sự nghiệp đi lên đều bằng năng lực thật.'],
+        ['hep','Hẹp','Thiên về cảm tính, hành động nhanh hơn tính dài hạn; thời trẻ dễ vấp, nên rèn thói quen lập kế hoạch.'],
+        ['do','Hơi dô','Cá tính mạnh, tư duy độc lập, sáng tạo; nên tránh tranh luận đến cùng việc không đáng.']] },
+      { id: 'brows', label: 'Lông mày', options: [
+        ['ram','Rậm, rõ nét','Tính mạnh, trọng tình nghĩa anh em bạn bè, đôi khi nóng và bộc trực.'],
+        ['cong','Cong mềm, thanh tú','Ôn hòa, khéo ứng xử, có gu, dễ được lòng người.'],
+        ['ngang','Ngang, thẳng','Lý trí, thẳng thắn, nói được làm được; nên diễn đạt uyển chuyển hơn.'],
+        ['thua','Thưa, nhạt','Nhẹ nhàng, ít cạnh tranh, dễ bị tác động bởi ý kiến xung quanh; nên rèn sự tự tin.'],
+        ['xech','Xếch lên (mày kiếm)','Có chí khí, tham vọng, hợp môi trường cạnh tranh; cần giữ hòa khí.']] },
+      { id: 'eyes', label: 'Mắt', options: [
+        ['to','To, tròn, sáng','Cởi mở, giàu cảm xúc, có duyên giao tiếp; dễ để cảm xúc chi phối quyết định.'],
+        ['dai','Dài (mắt phượng)','Tướng quý: điềm tĩnh, sâu sắc, có uy tự nhiên, giỏi nhìn người. Hợp lãnh đạo, cố vấn.'],
+        ['nho','Nhỏ, dài mảnh','Thận trọng, kín đáo, tính toán chi li; dễ bị hiểu là khó gần.'],
+        ['sau','Sâu, trầm','Nội tâm mạnh, kiên nhẫn, chịu đựng tốt; nên chia sẻ để không ôm căng thẳng một mình.'],
+        ['mot-mi','Một mí','Thực tế, bền bỉ, cảm xúc ổn định, ít phô trương; tình cảm chậm mà chắc.']] },
+      { id: 'nose', label: 'Mũi (cung Tài Bạch)', options: [
+        ['cao-thang','Cao, thẳng, sống mũi rõ','Tự trọng, có chính kiến; kiếm tiền bằng chuyên môn, trung vận khoảng 40–50 tuổi vượng nhất.'],
+        ['day','Đầy đặn, cánh nở, đầu mũi tròn','Tướng tài lộc được đánh giá cao nhất: biết kiếm và giữ tiền, hậu vận sung túc.'],
+        ['thap','Thấp, nhỏ','Hiền, ít bon chen; tài lộc đến chậm bằng tích lũy nhỏ, nên học thêm kỹ năng tài chính.'],
+        ['nhon','Đầu nhọn, cánh mỏng','Sắc sảo, tính nhanh nhưng khó giữ tiền, dễ chi theo cảm hứng — nên đặt quy tắc chi tiêu.'],
+        ['cong','Sống mũi gồ / hơi cong','Cá tính mạnh, sự nghiệp có đoạn gập ghềnh; tự lập, càng qua thử thách càng cứng cáp.']] },
+      { id: 'mouth', label: 'Miệng', options: [
+        ['rong','Rộng, cười tươi','Hào sảng, giỏi giao tiếp, có duyên ăn nói — hợp kinh doanh, dịch vụ, truyền thông.'],
+        ['nho','Nhỏ, khép kín','Cẩn trọng lời nói, ít nói mà chắc, giữ chữ tín; đôi khi lỡ cơ hội vì ngại thể hiện.'],
+        ['day','Môi dày','Trọng tình cảm, chân thành, biết hưởng thụ; tình cảm nồng nhiệt, chung thủy.'],
+        ['mong','Môi mỏng','Lý trí, phản ứng nhanh, ăn nói sắc; nên giữ lời hứa và tránh nói lúc nóng giận.'],
+        ['khoe-len','Khóe miệng hướng lên','Lạc quan, dễ gần, mang lại cảm giác vui — lợi thế lớn khi làm việc với khách hàng.']] },
+      { id: 'chin', label: 'Cằm (hậu vận)', options: [
+        ['tron-day','Tròn, đầy đặn','Hậu vận tốt: về già an nhàn, con cháu hiếu thuận, quan hệ bền. Tính bao dung.'],
+        ['vuong','Vuông, chắc','Ý chí bền, trách nhiệm; càng về sau càng được tin cậy, là trụ cột.'],
+        ['nhon','Nhọn','Nhạy cảm, tinh tế, có năng khiếu nghệ thuật; nên chủ động tích lũy sớm cho hậu vận.'],
+        ['che','Chẻ đôi','Cá tính, có sức hút riêng; đời sống tình cảm phong phú, cần ranh giới rõ.'],
+        ['lut','Hơi lùi / ngắn','Hiền, ít tranh giành; đôi khi thiếu kiên trì ở chặng cuối — rèn thói quen theo việc đến cùng.']] }
+    ];
+var POINTS = ['chân tóc ở giữa trán','điểm giữa hai đầu lông mày','đáy mũi (nơi mũi giáp môi trên)','đáy cằm','gò má bên trái ảnh, chỗ mặt rộng nhất','gò má bên phải ảnh, chỗ mặt rộng nhất','góc hàm bên trái ảnh','góc hàm bên phải ảnh','khóe mắt trong bên trái ảnh','khóe mắt trong bên phải ảnh','cánh mũi bên trái ảnh','cánh mũi bên phải ảnh','khóe miệng bên trái ảnh','khóe miệng bên phải ảnh'];
+var HOURS = ['Tý (0h–1h)','Sửu (1h–3h)','Dần (3h–5h)','Mão (5h–7h)','Thìn (7h–9h)','Tỵ (9h–11h)','Ngọ (11h–13h)','Mùi (13h–15h)','Thân (15h–17h)','Dậu (17h–19h)','Tuất (19h–21h)','Hợi (21h–23h)','Tý muộn (23h–24h)'];
+var S = { gender: 'nam', cal: 'duong', chart: null, photo: null, aspect: 1, pts: [], meas: null, faceRes: null };
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function show(el, on) { el.classList.toggle('hidden', !on); }
+function groupsHtml(gs) { return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px">' + gs.map(function (g) {
+  return '<div class="gbox" style="border:1px solid ' + g.bd + ';background:' + g.bg + ';border-radius:12px;padding:10px 12px"><div style="font-weight:700;color:' + g.fg + ';margin-bottom:4px">' + esc(g.title) + '</div><ul style="margin:0;padding-left:18px">' +
+    g.items.map(function (i) { return '<li style="margin-bottom:4px;font-size:14px">' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>'; }
+function remHtml(rs) { return '<div class="remb" style="border:1px solid #C9BBA0;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;color:#5E1E16;margin-bottom:6px">Cách hóa giải — việc cụ thể nên làm</div>' +
+  rs.map(function (r) { return '<p style="font-size:14px;margin:0 0 6px"><strong>' + esc(r.b) + '</strong>' + esc(r.t) + '</p>'; }).join('') + '</div>'; }
+function sumHtml(t) { return '<p style="max-width:72ch;font-size:14px;background:#F1EADC;border-radius:10px;padding:10px 12px">' + esc(t) + '</p>'; }
+function cardHtml(X) { return '<div class="lt" style="border:1.5px solid ' + X.gfg + ';background:' + X.gbg + ';border-radius:14px;padding:12px 14px;margin:12px 0 10px">' +
+  '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="text-align:center;min-width:84px"><div style="font-family:Noto Serif,Georgia,serif;font-size:40px;font-weight:700;line-height:1;color:' + X.gfg + '">' + X.score + '</div><div class="small muted">/100 điểm</div></div>' +
+  '<div style="flex:1 1 200px"><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#625B70">' + esc(X.label) + '</div><div style="font-size:20px;font-weight:700;color:' + X.gfg + '">' + esc(X.grade) + '</div></div></div>' +
+  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;margin-top:10px">' + X.areas.map(function (a) {
+    return '<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>' + esc(a.name) + '</span><strong>' + esc(a.v) + '/10</strong></div><div style="height:8px;background:#fff;border:1px solid #DDD5C6;border-radius:999px;overflow:hidden"><div style="height:100%;width:' + a.pct + '%;background:' + X.gfg + '"></div></div></div>'; }).join('') + '</div></div>'; }
+function factsHtml(fs) { return '<div class="facts">' + fs.map(function (x) { return '<div class="fact"><div class="k">' + esc(x.k) + '</div><div class="v">' + esc(x.v) + '</div></div>'; }).join('') + '</div>'; }
+function canChiHtml(K) { return '<h3 style="font-family:Noto Serif,Georgia,serif;font-size:18px;margin-top:18px">Thiên can – Địa chi</h3>' + factsHtml(K.facts) + '<div style="font-size:14px">' + paras(K.paras) + '</div>'; }
+function fengNatalHtml(F) { return '<h3 style="font-family:Noto Serif,Georgia,serif;font-size:18px;margin-top:18px">Phong thủy cá nhân</h3>' + factsHtml(F.facts) +
+  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:10px">' + F.dirs.map(function (d) { return '<div class="fact" style="background:' + d.bg + '"><div style="font-weight:700;color:' + d.fg + '">' + esc(d.dir) + ' · ' + esc(d.name) + '</div><div class="small" style="color:#4A4357">' + esc(d.mean) + '</div></div>'; }).join('') + '</div>' +
+  '<div style="font-size:14px">' + paras(F.paras) + '</div>'; }
+function flyHtml(fl) { return '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:420px;margin-bottom:6px">' + fl.map(function (f) { return '<div class="fact" style="text-align:center;background:' + f.bg + ';padding:6px"><div class="small muted">' + esc(f.d) + '</div><div style="font-weight:700;font-size:12px">' + esc(f.st) + '</div></div>'; }).join('') + '</div><p class="small muted">Phi tinh năm, phía Nam ở trên theo quy ước la bàn phong thủy.</p>'; }
+function paras(list) { return list.map(function (p) { return '<p><strong>' + esc(p.b) + '</strong>' + esc(p.t) + '</p>'; }).join(''); }
+
+/* tabs & segments */
+document.querySelectorAll('[data-tab]').forEach(function (b) {
+  b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+});
+function setTab(t) {
+  document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-tab') === t)); });
+  show($('p-tuvi'), t === 'tuvi'); show($('p-tuong'), t === 'tuong'); show($('p-tong'), t === 'tong');
+  if (t === 'tong') renderSynth();
+  window.scrollTo(0, 0);
+}
+function seg(id, key, after) {
+  $(id).querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S[key] = b.getAttribute('data-v');
+      $(id).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      if (after) after();
+    });
+  });
+}
+seg('seg-gender', 'gender');
+seg('seg-cal', 'cal', function () { show($('solar'), S.cal === 'duong'); show($('lunar'), S.cal === 'am'); });
+HOURS.forEach(function (t, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = t; $('f-hour').appendChild(o); });
+
+/* tử vi */
+function tvFail(m) { $('tv-err').textContent = m; show($('tv-err'), true); }
+$('btn-tv').addEventListener('click', function () {
+  show($('tv-err'), false);
+  var hs = $('f-hour').value;
+  if (hs === '') return tvFail('Bạn chưa chọn giờ sinh. Giờ sinh quyết định cung Mệnh; nếu không nhớ chính xác, chọn canh giờ gần nhất.');
+  var hv = +hs, h = hv === 12 ? 0 : hv, late = hv === 12 && $('f-late').checked, solar, lunar, solarEff;
+  if (S.cal === 'duong') {
+    var dd = parseInt($('f-sd').value, 10), mm = parseInt($('f-sm').value, 10), yy = parseInt($('f-sy').value, 10);
+    if (!dd || !mm || !yy) return tvFail('Bạn chưa nhập đủ ngày, tháng, năm sinh dương lịch.');
+    if (!(yy >= 1900 && yy <= 2100)) return tvFail('Năm sinh cần trong khoảng 1900–2100.');
+    var chk = L.jdToDate(L.jdFromDate(dd, mm, yy));
+    if (mm < 1 || mm > 12 || dd < 1 || chk.d !== dd || chk.m !== mm) return tvFail('Ngày ' + dd + '/' + mm + '/' + yy + ' không tồn tại. Kiểm tra lại ngày và tháng.');
+    solar = { y: yy, m: mm, d: dd };
+    var sd = L.jdToDate(L.jdFromDate(dd, mm, yy) + (late ? 1 : 0));
+    lunar = L.s2l(sd.d, sd.m, sd.y); solarEff = sd;
+  } else {
+    var ld = parseInt($('f-ld').value, 10), lm = parseInt($('f-lm').value, 10), ly = parseInt($('f-ly').value, 10), lp = $('f-leap').checked ? 1 : 0;
+    if (!ld || !lm || !ly) return tvFail('Bạn chưa nhập đủ ngày, tháng, năm âm lịch.');
+    if (ld < 1 || ld > 30 || lm < 1 || lm > 12 || ly < 1900 || ly > 2100) return tvFail('Ngày âm 1–30, tháng 1–12, năm 1900–2100.');
+    var so = L.l2s(ld, lm, ly, lp);
+    if (!so) return tvFail('Năm ' + ly + ' không có tháng ' + lm + ' nhuận. Bỏ chọn "Tháng nhuận" hoặc kiểm tra lại.');
+    var back = L.s2l(so.d, so.m, so.y);
+    if (back.d !== ld || back.m !== lm || back.y !== ly || back.leap !== lp) return tvFail('Tháng ' + lm + ' âm năm ' + ly + ' chỉ có 29 ngày. Kiểm tra lại ngày sinh.');
+    solar = so;
+    if (late) { var s2 = L.jdToDate(L.jdFromDate(so.d, so.m, so.y) + 1); lunar = L.s2l(s2.d, s2.m, s2.y); solarEff = s2; } else { lunar = { d: ld, m: lm, y: ly, leap: lp }; solarEff = so; }
+  }
+  var now = new Date(), nl = L.s2l(now.getDate(), now.getMonth() + 1, now.getFullYear());
+  S.chart = L.build({ solarEff: solarEff, solar: solar, lunar: lunar, gender: S.gender, h: h, name: $('f-name').value.trim(), late: late, nowLY: nl.y });
+  firstRender(S.chart);
+});
+function briefHtml(c) {
+  var box = function (t, inner, strong) { return '<div class="lt" style="border:' + (strong ? '2px solid #8C2F23' : '1px solid #D6CCB8') + ';background:#fff;border-radius:14px;padding:12px 14px;margin:12px 0 10px"><div style="font-weight:700;font-size:17px;color:#8C2F23;margin-bottom:6px">' + t + '</div>' + inner + '</div>'; };
+  var ul = function (a) { return '<ul style="margin:4px 0 0;padding-left:18px;font-size:14px">' + a.map(function (x) { return '<li style="margin-bottom:4px">' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+  var yrs = c.years.map(function (y) {
+    return '<div class="lt yr" style="border:1px solid #D6CCB8;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:16px">' + esc(y.title) + '</strong><span style="font-weight:700;padding:3px 12px;border-radius:999px;background:' + y.vbg + ';color:' + y.vfg + '">' + y.score + ' điểm · ' + esc(y.verdict) + '</span></div>' +
+      '<p style="font-size:14px;margin:6px 0 8px">' + esc(y.brief.line) + '</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">' +
+      '<div style="background:#E8F3EC;border-radius:10px;padding:8px 10px"><div style="font-weight:700;color:#22573D">Nên làm</div>' + ul(y.brief.doL) + '</div>' +
+      '<div style="background:#FBEAE6;border-radius:10px;padding:8px 10px"><div style="font-weight:700;color:#8A2A1C">Nên tránh</div>' + ul(y.brief.avL) + '</div>' +
+      '<div style="background:#FBF1DC;border-radius:10px;padding:8px 10px"><div style="font-weight:700;color:#7A4A00">Cách hóa giải</div><div style="font-size:14px">' + y.brief.rem.map(function (r) { return '<p style="margin:4px 0"><strong>' + esc(r.b) + '</strong>' + esc(r.t) + '</p>'; }).join('') + '</div></div>' +
+      '</div></div>';
+  }).join('');
+  return box('1. Lá số — kết luận', '<div style="font-size:14px">' + paras(c.analysis.focus4) + '</div>', true) +
+    box('2. Phong thủy cá nhân', '<div style="font-size:14px">' + paras(c.analysis.brief.feng) + '</div>') +
+    '<div style="font-weight:700;font-size:17px;color:#8C2F23;margin:14px 0 6px">3. Vận hạn và phong thủy từng năm</div>' + yrs +
+    box('4. Tổng hợp kết luận', '<p style="font-size:14px">' + esc(c.analysis.brief.trend) + '</p><div style="font-size:14px">' + paras(c.analysis.brief.top3) + '</div><p style="font-size:13px;font-style:italic;color:#4A4357;margin-top:8px">' + esc(c.analysis.brief.closing) + '</p>', true);
+}
+var CUR_Y = 1;
+function bookHtml(c, yi) {
+  var y = c.years[yi], B = y.book, Y = y.title.split(' · ')[0].replace('Năm ', '');
+  var H = function (t) { return '<h3 style="font-family:Noto Serif,Georgia,serif;font-size:17px;color:#8C2F23;margin:18px 0 8px;padding-top:8px;border-top:2px solid #E2D9C8">' + t + '</h3>'; };
+  var bar = function (pct, col) { var n = Math.round(pct / 10); return '<span style="font-family:monospace;letter-spacing:-1px;color:' + col + '">' + '█'.repeat(n) + '<span style="color:#D6CCB8">' + '░'.repeat(10 - n) + '</span></span>'; };
+  var tag = function (t, col, bg) { return '<span style="display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;color:' + col + ';background:' + bg + '">' + esc(t) + '</span>'; };
+  var html = '<div style="text-align:center;margin:6px 0 4px"><div class="kicker">CẨM NANG PHONG THỦY & CHIẾN LƯỢC HÀNH ĐỘNG</div><div style="font-family:Noto Serif,Georgia,serif;font-size:21px;font-weight:700">' + esc(y.title) + '</div><div class="small muted">Điểm năm ' + y.score + '/100 · ' + esc(y.verdict) + '</div></div>';
+  html += H('Phần 1 · Thẻ hồ sơ bản mệnh') + '<div class="tbl"><table style="min-width:0">' + B.profile.map(function (r) { return '<tr><th style="width:34%;background:#F1EADC">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>'; }).join('') + '</table></div>';
+  var F = y.fcmp;
+  if (F) html += H('Phần 2 · Phong thủy năm ' + Y + ': can chi và mệnh gia chủ') +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px"><span style="font-size:14px">Năm <strong>' + esc(F.cc) + '</strong> · ' + esc(F.na) + '</span>' + tag('Phong thủy ' + String(F.score).replace('.', ',') + '/10 · ' + F.grade[0], F.grade[1], F.grade[2]) + '</div>' +
+    '<div class="tbl"><table style="min-width:560px"><thead><tr><th>Yếu tố</th><th>Năm ' + Y + '</th><th>Gia chủ</th><th>Quan hệ</th><th>Ý nghĩa</th></tr></thead><tbody>' +
+    F.rows.map(function (r) { return '<tr style="background:' + r.t[2] + '"><td><strong>' + esc(r.k) + '</strong></td><td>' + esc(r.a) + '</td><td>' + esc(r.b) + '</td><td>' + esc(r.rel) + '<br>' + tag(r.t[0], r.t[1], '#fff') + '</td><td style="font-size:13px">' + esc(r.m) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><p style="font-size:14px;margin:8px 0 0"><strong>Kết luận phong thủy: </strong>' + esc(F.conc) + '</p>';
+  html += H('Phần 3 · Chấm điểm 6 phương diện năm ' + Y) + '<div class="tbl"><table style="min-width:0"><thead><tr><th>Phương diện</th><th>Điểm</th><th>Luận giải</th></tr></thead><tbody>' +
+    B.aspects.map(function (a) { var bg = a.v.replace(',', '.') >= 7 ? '#E8F3EC' : (a.v.replace(',', '.') >= 5.5 ? '#FBF1DC' : '#FBEAE6'); return '<tr><td><strong>' + esc(a.name) + '</strong></td><td style="white-space:nowrap">' + bar(a.pct, a.col) + ' <strong>' + esc(a.v) + '</strong><br>' + tag(a.label, a.col, bg) + '</td><td style="font-size:13px">' + esc(a.why) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  html += H('Phần 4 · Chấm điểm 12 tháng âm lịch') + '<div class="tbl"><table style="min-width:520px"><thead><tr><th>Tháng</th><th>Điểm</th><th>Tương tác can chi</th><th>Định hướng</th></tr></thead><tbody>' +
+    B.months.map(function (m) { return '<tr style="background:' + m.bg + '"><td><strong>' + esc(m.name) + '</strong><br><span class="small muted">' + esc(m.na) + ' · từ ' + esc(m.from) + '</span></td><td style="white-space:nowrap"><strong>' + esc(m.v) + '</strong>/10<br>' + tag(m.label, m.col, '#fff') + '</td><td style="font-size:12.5px">' + esc(m.why) + '</td><td style="font-size:13px">' + esc(m.act) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  html += H('Phần 5 · Chiến lược theo tháng') +
+    '<div class="gbox" style="background:#E8F3EC;border-radius:10px;padding:8px 12px;margin-bottom:8px"><div style="font-weight:700;color:#22573D;margin-bottom:4px">A. Tháng tốt — tấn công, chốt lời</div><div style="font-size:14px">' + (B.strat.good.length ? paras(B.strat.good) : '<p>Năm không có tháng nổi bật; đi đều, ưu tiên các tháng từ 6,5 điểm.</p>') + '</div></div>' +
+    '<div class="gbox" style="background:#FBEAE6;border-radius:10px;padding:8px 12px"><div style="font-weight:700;color:#8A2A1C;margin-bottom:4px">B. Tháng xấu — phòng thủ, khóa rủi ro</div><div style="font-size:14px">' + (B.strat.bad.length ? paras(B.strat.bad) : '<p>Không có tháng xấu rõ rệt.</p>') + '</div></div>';
+  html += H('Phần 6 · Trụ cột quản trị rủi ro & hóa giải') + '<div style="font-size:14px">' + B.pillars.map(function (p, i) { return '<p><strong>' + (i + 1) + '. ' + esc(p.b) + '</strong>' + esc(p.t) + '</p>'; }).join('') + '</div>' +
+    '<div style="font-weight:700;margin:8px 0 4px">Hướng hạp năm ' + Y + '</div>' + flyHtml(y.fly) + '<div style="font-size:14px">' + paras(B.huong) + '</div>' +
+    '<div class="remb" style="background:#FBF1DC;border-radius:10px;padding:8px 12px;margin-top:8px"><div style="font-weight:700;color:#7A4A00">Hóa giải theo lệ</div><div style="font-size:14px">' + paras(y.brief.rem.filter(function (r) { return !/^Phong thủy nhà/.test(r.b); })) + '</div></div>';
+  return html;
+}
+function renderChart(c) {
+  var tabs = c.years.map(function (y, i) { var Y = y.title.split(' · ')[0].replace('Năm ', ''); return '<button type="button" data-yi="' + i + '" aria-pressed="' + (i === CUR_Y) + '" style="flex:1 1 0;min-height:46px;border-radius:10px;border:1.5px solid #8C2F23;font-weight:700;cursor:pointer;background:' + (i === CUR_Y ? '#8C2F23' : '#fff') + ';color:' + (i === CUR_Y ? '#fff' : '#8C2F23') + '">' + Y + '</button>'; }).join('');
+  var cells = c.cells.map(function (k) {
+    return '<div class="cell" style="grid-row:' + k.row + ';grid-column:' + k.col + ';background:' + k.bg + ';border-color:' + k.bd + ';min-height:84px">' +
+      '<div class="top"><span>' + esc(k.chi) + '</span><span>' + esc(k.age) + '</span></div><div class="pn">' + esc(k.name) + '</div>' + (k.isThan ? '<div><span class="badge">THÂN</span></div>' : '') +
+      k.mains.map(function (s) { return '<div class="ms">' + esc(s.n) + '</div>'; }).join('') + (k.vcd ? '<div class="muted" style="font-style:italic">Vô chính diệu</div>' : '') + '</div>';
+  }).join('');
+  var html = '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><h2 style="margin:0">Cẩm nang theo năm</h2><button type="button" class="btn" style="flex:0 0 auto;min-height:44px;padding:0 16px" data-print="full">Xuất PDF năm đang xem</button></div>' +
+    (c.years[0].fcmp ? '<div style="font-weight:700;color:#8C2F23;margin:4px 0 6px">Phong thủy can chi – mệnh qua các năm</div><div class="tbl"><table style="min-width:560px"><thead><tr><th>Năm</th><th>Thiên can</th><th>Địa chi</th><th>Mệnh</th><th>Điểm</th></tr></thead><tbody>' +
+      c.years.map(function (y, i) { var F = y.fcmp, Y = y.title.split(' · ')[0].replace('Năm ', ''); var t = function (r) { return '<span style="color:' + r.t[1] + ';font-weight:700">' + r.t[0] + '</span><br><span style="font-size:12px">' + esc(r.rel) + '</span>'; };
+        return '<tr data-yi="' + i + '" style="cursor:pointer' + (i === CUR_Y ? ';outline:2px solid #8C2F23;outline-offset:-2px' : '') + '"><td><strong>' + Y + '</strong><br><span style="font-size:12px">' + esc(F.cc) + '</span></td><td>' + t(F.rows[0]) + '</td><td>' + t(F.rows[1]) + '</td><td>' + t(F.rows[2]) + '</td><td style="background:' + F.grade[2] + ';color:' + F.grade[1] + ';font-weight:700;white-space:nowrap">' + String(F.score).replace('.', ',') + '/10<br><span style="font-size:12px">' + F.grade[0] + '</span></td></tr>'; }).join('') +
+      '</tbody></table></div><p class="small muted" style="margin:4px 0 10px">Bấm vào một năm để xem chi tiết.</p>' : '') +
+    '<p class="small muted" style="margin:0 0 6px">Chọn năm để xem:</p><div class="row" style="margin:0 0 8px;flex-wrap:nowrap;gap:6px" id="ytabs">' + tabs + '</div>' +
+    '<div id="book">' + bookHtml(c, CUR_Y) + '</div>' +
+    '<details style="margin-top:16px"><summary style="cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:center;border:1.5px solid #8C2F23;border-radius:12px;color:#8C2F23;font-weight:700">Xem lá số tử vi và chính tinh</summary>' +
+    '<div class="board" style="margin-top:10px">' + cells + '<div class="center"><div class="nm">' + esc(c.title) + '</div>' + c.center.map(function (t) { return '<div>' + esc(t) + '</div>'; }).join('') + '</div></div>' +
+    '<div style="font-size:14px;margin-top:10px">' + paras(c.analysis.focus4) + '</div>' +
+    c.analysis.mainStars.map(function (s) { return '<div style="margin-top:8px"><div style="font-weight:700">' + esc(s.title) + '</div><div style="font-size:14px">' + paras(s.paras) + '</div></div>'; }).join('') + '</details>' +
+    '<p class="small muted" style="margin-top:12px">Phương pháp: tứ trụ tính theo tiết khí (năm đổi tại Lập Xuân, tháng theo tiết); thập thần theo nhật chủ; hợp – xung – hình – hại – phá theo Thông Thư; Tử Vi Đẩu Số; Bát Trạch; Huyền Không Phi Tinh vận 9. Điểm số là cách tổng hợp của app. Chưa tính tháng nhuận và hạn niên (các bảng tra hạn niên đang ghi khác nhau). Nội dung để tham khảo, tự ngẫm.</p>';
+  $('kq').innerHTML = html; show($('kq'), true); bindPrint($('kq'));
+  $('kq').querySelectorAll('tr[data-yi]').forEach(function (b) { b.addEventListener('click', function () { CUR_Y = +b.getAttribute('data-yi'); renderChart(c); $('ytabs').scrollIntoView({ block: 'start' }); }); });
+  $('ytabs').querySelectorAll('[data-yi]').forEach(function (b) { b.addEventListener('click', function () { CUR_Y = +b.getAttribute('data-yi'); renderChart(c); }); });
+}
+function firstRender(c) { CUR_Y = Math.min(1, c.years.length - 1); renderChart(c); $('kq').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+/* ảnh & đo tướng */
+$('photo').addEventListener('click', function (e) {
+  if (S.pts.length >= 14) return;
+  var r = $('photo').getBoundingClientRect();
+  S.pts.push({ x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) });
+  drawPts();
+});
+$('btn-undo').addEventListener('click', function () { S.pts.pop(); drawPts(); });
+$('btn-clear').addEventListener('click', function () { S.pts = []; drawPts(); });
+$('btn-rmphoto').addEventListener('click', function () {
+  if (S.photo) URL.revokeObjectURL(S.photo); S.photo = null; S.pts = []; $('photo-img').removeAttribute('src');
+  show($('photo-area'), false); drawPts();
+});
+function drawPts() {
+  var n = S.pts.length;
+  $('step').textContent = n < 14 ? 'Điểm ' + (n + 1) + '/14: chạm vào ' + POINTS[n] + '.' : 'Đã đủ 14 điểm. Xem số đo bên dưới.';
+  $('dots').innerHTML = S.pts.map(function (p, i) { return '<span class="dot" style="left:' + (p.x * 100) + '%;top:' + (p.y * 100) + '%">' + (i + 1) + '</span>'; }).join('');
+  S.meas = n === 14 ? L.analyze(S.pts, S.aspect) : null;
+  var m = $('measure');
+  if (!S.meas) { show(m, false); m.innerHTML = ''; return; }
+  m.innerHTML = '<h3 style="margin-top:0;color:#8C2F23">Số đo từ ảnh</h3><div class="facts">' +
+    S.meas.metrics.map(function (x) { return '<div class="fact"><div class="k">' + esc(x.k) + '</div><div class="v">' + esc(x.v) + '</div></div>'; }).join('') + '</div>' +
+    paras(S.meas.paras) + '<button type="button" class="btn ghost" style="width:100%;margin-top:6px" id="btn-sug">Điền gợi ý dáng mặt và miệng vào bảng bên dưới</button>';
+  show(m, true);
+  $('btn-sug').addEventListener('click', function () {
+    $('fq-shape').value = S.meas.shape; if (S.meas.mouth) $('fq-mouth').value = S.meas.mouth;
+    $('fq-shape').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+$('faceqs').innerHTML = FACE.map(function (q) {
+  return '<div><label class="t" for="fq-' + q.id + '">' + esc(q.label) + '</label><select id="fq-' + q.id + '"><option value="">— Chọn đặc điểm —</option>' +
+    q.options.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
+}).join('');
+$('btn-face').addEventListener('click', function () {
+  var chosen = [], missing = [];
+  FACE.forEach(function (q) {
+    var v = $('fq-' + q.id).value;
+    if (!v) { missing.push(q.label); return; }
+    var o = q.options.filter(function (x) { return x[0] === v; })[0];
+    chosen.push({ id: q.id, label: q.label, name: o[1], txt: o[2] });
+  });
+  if (missing.length) { $('face-err').textContent = 'Bạn chưa chọn: ' + missing.join(', ') + '.'; show($('face-err'), true); return; }
+  show($('face-err'), false); S.faceRes = chosen;
+  $('face-res-manual').innerHTML = '<div style="margin-top:14px">' + chosen.map(function (r) {
+    return '<div class="sec" style="margin-top:0;padding:10px 0 2px"><p><span style="font-size:12px;font-weight:700;color:#9A5B00">' + esc(r.label) + '</span> · <strong>' + esc(r.name) + '</strong></p><p>' + esc(r.txt) + '</p></div>';
+  }).join('') + '</div><button type="button" class="btn ghost" style="width:100%;margin-top:10px" id="btn-go-tong">Xem luận tổng hợp</button>';
+  $('btn-go-tong').addEventListener('click', function () { setTab('tong'); });
+});
+
+/* ===== Xem tướng tự động từ ảnh (face-api, 68 điểm mốc, chạy trên máy) ===== */
+var FACEAPI_BASE = window.FACEAPI_BASE || 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15';
+var faceApiReady = null;
+function ensureFaceApi() {
+  if (faceApiReady) return faceApiReady;
+  faceApiReady = new Promise(function (resolve, reject) {
+    var go = function () {
+      Promise.all([faceapi.nets.ssdMobilenetv1.loadFromUri(FACEAPI_BASE + '/model'), faceapi.nets.faceLandmark68Net.loadFromUri(FACEAPI_BASE + '/model')])
+        .then(resolve, reject);
+    };
+    if (window.faceapi) return go();
+    var sc = document.createElement('script');
+    sc.src = FACEAPI_BASE + '/dist/face-api.js';
+    sc.onload = go; sc.onerror = function () { reject(new Error('load')); };
+    document.head.appendChild(sc);
+  });
+  faceApiReady.catch(function () { faceApiReady = null; });
+  return faceApiReady;
+}
+function setFaceStatus(t, kind) {
+  var el = $('face-status'); el.textContent = t; show(el, !!t);
+  el.style.background = kind === 'err' ? '#FBE9E6' : '#F1EADC'; el.style.color = kind === 'err' ? '#7A1E12' : '#1E1A2B';
+}
+function loadImg(url) { return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = url; }); }
+
+function analyzeFaceAuto(cv, P) {
+  var ctx = cv.getContext('2d'), Wd = cv.width, Hd = cv.height, data = ctx.getImageData(0, 0, Wd, Hd).data;
+  function lum(x, y) { x = Math.max(0, Math.min(Wd - 1, Math.round(x))); y = Math.max(0, Math.min(Hd - 1, Math.round(y))); var i = (y * Wd + x) * 4; return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; }
+  function avgLum(cx, cy, r) { var s = 0, n = 0; for (var dx = -r; dx <= r; dx += 1) for (var dy = -r; dy <= r; dy += 1) { s += lum(cx + dx, cy + dy); n++; } return s / n; }
+  function gxEnergy(x0, y0, x1, y1) { var s = 0, n = 0, st = Math.max(1, Math.round((x1 - x0) / 40)); for (var y = y0; y < y1; y += st) for (var x = x0; x < x1; x += st) { s += Math.abs(lum(x + 1, y) - lum(x - 1, y)); n++; } return n ? s / n : 0; }
+  function d(a, b) { return Math.hypot(P[a].x - P[b].x, P[a].y - P[b].y); }
+  function mid(a, b) { return { x: (P[a].x + P[b].x) / 2, y: (P[a].y + P[b].y) / 2 }; }
+  var eyeW = (d(36, 39) + d(42, 45)) / 2, glab = mid(21, 22), subn = P[33], chin = P[8];
+  var tilt = Math.abs(Math.atan2(P[45].y - P[36].y, P[45].x - P[36].x) * 180 / Math.PI);
+  // chân tóc: dò từ trán lên tới khi gặp vùng tối (tóc)
+  var skin = avgLum(glab.x, glab.y - 0.7 * eyeW, Math.max(2, Math.round(eyeW * 0.08)));
+  var hairY = null, run = 0, top = Math.max(0, glab.y - 2.6 * (subn.y - glab.y));
+  for (var y = glab.y - 0.7 * eyeW; y > top; y -= 1) {
+    var l = (lum(glab.x - eyeW * 0.15, y) + lum(glab.x, y) + lum(glab.x + eyeW * 0.15, y)) / 3;
+    if (l < skin * 0.6) { run++; if (run >= Math.max(4, eyeW * 0.05)) { hairY = y + run; break; } } else run = 0;
+  }
+  var hairEst = false;
+  if (hairY === null || (glab.y - hairY) < 0.55 * (subn.y - glab.y) || (glab.y - hairY) > 1.6 * (subn.y - glab.y)) { hairY = glab.y - 1.0 * (subn.y - glab.y); hairEst = true; }
+  var t1 = glab.y - hairY, t2 = subn.y - glab.y, t3 = chin.y - subn.y, T = t1 + t2 + t3, pr = [t1 / T, t2 / T, t3 / T];
+  var W = d(1, 15), jaw = d(4, 12), chinW = d(6, 10), browSpan = d(17, 26), H = chin.y - hairY;
+  var r = H / W, j = jaw / W, cr = chinW / W;
+  // dáng mặt
+  var shape = r >= 1.5 ? 'dai' : (j >= 0.76 && cr >= 0.47 ? 'vuong' : (r < 1.28 && j >= 0.8 ? 'tron' : (cr <= 0.4 && browSpan / W >= 0.95 ? 'v' : 'trai-xoan')));
+  // ấn đường
+  var gap = d(21, 22) / eyeW;
+  var eG = gxEnergy(P[21].x + eyeW * 0.05, glab.y - 0.75 * eyeW, P[22].x - eyeW * 0.05, glab.y - 0.05 * eyeW);
+  var eF = gxEnergy(glab.x - eyeW * 0.6, glab.y - 1.9 * eyeW, glab.x + eyeW * 0.6, glab.y - 1.2 * eyeW);
+  var wrinkle = eF > 0 ? eG / eF : 1;
+  // lông mày
+  var outerY = (P[17].y + P[26].y) / 2, innerY = (P[21].y + P[22].y) / 2, midY = (P[19].y + P[24].y) / 2;
+  var slope = (innerY - outerY) / eyeW, arch = ((outerY + innerY) / 2 - midY) / eyeW;
+  function browThick(p) { var bs = avgLum(p.x, p.y - eyeW * 0.35, 2), c = 0; for (var yy = p.y - eyeW * 0.15; yy < p.y + eyeW * 0.6; yy += 1) if (lum(p.x, yy) < bs * 0.7) c++; return c / eyeW; }
+  var thick = (browThick(P[19]) + browThick(P[24])) / 2, browLen = (d(17, 21) + d(22, 26)) / 2 / eyeW;
+  // mắt
+  var ear = ((d(37, 41) + d(38, 40)) / 2 / d(36, 39) + (d(43, 47) + d(44, 46)) / 2 / d(42, 45)) / 2, eyeGap = d(39, 42) / eyeW, eyeRel = eyeW / W;
+  // mũi
+  var noseW = d(31, 35), nw = noseW / d(39, 42);
+  var lx = P[27].x, rx = P[30].x, dev = Math.max(Math.abs(P[28].x - (lx + (rx - lx) / 3)), Math.abs(P[29].x - (lx + 2 * (rx - lx) / 3))) / eyeW;
+  var noseSkin = avgLum(P[30].x, P[30].y, Math.max(2, Math.round(eyeW * 0.06)));
+  function darkFrac(cx, cy, rw) { var c = 0, n = 0; for (var dx = -rw; dx <= rw; dx += 1) for (var dy = -rw * 0.6; dy <= rw * 0.6; dy += 1) { n++; if (lum(cx + dx, cy + dy) < noseSkin * 0.45) c++; } return c / n; }
+  var nost = (darkFrac((P[31].x + P[33].x) / 2, P[33].y - eyeW * 0.08, eyeW * 0.12) + darkFrac((P[33].x + P[35].x) / 2, P[33].y - eyeW * 0.08, eyeW * 0.12)) / 2;
+  // nhân trung
+  var phil = (P[51].y - P[33].y) / (P[8].y - P[33].y);
+  var ePh = gxEnergy(P[33].x - eyeW * 0.12, P[33].y + (P[51].y - P[33].y) * 0.2, P[33].x + eyeW * 0.12, P[51].y - (P[51].y - P[33].y) * 0.15);
+  var eCh = gxEnergy(P[48].x - eyeW * 0.6, P[33].y + (P[51].y - P[33].y) * 0.2, P[48].x - eyeW * 0.2, P[51].y - (P[51].y - P[33].y) * 0.15);
+  var philSharp = eCh > 0 ? ePh / eCh : 1;
+  // miệng
+  var mouthW = d(48, 54), mw = mouthW / noseW, lip = ((P[62].y - P[51].y) + (P[57].y - P[66].y)) / mouthW;
+  var corner = (((P[62].y + P[66].y) / 2) - (P[48].y + P[54].y) / 2) / eyeW;
+  // cằm
+  var chinLen = (P[8].y - P[57].y) / H;
+
+  var F = { tilt: tilt, hairEst: hairEst, pr: pr, shape: shape, r: r, j: j, cr: cr, nwW: noseW / W, nw: nw, gap: gap, wrinkle: wrinkle, ear: ear, eyeGap: eyeGap, thick: thick, slope: slope, arch: arch, phil: phil, philSharp: philSharp, mw: mw, lip: lip, corner: corner, nost: nost, j3: d(3, 13) / W, j5: d(5, 11) / W, bs: browSpan / W };
+  var dom = pr.indexOf(Math.max.apply(null, pr)), weak = pr.indexOf(Math.min.apply(null, pr)), bal = Math.max.apply(null, pr) - Math.min.apply(null, pr) < 0.06;
+  var DN = ['Thượng đình', 'Trung đình', 'Hạ đình'];
+  var SHAPE = { 'dai': ['Mặt dài', 'chín chắn, sâu sắc', 'tư duy, làm việc có kế hoạch, trọng chữ tín; lần đầu gặp dễ thấy nghiêm.'],
+    'vuong': ['Chữ Điền / chữ nhật bo góc', 'cương nghị, điềm đạm', 'ý chí bền, có nguyên tắc, chịu áp lực tốt, hợp vai trò quản lý, điều hành; cần mềm mỏng hơn trong gia đình.'],
+    'tron': ['Mặt tròn', 'phúc hậu, cởi mở', 'dễ gần, trọng tình, có duyên giao tế; đôi khi thiếu quyết đoán việc lớn.'],
+    'v': ['Trán rộng, cằm thon', 'nhanh nhạy, tinh tế', 'giỏi tư duy, sáng tạo; hậu vận nên chủ động tích lũy sớm.'],
+    'trai-xoan': ['Trái xoan', 'hài hòa, dễ mến', 'ôn hòa, khéo giao tiếp, đời ít sóng gió lớn.'] }[shape];
+  var parts = [];
+  // tam đình
+  var td = [
+    pr[0] >= 0.36 ? 'Trán cao rộng' : (browSpan / W >= 0.82 && pr[0] > 0.25 ? 'Trán rộng, vuông vức' : (pr[0] <= 0.28 ? 'Trán thấp, gọn' : 'Trán cân đối')),
+    pr[1] >= 0.36 ? 'Mày tới mũi dài, trội' : (pr[1] <= 0.3 ? 'Mày tới mũi ngắn' : 'Lông mày đến đầu mũi cân đối'),
+    pr[2] >= 0.36 ? 'Cằm dài, đầy đặn' : (cr >= 0.47 ? 'Cằm đầy, vững chãi' : (pr[2] <= 0.28 ? 'Cằm ngắn' : 'Cằm cân đối'))];
+  var DS = ['thời trẻ (15–30) thuận, học hành, được bề trên nâng đỡ', 'trung vận (31–50) mạnh nhất, tự lực làm nên sự nghiệp', 'hậu vận (sau 50) vững, giỏi tích lũy, nhà cửa con cháu ổn'];
+  parts.push({ k: 'tamdinh', title: 'Tam đình', short: '', long: (bal ? 'Ba đình tương đối cân bằng (' + pr.map(function (x) { return Math.round(x * 100) + '%'; }).join(' · ') + ') — tướng tốt, các giai đoạn đời phát triển đều.' : DN[dom] + ' trội nhất (' + pr.map(function (x) { return Math.round(x * 100) + '%'; }).join(' · ') + '): ' + DS[dom] + '. ' + DN[weak] + ' ngắn hơn nên giai đoạn tương ứng cần chuẩn bị kỹ.') + (hairEst ? ' (Chân tóc không rõ trên ảnh nên thượng đình là ước lượng.)' : '') });
+  var anTxt = (gap >= 1.0 ? 'Ấn đường rộng, sáng' : (gap <= 0.7 ? 'Ấn đường hẹp' : 'Ấn đường vừa phải')), anMean = gap >= 1.0 ? 'độ lượng, cởi mở' : (gap <= 0.7 ? 'tập trung, kỹ tính, dễ lo nghĩ' : 'cân bằng giữa cởi mở và thận trọng');
+  var hasWr = wrinkle >= 1.6;
+  parts.push({ k: 'anduong', anchor: { x: glab.x + eyeW * 0.05, y: glab.y - eyeW * 0.35 }, title: 'ẤN ĐƯỜNG' + (hasWr ? ' & NẾP NHĂN' : ''), short: anTxt + (hasWr ? '; có nếp nhăn dọc giữa hai mày' : '') + ' (' + (hasWr ? 'suy tư, kiên định, tập trung cao độ' : anMean) + ')',
+    long: anTxt + ': ' + anMean + '.' + (hasWr ? ' Nếp nhăn dọc giữa hai mày (huyền châm) cho thấy người hay suy nghĩ, quyết đoán, gánh trách nhiệm lớn; nên học cách thư giãn để ấn đường sáng lại.' : '') });
+  var browTxt = (thick >= 0.28 ? 'Mày rậm, rõ nét' : (thick <= 0.15 ? 'Mày thưa, nhạt' : 'Mày đậm vừa')) + (slope >= 0.12 ? ', xếch lên' : (arch >= 0.12 ? ', cong mềm' : ', dáng ngang')) + (browLen >= 1.7 ? ', dài hơn mắt' : '');
+  var eyeTxt = ear >= 0.33 ? 'Mắt to, sáng' : (ear <= 0.24 ? (eyeRel >= 0.2 ? 'Mắt dài (mắt phượng)' : 'Mắt nhỏ, dài') : 'Mắt cân đối');
+  parts.push({ k: 'maymat', anchor: { x: P[44].x, y: P[44].y }, title: 'LÔNG MÀY & MẮT', short: browTxt + '; ' + eyeTxt.toLowerCase() + (eyeGap >= 1.65 ? ', hai mắt cách xa' : (eyeGap <= 1.0 ? ', hai mắt gần' : '')),
+    long: browTxt + ': ' + (thick >= 0.28 ? 'tính mạnh, trọng tình nghĩa anh em bạn bè' : (thick <= 0.15 ? 'tính nhẹ nhàng, ít tranh giành' : 'tính cách cân bằng')) + (slope >= 0.12 ? ', có chí khí, tham vọng' : (arch >= 0.12 ? ', khéo léo, ôn hòa' : ', lý trí, thẳng thắn')) + (browLen >= 1.7 ? '; mày dài hơn mắt: được anh em, bạn bè giúp đỡ' : '') + '. ' + eyeTxt + ': ' +
+      (ear >= 0.33 ? 'cởi mở, giàu cảm xúc, có duyên giao tiếp.' : (ear <= 0.24 ? 'điềm tĩnh, sâu sắc, giỏi quan sát, nhìn người.' : 'quan sát tốt, cảm xúc ổn định.')) });
+  var noseShort = 'Sống mũi ' + (dev < 0.08 ? 'thẳng' : 'hơi lệch trên ảnh') + ', ' + (nw >= 0.58 ? 'đầu mũi tròn đầy đặn (chuẩn đầu dày)' : (nw <= 0.48 ? 'đầu mũi nhỏ gọn' : 'đầu mũi cân đối'));
+  parts.push({ k: 'mui', anchor: { x: P[30].x + eyeW * 0.05, y: P[29].y }, title: 'SỐNG MŨI & ĐẦU MŨI', short: noseShort,
+    long: noseShort + ': ' + (nw >= 0.58 ? 'tướng tài lộc tốt, biết kiếm và giữ tiền, trung vận (41–50 tuổi) vượng.' : (nw <= 0.48 ? 'chi tiêu tinh gọn, tài lộc đến từ tích lũy đều; nên có kỷ luật tài chính.' : 'tài lộc ổn định, kiếm tiền bằng năng lực chuyên môn.')) + (dev < 0.08 ? ' Sống mũi thẳng: tự trọng, có chính kiến.' : '') });
+  var nostTxt = (nw >= 0.58 ? 'Cánh mũi dày, ôm gọn' : 'Cánh mũi ' + (nw <= 0.48 ? 'mỏng, gọn' : 'vừa')) + ', ' + (nost >= 0.18 ? 'lỗ mũi hơi lộ khi nhìn chính diện' : 'lỗ mũi kín, không lộ chính diện');
+  parts.push({ k: 'canhmui', anchor: { x: P[35].x, y: P[35].y - eyeW * 0.05 }, title: 'CÁNH MŨI & LỖ MŨI', short: nostTxt,
+    long: nostTxt + ': ' + (nost >= 0.18 ? 'hào phóng, dễ chi tiêu; nên đặt quy tắc giữ tiền.' : 'giữ được tiền, chi tiêu có cân nhắc.') });
+  var philTxt = 'Rãnh ' + (philSharp >= 1.3 ? 'rõ nét' : 'mờ') + ', ' + (phil >= 0.36 ? 'dài' : (phil <= 0.27 ? 'ngắn' : 'độ dài vừa'));
+  parts.push({ k: 'nhantrung', anchor: { x: P[51].x + eyeW * 0.05, y: (P[33].y + P[51].y) / 2 }, title: 'NHÂN TRUNG', short: philTxt + ' (' + (phil >= 0.27 && philSharp >= 1.3 ? 'bền bỉ, sức khỏe tốt' : (phil < 0.27 ? 'nên giữ sức khỏe' : 'sức khỏe ổn')) + ')',
+    long: philTxt + ': ' + (phil >= 0.36 ? 'nhân tướng học coi là tướng thọ, bền bỉ, con cháu đông vui.' : (phil <= 0.27 ? 'nên chăm sóc sức khỏe đều đặn, tránh làm quá sức.' : 'sức khỏe và sức bền ổn.')) + (philSharp >= 1.3 ? ' Rãnh sâu rõ: sinh lực tốt, làm việc gì cũng theo đến cùng.' : '') });
+  var mouthTxt = (lip >= 0.36 ? 'Môi dày' : (lip <= 0.22 ? 'Môi mỏng' : 'Môi cân đối')) + ', ' + (corner >= 0.06 ? 'khóe miệng hướng lên' : (corner <= -0.08 ? 'khóe miệng hơi trễ' : 'khóe miệng khép chặt')) + (mw >= 2.1 ? ', miệng rộng' : (mw <= 1.6 ? ', miệng nhỏ' : ''));
+  parts.push({ k: 'mieng', anchor: { x: P[57].x, y: P[57].y - (P[57].y - P[66].y) * 0.3 }, title: 'MIỆNG & MÔI', short: mouthTxt + ' (' + (corner >= 0.06 ? 'lạc quan, dễ gần' : (corner <= -0.08 ? 'hay lo, cần thả lỏng' : 'kín kẽ, cương nghị')) + ')',
+    long: mouthTxt + ': ' + (lip >= 0.36 ? 'trọng tình, chân thành' : (lip <= 0.22 ? 'lý trí, ăn nói sắc' : 'ăn nói chừng mực')) + (mw >= 2.1 ? ', hào sảng, giỏi giao tiếp' : (mw <= 1.6 ? ', thận trọng lời nói' : '')) + '; ' + (corner >= 0.06 ? 'lạc quan, tạo thiện cảm.' : (corner <= -0.08 ? 'hay lo nghĩ, nên cười nhiều hơn.' : 'giữ lời, kín kẽ, cương nghị.')) });
+  var chinTxt = cr >= 0.47 ? 'Cằm vuông, đầy' : (cr <= 0.4 ? 'Cằm thon nhọn' : 'Cằm tròn đầy');
+  parts.push({ k: 'cam', anchor: { x: P[9].x, y: P[9].y }, title: 'CẰM (ĐỊA CÁC)', short: chinTxt + ' (' + (cr >= 0.4 ? 'hậu vận vững' : 'hậu vận nên tích lũy sớm') + ')',
+    long: chinTxt + ': ' + (cr >= 0.47 ? 'ý chí bền, trách nhiệm; càng về sau càng được tin cậy, là trụ cột.' : (cr <= 0.4 ? 'nhạy cảm, tinh tế; hậu vận cần chủ động tích lũy.' : 'bao dung; về già an nhàn, con cháu hiếu thuận.')) });
+  var overall = { title: 'TỔNG THỂ KHUÔN MẶT', short: 'Dáng ' + SHAPE[0].toLowerCase() + ', ' + SHAPE[1], long: 'Dáng ' + SHAPE[0].toLowerCase() + ': ' + SHAPE[2] };
+  return { P: P, eyeW: eyeW, hairY: hairY, glabY: glab.y, subnY: subn.y, chinY: chin.y, td: td, parts: parts, overall: overall, F: F, dom: dom, domName: DN[dom], balanced: bal, nw: nw, shape: shape };
+}
+
+function wrapLines(ctx, text, maxW) {
+  var words = text.split(' '), lines = [], cur = '';
+  words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur); return lines;
+}
+function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function drawAnnot(img, A) {
+  var OW = 1200, sc = OW / img.naturalWidth, OH = Math.round(img.naturalHeight * sc);
+  var cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
+  var c = cv.getContext('2d'); c.drawImage(img, 0, 0, OW, OH);
+  var u = OW / 1000, P = function (p) { return { x: p.x * sc, y: p.y * sc }; };
+  var font = function (wgt, size) { return wgt + ' ' + Math.round(size * u) + 'px "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; };
+  // tiêu đề
+  c.font = font('800', 34); var tt = 'PHÂN TÍCH CHI TIẾT ĐẶC ĐIỂM KHUÔN MẶT', tw = c.measureText(tt).width;
+  c.fillStyle = 'rgba(255,255,255,0.9)'; roundRect(c, (OW - tw) / 2 - 24 * u, 24 * u, tw + 48 * u, 64 * u, 14 * u); c.fill(); c.fillStyle = '#16202A'; c.fillText(tt, (OW - tw) / 2, 68 * u);
+  // tam đình
+  var ys = [A.hairY, A.glabY, A.subnY, A.chinY].map(function (y) { return y * sc; }), bx = 0.22 * OW;
+  var lineEnd = P(A.P[27]).x - 20 * u;
+  c.setLineDash([10 * u, 8 * u]); c.strokeStyle = 'rgba(40,90,100,0.9)'; c.lineWidth = 3 * u;
+  ys.forEach(function (y) { c.beginPath(); c.moveTo(bx + 10 * u, y); c.lineTo(lineEnd, y); c.stroke(); });
+  c.setLineDash([]);
+  var names = ['THƯỢNG ĐÌNH', 'TRUNG ĐÌNH', 'HẠ ĐÌNH'];
+  for (var i = 0; i < 3; i++) {
+    var y0 = ys[i] + 4 * u, y1 = ys[i + 1] - 4 * u;
+    c.strokeStyle = 'rgba(40,90,100,0.95)'; c.lineWidth = 3 * u;
+    c.beginPath(); c.moveTo(bx + 10 * u, y0); c.lineTo(bx, y0); c.lineTo(bx, y1); c.lineTo(bx + 10 * u, y1); c.stroke();
+    var cy = (y0 + y1) / 2;
+    c.font = font('800', 26); var nw2 = c.measureText(names[i]).width;
+    c.font = font('500', 20); var sw = c.measureText('(' + A.td[i] + ')').width;
+    var bw = Math.max(nw2, sw) + 20 * u, rx = Math.max(bx - 14 * u, bw + 8 * u);
+    c.fillStyle = 'rgba(255,255,255,0.85)'; roundRect(c, rx - bw, cy - 34 * u, bw, 64 * u, 10 * u); c.fill();
+    c.fillStyle = '#111'; c.font = font('800', 26); c.fillText(names[i], rx - 10 * u - nw2, cy - 4 * u);
+    c.font = font('500', 20); c.fillText('(' + A.td[i] + ')', rx - 10 * u - sw, cy + 22 * u);
+  }
+  // ô chú thích bên phải
+  var boxes = A.parts.filter(function (p) { return p.anchor; });
+  var bxL = 0.69 * OW, bW = 0.28 * OW, topY = 110 * u, botY = OH - 20 * u, gapY = 12 * u;
+  var heights = boxes.map(function (b) { c.font = font('500', 19); return 44 * u + wrapLines(c, b.short, bW - 28 * u).length * 25 * u + 16 * u; });
+  var total = heights.reduce(function (a, b) { return a + b; }, 0) + gapY * (boxes.length - 1), scaleH = total > botY - topY ? (botY - topY) / total : 1;
+  var yCur = topY + Math.max(0, ((botY - topY) - total) / 2);
+  boxes.forEach(function (b, k) {
+    var h = heights[k] * scaleH, by = yCur; yCur += h + gapY * scaleH;
+    var a = P(b.anchor);
+    c.strokeStyle = 'rgba(70,140,150,0.95)'; c.lineWidth = 2.5 * u;
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(bxL, by + h / 2); c.stroke();
+    c.fillStyle = 'rgba(70,140,150,1)'; c.beginPath(); c.arc(a.x, a.y, 7 * u, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.9)'; roundRect(c, bxL, by, bW, h, 14 * u); c.fill();
+    c.fillStyle = '#111'; c.font = font('800', 24 * Math.min(1, scaleH + 0.15)); c.fillText(b.title, bxL + 14 * u, by + 32 * u * Math.min(1, scaleH + 0.1));
+    c.fillStyle = '#B08A3C'; c.fillRect(bxL + 14 * u, by + 40 * u * Math.min(1, scaleH + 0.1), 70 * u, 3 * u);
+    c.fillStyle = '#1E1A2B'; c.font = font('500', 19 * Math.min(1, scaleH + 0.15));
+    wrapLines(c, b.short, bW - 28 * u).forEach(function (ln, q) { c.fillText(ln, bxL + 14 * u, by + (62 + q * 25) * u * Math.min(1, scaleH + 0.1)); });
+  });
+  // tổng thể
+  c.font = font('500', 21); var ol = wrapLines(c, A.overall.short, 0.36 * OW);
+  var oh = 56 * u + ol.length * 28 * u, ox = 0.04 * OW, oy = OH - oh - 30 * u;
+  c.fillStyle = 'rgba(24,46,60,0.88)'; roundRect(c, ox, oy, 0.4 * OW, oh, 14 * u); c.fill();
+  c.fillStyle = '#fff'; c.font = font('800', 26); c.fillText(A.overall.title + ':', ox + 18 * u, oy + 38 * u);
+  c.font = font('500', 21); ol.forEach(function (ln, q) { c.fillText(ln, ox + 18 * u, oy + (68 + q * 28) * u); });
+  return cv.toDataURL('image/jpeg', 0.9);
+}
+
+function renderFaceAuto(A, url) {
+  var lt = [];
+  var age = S.chart ? S.chart.syn.age : null;
+  if (age) {
+    var where = age <= 30 ? 'vầng trán (thượng đình)' : (age <= 34 ? 'lông mày' : (age <= 40 ? 'đôi mắt' : (age <= 50 ? 'sống mũi và gò má' : (age <= 60 ? 'nhân trung và miệng' : 'cằm (địa các)'))));
+    lt.push({ b: 'Vận theo tuổi: ', t: 'năm nay ' + age + ' tuổi âm, theo phép lưu niên nhân tướng thì vận đi qua ' + where + '. ' + (age > 40 && age <= 50 ? A.parts.filter(function (p) { return p.k === 'mui'; })[0].long : '') });
+  }
+  var html = '<img id="face-annot" src="' + url + '" alt="Ảnh phân tích khuôn mặt" style="display:block;width:100%;max-width:720px;margin:10px auto;border-radius:12px">' +
+    '<div class="row" style="justify-content:center"><a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:0 1 320px" href="' + url + '" download="phan-tich-khuon-mat.jpg">Tải ảnh phân tích</a></div>' +
+    '<h3 style="color:#8C2F23;font-family:Noto Serif,Georgia,serif">Luận tướng chi tiết</h3><div style="font-size:14px">' +
+    paras([{ b: 'Tổng thể: ', t: A.overall.long }].concat(A.parts.map(function (p) { return { b: (p.title.charAt(0) + p.title.slice(1).toLowerCase()).replace('đ', 'Đ') + ': ', t: p.long }; }))) + paras(lt) + '</div>' +
+    (A.F.tilt > 6 ? '<p class="err">Mặt hơi nghiêng trong ảnh (' + Math.round(A.F.tilt) + '°): nên chụp lại thẳng mặt để số đo chuẩn hơn.</p>' : '') +
+    '<p class="small muted">Số đo lấy từ 68 điểm mốc khuôn mặt nhận diện trên ảnh 2D, phụ thuộc góc chụp và ánh sáng. Luận theo nhân tướng học truyền thống, để tham khảo.</p>' +
+    '<button type="button" class="btn ghost" style="width:100%;margin-top:6px" id="btn-go-tong">Xem luận tổng hợp với lá số</button>';
+  $('face-res').innerHTML = html;
+  $('btn-go-tong').addEventListener('click', function () { setTab('tong'); });
+  var mp = {}; A.parts.forEach(function (p) { mp[p.k] = p; });
+  S.faceRes = [{ id: 'shape', label: 'Dáng mặt', name: A.overall.short.replace('Dáng ', ''), txt: A.overall.long }, { id: 'nose', label: 'Mũi', name: mp.mui.short, txt: mp.mui.long + ' ' + mp.canhmui.long }, { id: 'chin', label: 'Cằm', name: mp.cam.short, txt: mp.cam.long }];
+  S.meas = { dom: A.dom, domName: A.domName, balanced: A.balanced, paras: [{ b: 'Cánh mũi', t: mp.canhmui.long }] };
+}
+
+$('f-photo').addEventListener('change', function (e) {
+  var f = e.target.files && e.target.files[0]; if (!f) return;
+  if (S.photo) URL.revokeObjectURL(S.photo);
+  S.photo = URL.createObjectURL(f); S.pts = []; e.target.value = '';
+  $('face-res').innerHTML = '';
+  setFaceStatus('Đang nhận diện khuôn mặt… (lần đầu cần tải bộ nhận diện khoảng 6 MB)');
+  var imgP = loadImg(S.photo);
+  ensureFaceApi().then(function () { return imgP; }).then(function (img) {
+    var cv = document.createElement('canvas'), mx = 1600, k = Math.min(1, mx / Math.max(img.naturalWidth, img.naturalHeight));
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    return faceapi.detectSingleFace(cv, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.4 })).withFaceLandmarks().then(function (det) {
+      if (!det) throw new Error('noface');
+      var P = det.landmarks.positions.map(function (p) { return { x: p.x / k, y: p.y / k }; });
+      var cvFull = document.createElement('canvas'); cvFull.width = img.naturalWidth; cvFull.height = img.naturalHeight; cvFull.getContext('2d').drawImage(img, 0, 0);
+      var A = analyzeFaceAuto(cvFull, P);
+      renderFaceAuto(A, drawAnnot(img, A));
+      setFaceStatus('');
+    });
+  }).catch(function (err) {
+    var msg = err && err.message === 'noface' ? 'Không tìm thấy khuôn mặt rõ trong ảnh. Hãy chụp thẳng mặt, đủ sáng, mặt chiếm phần lớn khung hình.' : 'Không tải được bộ nhận diện khuôn mặt (cần kết nối mạng lần đầu). Bạn có thể chấm điểm thủ công bên dưới.';
+    setFaceStatus(msg, 'err');
+    var img2 = $('photo-img'); img2.onload = function () { S.aspect = img2.naturalHeight / img2.naturalWidth || 1; drawPts(); };
+    img2.src = S.photo; show($('photo-area'), true); $('manual').open = true;
+  });
+});
+
+/* tổng hợp */
+function renderSynth() {
+  var box = $('synth');
+  if (!S.chart || !S.faceRes) {
+    var miss = [];
+    if (!S.chart) miss.push('lập lá số ở phần Lá số');
+    if (!S.faceRes) miss.push('tải ảnh khuôn mặt ở phần Tướng mặt');
+    box.innerHTML = '<p class="muted">Để có phần luận tổng hợp, bạn cần ' + esc(miss.join(' và ')) + '.</p>';
+    return;
+  }
+  var c = S.chart.syn, fr = {}, meas = S.meas, out = [];
+  S.faceRes.forEach(function (r) { fr[r.id] = r; });
+  var st = c.age <= 30 ? 0 : (c.age <= 50 ? 1 : 2);
+  var stName = ['thượng đình (đến 30 tuổi)', 'trung đình (31–50 tuổi)', 'hạ đình (sau 50 tuổi)'][st];
+  out.push({ b: 'Con người: ', t: 'Lá số cho Mệnh ' + c.menh + '. Tướng mặt ' + fr.shape.name.toLowerCase() + ': ' + fr.shape.txt + ' Hai nguồn trùng nhau ở đâu thì đó là nét tính cách nổi bật nhất; chỗ vênh nhau thường là phần bạn đã tự điều chỉnh qua trải nghiệm.' });
+  var noseM = meas ? meas.paras.filter(function (p) { return p.b.indexOf('Cánh mũi') === 0; })[0] : null;
+  out.push({ b: 'Tiền bạc: ', t: 'Cung Tài Bạch có ' + c.tai + '. Mũi ' + fr.nose.name.toLowerCase() + ': ' + fr.nose.txt + (noseM ? ' Số đo cánh mũi: ' + noseM.t : '') + ' Lá số nói xu hướng dài hạn, tướng mũi phản ánh thói quen giữ tiền — phần thói quen là phần thay đổi được.' });
+  out.push({ b: 'Thời vận hiện tại: ', t: 'Bạn ' + c.age + ' tuổi âm, đang ở ' + c.cur + ', ứng với ' + stName + ' trên khuôn mặt.' + (meas ? (meas.balanced ? ' Tam đình đo được cân bằng nên các giai đoạn đều ổn.' : (meas.dom === st ? ' Đình này lại trội nhất trên mặt bạn — tướng và số cùng báo đây là giai đoạn nên tận dụng.' : ' ' + meas.domName + ' mới là đình trội nhất, nên giai đoạn mạnh nhất theo tướng chưa trùng với hiện tại; hiện tại nên tích lũy, chuẩn bị.')) : ' Chấm 14 điểm trên ảnh để đối chiếu tam đình với đại hạn.') });
+  out.push({ b: 'Hậu vận: ', t: 'Cung Phúc Đức có ' + c.phuc + '. Cằm ' + fr.chin.name.toLowerCase() + ': ' + fr.chin.txt + ' Điểm chung: tích lũy sớm cả tài chính lẫn quan hệ thì hậu vận càng vững.' });
+  out.push({ b: 'Lời kết: ', t: 'Điểm mạnh thấy ở cả hai phần nên phát huy, điểm yếu coi như lời nhắc để rèn. Tử vi và tướng mặt là hệ quy chiếu để tự ngẫm, không phải định mệnh cố định.' });
+  box.innerHTML = paras(out);
+}
+
+
+/* xuất PDF / in */
+function bindPrint(root) { root.querySelectorAll('[data-print]').forEach(function (b) { b.addEventListener('click', function () { doPrint(b.getAttribute('data-print') === 'full'); }); }); }
+$('btn-print-all').addEventListener('click', function () { doPrint(false); });
+function doPrint(full) {
+  if (!S.chart && !S.faceRes) { alertBox('Chưa có gì để in: hãy lập lá số hoặc xem tướng mặt trước.'); return; }
+  renderSynth();
+  var now = new Date(), d = now.getDate() + '/' + (now.getMonth() + 1) + '/' + now.getFullYear();
+  var name = S.chart ? S.chart.title : 'Xem tướng mặt';
+  var parts = ['<div class="ph"><div class="kicker">TỬ VI ĐẨU SỐ · NHÂN TƯỚNG HỌC</div><h1>Xem Tử Vi &amp; Tướng Mặt' + (S.chart && S.chart.title !== 'Lá số tử vi' ? ' — ' + esc(S.chart.title) : '') + '</h1><p class="small muted" style="margin:2mm 0 0">Ngày in: ' + d + '. Nội dung mang tính tham khảo, để tự ngẫm — không thay cho quyết định thực tế.</p></div>'];
+  var det = null, wasOpen = false;
+  if (S.chart) parts.push('<div class="card">' + $('kq').innerHTML + '</div>');
+
+  if (S.faceRes) {
+    var f = '<div class="card pbreak"><h2>Xem tướng mặt</h2>';
+    if (S.meas) f += $('measure').innerHTML;
+    f += $('face-res').innerHTML + $('face-res-manual').innerHTML + '</div>';
+    parts.push(f);
+  }
+  if (S.chart && S.faceRes) parts.push('<div class="card pbreak"><h2>Luận tổng hợp: tử vi và tướng mặt</h2>' + $('synth').innerHTML + '</div>');
+  $('print').innerHTML = parts.join('');
+  var oldTitle = document.title;
+  document.title = ('Cam-nang-' + (S.chart ? S.chart.years[CUR_Y].title.split(' · ')[0].replace('Năm ', '') + '-' : '') + (S.chart && S.chart.title !== 'Lá số tử vi' ? S.chart.title : 'ban-xem')).replace(/[\/:*?"<>|]/g, '-').replace(/\s+/g, '-');
+  var restore = function () { document.title = oldTitle; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  var opened = false;
+  var onBefore = function () { opened = true; };
+  window.addEventListener('beforeprint', onBefore);
+  setTimeout(function () {
+    var t0 = Date.now();
+    try { window.print(); } catch (e) {}
+    var blocking = Date.now() - t0 > 400;
+    setTimeout(function () {
+      window.removeEventListener('beforeprint', onBefore);
+      if (!opened && !blocking) showPrintHelp();
+      restore();
+    }, 900);
+  }, 50);
+}
+function showPrintHelp() {
+  var box = $('print-help');
+  var inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+  $('print-help-why').textContent = inFrame ? 'Bạn đang xem app trong khung xem trước (ví dụ ngay trong Claude). Khung này chặn lệnh in.' : 'Trình duyệt này không hỗ trợ in (thường gặp khi mở link trong Zalo, Messenger, Facebook).';
+  show(box, true);
+}
+function alertBox(m) { var e = $('tv-err'); e.textContent = m; show(e, true); setTab('tuvi'); }
+
+/* làm lại */
+$('btn-reset').addEventListener('click', function () {
+  ['f-name','f-sd','f-sm','f-sy','f-ld','f-lm','f-ly'].forEach(function (id) { $(id).value = ''; });
+  $('f-hour').value = ''; $('f-leap').checked = false; $('f-late').checked = true;
+  FACE.forEach(function (q) { $('fq-' + q.id).value = ''; });
+  $('btn-rmphoto').click(); S.chart = null; S.faceRes = null;
+  $('kq').innerHTML = ''; show($('kq'), false); $('face-res').innerHTML = ''; $('face-res-manual').innerHTML = ''; setFaceStatus(''); show($('tv-err'), false); show($('face-err'), false);
+  setTab('tuvi');
+});
+</script>
+</body>
+</html>
